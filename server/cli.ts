@@ -81,7 +81,7 @@ const usage = [
   '  cold-read <course.json> [--lesson id] [--plan plan.json --reply student.json [--verdict editor.json]]',
   '  screen <course-id> <folder> --packet [--lesson id]',
   '  assemble <brief.json> <course.json> --reply <reply.json> [--plan plan.json]',
-  '  teach <brief.json> <new-directory> --provider name [--model name] [--review-provider name --review-model name] [--calibrate] [--quality draft|hd|full] [--packet] [--voice provider --accept-voice-charge --max-characters N] [--json]',
+  '  teach <brief.json> <new-directory> --provider name [--model name] [--review-provider name --review-model name] [--direct] [--calibrate] [--quality draft|hd|full] [--packet] [--voice provider --accept-voice-charge --max-characters N] [--json]',
   '  write <brief.json> <course.json> --provider codex [--model name] [--fast] [--direct] [--manim] [--review-provider name --review-model name --review-text-only]',
   '  script <course.json> [--lesson id --section id --cue 1 --cue 2]',
   '  import-voice <course.json> <new.json> --audio file.mp3 [--lesson id --section id --cue 1 --cue 2 --label name]',
@@ -613,7 +613,7 @@ async function main() {
     if (command === 'teach') {
       if (values.fast || values.plan || values.reply || values.update || values.base)
         throw Error(
-          'Teach starts a new course from the brief and runs all teaching reviews. Use write, assemble or render for a partial run.',
+          'Teach starts from a new brief and includes script review. Use write, assemble or render for a partial run.',
         )
       if (
         (values.image && values.image !== 'off') ||

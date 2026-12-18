@@ -82,11 +82,11 @@ export async function onboarding(provider?: ConnectionId) {
     unattended: {
       command: cli + ' teach brief.json new-course --provider <connected-teacher> --json',
       requires:
-        'A configured model. Many model calls, including independent reviews and optional corrections. Confirm costs or subscription use first.',
+        'A configured model. Expect one planning request plus two per lesson and any validation retries. Confirm costs or subscription use first.',
       result:
-        'Play new-course/index.html. Use new-course/review.html for timestamped findings and new-course/manifest.json for status and reviewLimits. A completed render may still need review.',
+        'Play new-course/index.html. Read new-course/review.html for script critiques and new-course/manifest.json for status and reviewLimits. Check the actual movies before sharing.',
       independentReview:
-        'Use --packet for a fresh reader. Give them 1-listener.txt first, then 1b-practice.txt. Reveal 2-evidence.json and the frame panels only after they have answered. Use --calibrate to test the configured reviewer before writing.',
+        'Give a fresh agent the MP4s first. Ask them to explain the method, cite visible and spoken evidence, then try an unseen task without the solution. Add --packet for frame panels. Use --direct for the longer directed workflow.',
     },
     firstCourse: {
       design: cli + ' lesson-plan examples/brief.json',

@@ -19,7 +19,7 @@ I know calculus. Start with a picture, then show me the proof.
 
 ## Generate a whole course
 
-**Experimental.** A course can take over an hour. The run can stop before rendering if a reviewer still finds a gap. An exported course can also have open findings. Read `review.html` before sharing it.
+The default `teach` command makes one shared plan, writes each lesson with its pictures and gives a second model call one chance to fix concrete mistakes. You can watch each MP4 as it finishes. If another lesson fails, the completed movies stay in your folder.
 
 If you already have a signed-in coding CLI, start with a [short learner brief](examples/brief.json). Run the following from the checkout with Node 22.14 or newer and FFmpeg installed.
 
@@ -28,9 +28,9 @@ node bin/explain-it.mjs setup --install --json
 node bin/explain-it.mjs teach examples/brief.json my-course --provider claude
 ```
 
-Use `--provider codex` for a ChatGPT login. The run uses the selected model many times and counts against its allowance. Narration is local by default. The command never buys images or footage.
+Use `--provider codex` for a ChatGPT login. A three-lesson course usually takes seven model requests. Invalid responses can trigger retries. These requests use the selected account’s allowance. Narration is local by default. The command never buys images or footage.
 
-Open `my-course/index.html` for the playlist. Each film comes with captions, a transcript and a practice problem. Open `my-course/review.html` to jump to disputed moments and see what a fresh listener could explain. Agents can read the same run’s status and limitations in `manifest.json`. The [unattended workflow](docs/teaching.md#generate-and-check-a-course) explains how the harness tests a new case, repairs a cut and decides which version to keep.
+In your output folder, open `index.html` to watch the playlist and try the practice problems. Read `review.html` for the script edits and outstanding issues. Each MP4 comes with captions and a transcript. **Check the movies before sharing.** Give a fresh agent the MP4s, then ask it to solve a new problem and cite what it saw and heard. `manifest.json` records the limits of the automated checks. See [the workflow](docs/teaching.md#generate-and-check-a-course) for review options.
 
 ## Try asking “Where did the four cents come from?”
 

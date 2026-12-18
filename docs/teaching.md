@@ -71,8 +71,29 @@ The CLI uses review by default for `write`. Choose `--direct` for the full visua
 
 ```sh
 node bin/explain-it.mjs teach brief.json new-course \
+  --provider claude --review-provider codex --quality hd --packet --json
+```
+
+Give the teacher [a brief](../examples/brief.json) with your background, goal, preferred depth, number of lessons and approximate duration. Choose a fresh folder. The example uses two connected logins. Omit `--review-provider` to use the teacher in a separate context. Optional `--model` and `--review-model` select model versions. This command uses the accounts' allowances. Speech defaults to local Kokoro. Cloud voices require `--accept-voice-charge --max-characters N` and a configured account. No images or video are purchased by this command.
+
+### Default workflow
+
+1. **Plan the explanation.** One call sets the shared example, notation and the inference each film will teach. You can inspect it in `plan.json`.
+2. **Write speech and pictures together.** Each spoken cue has its own visible state. The writer must spell out numbers and identifiers as they should sound. The picture can still use compact numerals and symbols. This avoids leaving pronunciation up to the voice engine. The writer can choose an animated table of values, a chart, flow, equation or mathematical diagram. `lesson-01-draft.json` records that first version. Up to three lessons are written at once.
+3. **Check the example once.** An editor works through the example and practice answer, comparing each line to the simultaneous visual instructions. It can replace specific cues and the practice problem in one pass. See `lesson-01-critique.json` and `lesson-01-script.json`. A missing review or unresolved error stays visible. The ordinary three-lesson run has seven model requests before any retries for malformed output.
+4. **Save each film.** Pictures render to the measured narration. Each finished MP4, poster, transcript and caption file lands in the chosen folder immediately. Local speech begins as soon as a lesson is ready. For a cloud voice, the harness checks the whole revised script against the approved character allowance before recording anything. Once the whole series finishes, open `index.html` or `playlist.m3u`. The studio adds a single edition with all the lessons in order. A failed run leaves completed films available. Retry in a fresh folder to reuse valid checkpoints.
+5. **Test the actual movies.** Hand a fresh reviewer just the MP4s and the learner's starting point. Ask them to reconstruct the method with timestamps, identify any mismatched audio and pictures and try a new problem before seeing its solution. `--packet` adds evidence files for each film. Check any disputed moment against the movie itself.
+
+Read `manifest.json` for hashes, provider choices, edits and review limits. The default run reports `limited-review` after a clean script check or `needs-review` for open issues. Its `review.html` links to the critics' findings. Neither a clean layout check nor a matching caption track proves a learner can follow the film.
+
+### Directed production and screening
+
+Use `--direct` to request auditions, custom art direction, unseen tests and a post-render comparison. This path can take over an hour and can stop at an unresolved teaching gap. Explicit `--calibrate`, `--review`, `--manim`, `--no-custom` or a direction instruction also select this workflow. The following details apply to this longer mode.
+
+```sh
+node bin/explain-it.mjs teach brief.json directed-course \
   --provider claude --model claude-opus-5-5 \
-  --quality full --calibrate --packet --json
+  --direct --quality full --calibrate --packet --json
 ```
 
 Use [a brief](../examples/brief.json) with the learner’s goal, background, desired depth, lesson count and minutes per lesson. Duration is a target. Choose a connected provider and a new folder. The example uses fresh calls to the same model for review. To use a second connected model, add `--review-provider` and `--review-model` with its provider and model name. The manifest records that choice. Allow for a long run. A multi-lesson course can take over an hour and make dozens of calls. The reviewer and teacher receive the relevant course material, including sampled frames if vision is enabled.
