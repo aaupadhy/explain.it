@@ -136,16 +136,19 @@ function shape(c: Context, p: Shape, k: Colors, phase: number) {
 
 function flow(c: Context, k: Colors, v: Extract<Visual, { kind: 'flow' }>, phase: number) {
   const spacing = 1380 / v.items.length
-  const cur = v.focus ?? Math.min(v.items.length - 1, Math.floor(phase * v.items.length))
+  // Without explicit staging, elapsed time says nothing about which step
+  // the narrator is explaining. Present the whole reference at equal weight.
+  const cur =
+    v.focus ?? (v.motion ? Math.min(v.items.length - 1, Math.floor(phase * v.items.length)) : undefined)
   const colors = [k.mint, k.blue, k.gold, k.coral, k.violet]
   v.items.forEach((item, i) => {
     const x = 110 + (i + 0.5) * spacing
-    const active = i === cur
+    const active = cur === undefined || i === cur
     const accent = colors[i]
     if (i) {
       arrow(c, [x - spacing + 55, 382], [x - 56, 382], alpha(k.soft, 0.55), 3)
       const t = smooth((phase * v.items.length - i + 0.7) * 1.7)
-      if (t > 0 && t < 1) disk(c, [mix(x - spacing + 55, x - 56, t), 382], 7, k.gold)
+      if (v.motion && t > 0 && t < 1) disk(c, [mix(x - spacing + 55, x - 56, t), 382], 7, k.gold)
     }
     disk(c, [x, 382], active ? 55 : 42, alpha(accent, active ? 0.22 : 0.05), accent, active ? 4 : 2)
     label(c, String(i + 1).padStart(2, '0'), x, 382, active ? 34 : 28, accent, 'center', 'Mono')

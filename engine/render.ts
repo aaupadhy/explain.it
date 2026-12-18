@@ -61,6 +61,7 @@ const engineVersion = (sections: Section[], voice: Voice) => {
     )
       ? '-numerals-2'
       : '') +
+    (beats.some((b) => b.visual.kind === 'flow') ? '-flow-2' : '') +
     (beats.some((b) => b.visual.kind === 'model') ? '-geometry-2' : '') +
     (beats.some((b) => b.visual.kind === 'media' && b.visual.compositor === 'remotion')
       ? '-' + remotionVersion
