@@ -1,0 +1,964 @@
+{
+  "scene": "objects",
+  "camera": [
+    {
+      "at": 0,
+      "yaw": 0,
+      "pitch": 5,
+      "width": 10.2,
+      "target": [
+        0,
+        0.05,
+        0.39
+      ]
+    }
+  ],
+  "lens": 95,
+  "lighting": "studio",
+  "objects": [
+    {
+      "id": "back",
+      "kind": "box",
+      "color": "#254155",
+      "size": [
+        8.56,
+        0.17,
+        1.46
+      ],
+      "bevel": 0.04,
+      "position": [
+        0,
+        0.47,
+        -0.37
+      ]
+    },
+    {
+      "id": "back-chamber",
+      "kind": "box",
+      "color": "#254155",
+      "size": [
+        2.65,
+        0.17,
+        1.02
+      ],
+      "bevel": 0.04,
+      "position": [
+        0,
+        0.47,
+        0.87
+      ]
+    },
+    {
+      "id": "sole",
+      "kind": "box",
+      "color": "#d4dfdd",
+      "size": [
+        8.58,
+        1.1,
+        0.29
+      ],
+      "bevel": 0.04,
+      "position": [
+        0,
+        0,
+        -0.99
+      ]
+    },
+    {
+      "id": "trim",
+      "kind": "box",
+      "color": "#f3b854",
+      "finish": "brass",
+      "size": [
+        8.35,
+        0.047,
+        0.073
+      ],
+      "bevel": 0.015,
+      "position": [
+        0,
+        -0.57,
+        -0.975
+      ]
+    },
+    {
+      "id": "roof-left",
+      "kind": "box",
+      "color": "#d4dfdd",
+      "size": [
+        2.92,
+        1.1,
+        0.29
+      ],
+      "bevel": 0.04,
+      "position": [
+        -2.825,
+        0,
+        0.265
+      ]
+    },
+    {
+      "id": "clamp-left",
+      "kind": "box",
+      "color": "#b0bac9",
+      "finish": "steel",
+      "size": [
+        0.23,
+        1.17,
+        0.4
+      ],
+      "bevel": 0.04,
+      "position": [
+        -4.08,
+        0,
+        0.265
+      ]
+    },
+    {
+      "id": "foot-left",
+      "kind": "box",
+      "color": "#b0bac9",
+      "finish": "steel",
+      "size": [
+        0.23,
+        1.17,
+        0.4
+      ],
+      "bevel": 0.04,
+      "position": [
+        -4.08,
+        0,
+        -0.99
+      ]
+    },
+    {
+      "id": "rail-left",
+      "kind": "box",
+      "color": "#b0bac9",
+      "finish": "steel",
+      "size": [
+        0.2,
+        1.1,
+        1.1
+      ],
+      "bevel": 0.04,
+      "position": [
+        -1.455,
+        0,
+        0.865
+      ]
+    },
+    {
+      "id": "cap-left",
+      "kind": "box",
+      "color": "#254155",
+      "size": [
+        0.28,
+        1.17,
+        0.088
+      ],
+      "bevel": 0.02,
+      "position": [
+        -1.455,
+        0,
+        1.427
+      ]
+    },
+    {
+      "id": "screw-left-0-a",
+      "kind": "cylinder",
+      "color": "#254155",
+      "finish": "steel",
+      "size": [
+        0.096,
+        0.096,
+        0.045
+      ],
+      "bevel": 0.012,
+      "position": [
+        -1.79,
+        -0.562,
+        -0.97
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "screw-left-0-b",
+      "kind": "cylinder",
+      "color": "#254155",
+      "finish": "steel",
+      "size": [
+        0.096,
+        0.096,
+        0.045
+      ],
+      "bevel": 0.012,
+      "position": [
+        -1.79,
+        -0.562,
+        0.27
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "screw-left-1-a",
+      "kind": "cylinder",
+      "color": "#254155",
+      "finish": "steel",
+      "size": [
+        0.096,
+        0.096,
+        0.045
+      ],
+      "bevel": 0.012,
+      "position": [
+        -2.76,
+        -0.562,
+        -0.97
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "screw-left-1-b",
+      "kind": "cylinder",
+      "color": "#254155",
+      "finish": "steel",
+      "size": [
+        0.096,
+        0.096,
+        0.045
+      ],
+      "bevel": 0.012,
+      "position": [
+        -2.76,
+        -0.562,
+        0.27
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "screw-left-2-a",
+      "kind": "cylinder",
+      "color": "#254155",
+      "finish": "steel",
+      "size": [
+        0.096,
+        0.096,
+        0.045
+      ],
+      "bevel": 0.012,
+      "position": [
+        -3.73,
+        -0.562,
+        -0.97
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "screw-left-2-b",
+      "kind": "cylinder",
+      "color": "#254155",
+      "finish": "steel",
+      "size": [
+        0.096,
+        0.096,
+        0.045
+      ],
+      "bevel": 0.012,
+      "position": [
+        -3.73,
+        -0.562,
+        0.27
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "roof-right",
+      "kind": "box",
+      "color": "#d4dfdd",
+      "size": [
+        2.92,
+        1.1,
+        0.29
+      ],
+      "bevel": 0.04,
+      "position": [
+        2.825,
+        0,
+        0.265
+      ]
+    },
+    {
+      "id": "clamp-right",
+      "kind": "box",
+      "color": "#b0bac9",
+      "finish": "steel",
+      "size": [
+        0.23,
+        1.17,
+        0.4
+      ],
+      "bevel": 0.04,
+      "position": [
+        4.08,
+        0,
+        0.265
+      ]
+    },
+    {
+      "id": "foot-right",
+      "kind": "box",
+      "color": "#b0bac9",
+      "finish": "steel",
+      "size": [
+        0.23,
+        1.17,
+        0.4
+      ],
+      "bevel": 0.04,
+      "position": [
+        4.08,
+        0,
+        -0.99
+      ]
+    },
+    {
+      "id": "rail-right",
+      "kind": "box",
+      "color": "#b0bac9",
+      "finish": "steel",
+      "size": [
+        0.2,
+        1.1,
+        1.1
+      ],
+      "bevel": 0.04,
+      "position": [
+        1.455,
+        0,
+        0.865
+      ]
+    },
+    {
+      "id": "cap-right",
+      "kind": "box",
+      "color": "#254155",
+      "size": [
+        0.28,
+        1.17,
+        0.088
+      ],
+      "bevel": 0.02,
+      "position": [
+        1.455,
+        0,
+        1.427
+      ]
+    },
+    {
+      "id": "screw-right-0-a",
+      "kind": "cylinder",
+      "color": "#254155",
+      "finish": "steel",
+      "size": [
+        0.096,
+        0.096,
+        0.045
+      ],
+      "bevel": 0.012,
+      "position": [
+        1.79,
+        -0.562,
+        -0.97
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "screw-right-0-b",
+      "kind": "cylinder",
+      "color": "#254155",
+      "finish": "steel",
+      "size": [
+        0.096,
+        0.096,
+        0.045
+      ],
+      "bevel": 0.012,
+      "position": [
+        1.79,
+        -0.562,
+        0.27
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "screw-right-1-a",
+      "kind": "cylinder",
+      "color": "#254155",
+      "finish": "steel",
+      "size": [
+        0.096,
+        0.096,
+        0.045
+      ],
+      "bevel": 0.012,
+      "position": [
+        2.76,
+        -0.562,
+        -0.97
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "screw-right-1-b",
+      "kind": "cylinder",
+      "color": "#254155",
+      "finish": "steel",
+      "size": [
+        0.096,
+        0.096,
+        0.045
+      ],
+      "bevel": 0.012,
+      "position": [
+        2.76,
+        -0.562,
+        0.27
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "screw-right-2-a",
+      "kind": "cylinder",
+      "color": "#254155",
+      "finish": "steel",
+      "size": [
+        0.096,
+        0.096,
+        0.045
+      ],
+      "bevel": 0.012,
+      "position": [
+        3.73,
+        -0.562,
+        -0.97
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "screw-right-2-b",
+      "kind": "cylinder",
+      "color": "#254155",
+      "finish": "steel",
+      "size": [
+        0.096,
+        0.096,
+        0.045
+      ],
+      "bevel": 0.012,
+      "position": [
+        3.73,
+        -0.562,
+        0.27
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "piston",
+      "kind": "group",
+      "position": [
+        0,
+        0,
+        1.22
+      ]
+    },
+    {
+      "id": "plunger",
+      "parent": "piston",
+      "kind": "box",
+      "color": "#b0bac9",
+      "finish": "steel",
+      "size": [
+        2.66,
+        1.025,
+        0.21
+      ],
+      "bevel": 0.04,
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "seal",
+      "parent": "piston",
+      "kind": "box",
+      "color": "#f3b854",
+      "finish": "brass",
+      "size": [
+        2.68,
+        1.045,
+        0.1
+      ],
+      "bevel": 0.02,
+      "position": [
+        0,
+        0,
+        -0.14
+      ]
+    },
+    {
+      "id": "socket",
+      "parent": "piston",
+      "kind": "box",
+      "color": "#b0bac9",
+      "finish": "steel",
+      "size": [
+        0.72,
+        0.72,
+        0.18
+      ],
+      "bevel": 0.04,
+      "position": [
+        0,
+        0,
+        0.17
+      ]
+    },
+    {
+      "id": "stem",
+      "parent": "piston",
+      "kind": "cylinder",
+      "color": "#b0bac9",
+      "finish": "steel",
+      "size": [
+        0.31,
+        0.31,
+        1.03
+      ],
+      "bevel": 0.04,
+      "position": [
+        0,
+        0,
+        0.67
+      ]
+    },
+    {
+      "id": "knob",
+      "parent": "piston",
+      "kind": "box",
+      "color": "#de6a38",
+      "size": [
+        1.15,
+        0.72,
+        0.18
+      ],
+      "bevel": 0.073,
+      "position": [
+        0,
+        0,
+        1.17
+      ]
+    },
+    {
+      "id": "inlet",
+      "kind": "group",
+      "position": [
+        -1.34,
+        0,
+        0.116
+      ],
+      "keys": [
+        {
+          "at": 0,
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inlet-leaf",
+      "parent": "inlet",
+      "kind": "box",
+      "color": "#f3b854",
+      "finish": "brass",
+      "size": [
+        0.105,
+        0.89,
+        0.915
+      ],
+      "bevel": 0.025,
+      "position": [
+        0,
+        0,
+        -0.463
+      ]
+    },
+    {
+      "id": "inlet-tip",
+      "parent": "inlet",
+      "kind": "box",
+      "color": "#254155",
+      "size": [
+        0.135,
+        0.925,
+        0.08
+      ],
+      "bevel": 0.018,
+      "position": [
+        0,
+        0,
+        -0.915
+      ]
+    },
+    {
+      "id": "inlet-bar",
+      "parent": "inlet",
+      "kind": "box",
+      "color": "#ffbe50",
+      "finish": "light",
+      "size": [
+        0.084,
+        0.054,
+        0.895
+      ],
+      "bevel": 0.02,
+      "position": [
+        0,
+        -0.485,
+        -0.455
+      ]
+    },
+    {
+      "id": "inlet-axle",
+      "kind": "cylinder",
+      "color": "#b0bac9",
+      "finish": "steel",
+      "size": [
+        0.207,
+        0.207,
+        1.21
+      ],
+      "bevel": 0.012,
+      "position": [
+        -1.34,
+        0,
+        0.116
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "inlet-hub",
+      "kind": "cylinder",
+      "color": "#f3b854",
+      "finish": "brass",
+      "size": [
+        0.121,
+        0.121,
+        0.057
+      ],
+      "bevel": 0.012,
+      "position": [
+        -1.34,
+        -0.626,
+        0.116
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "inlet-stop",
+      "kind": "box",
+      "color": "#b0bac9",
+      "finish": "steel",
+      "size": [
+        0.153,
+        0.89,
+        0.188
+      ],
+      "bevel": 0.025,
+      "position": [
+        -1.488,
+        0,
+        -0.748
+      ]
+    },
+    {
+      "id": "outlet",
+      "kind": "group",
+      "position": [
+        1.34,
+        0,
+        0.116
+      ],
+      "keys": [
+        {
+          "at": 0,
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outlet-leaf",
+      "parent": "outlet",
+      "kind": "box",
+      "color": "#f3b854",
+      "finish": "brass",
+      "size": [
+        0.105,
+        0.89,
+        0.915
+      ],
+      "bevel": 0.025,
+      "position": [
+        0,
+        0,
+        -0.463
+      ]
+    },
+    {
+      "id": "outlet-tip",
+      "parent": "outlet",
+      "kind": "box",
+      "color": "#254155",
+      "size": [
+        0.135,
+        0.925,
+        0.08
+      ],
+      "bevel": 0.018,
+      "position": [
+        0,
+        0,
+        -0.915
+      ]
+    },
+    {
+      "id": "outlet-bar",
+      "parent": "outlet",
+      "kind": "box",
+      "color": "#ffbe50",
+      "finish": "light",
+      "size": [
+        0.084,
+        0.054,
+        0.895
+      ],
+      "bevel": 0.02,
+      "position": [
+        0,
+        -0.485,
+        -0.455
+      ]
+    },
+    {
+      "id": "outlet-axle",
+      "kind": "cylinder",
+      "color": "#b0bac9",
+      "finish": "steel",
+      "size": [
+        0.207,
+        0.207,
+        1.21
+      ],
+      "bevel": 0.012,
+      "position": [
+        1.34,
+        0,
+        0.116
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "outlet-hub",
+      "kind": "cylinder",
+      "color": "#f3b854",
+      "finish": "brass",
+      "size": [
+        0.121,
+        0.121,
+        0.057
+      ],
+      "bevel": 0.012,
+      "position": [
+        1.34,
+        -0.626,
+        0.116
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "outlet-stop",
+      "kind": "box",
+      "color": "#b0bac9",
+      "finish": "steel",
+      "size": [
+        0.153,
+        0.89,
+        0.188
+      ],
+      "bevel": 0.025,
+      "position": [
+        1.1920000000000002,
+        0,
+        -0.748
+      ]
+    },
+    {
+      "id": "drop-0",
+      "kind": "sphere",
+      "color": "#60def9",
+      "finish": "ceramic",
+      "size": [
+        0.18,
+        0.18,
+        0.18
+      ],
+      "keys": [
+        {
+          "at": 0,
+          "position": [
+            0.93,
+            -0.11,
+            -0.29
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drop-1",
+      "kind": "sphere",
+      "color": "#60def9",
+      "finish": "ceramic",
+      "size": [
+        0.18,
+        0.18,
+        0.18
+      ],
+      "keys": [
+        {
+          "at": 0,
+          "position": [
+            0.5800000000000001,
+            -0.11,
+            -0.10499999999999998
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drop-2",
+      "kind": "sphere",
+      "color": "#60def9",
+      "finish": "ceramic",
+      "size": [
+        0.18,
+        0.18,
+        0.18
+      ],
+      "keys": [
+        {
+          "at": 0,
+          "position": [
+            0.2300000000000001,
+            -0.11,
+            0.08000000000000002
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drop-3",
+      "kind": "sphere",
+      "color": "#60def9",
+      "finish": "ceramic",
+      "size": [
+        0.18,
+        0.18,
+        0.18
+      ],
+      "keys": [
+        {
+          "at": 0,
+          "position": [
+            -0.11999999999999977,
+            -0.11,
+            0.26499999999999996
+          ]
+        }
+      ]
+    }
+  ],
+  "duration": 1
+}

@@ -1,0 +1,268 @@
+WEBVTT
+
+00:00:00.540 --> 00:00:03.223
+I want to offer you a slightly strange deal.
+
+00:00:03.223 --> 00:00:05.605
+Your machine has a two litre limit.
+
+00:00:05.605 --> 00:00:09.209
+What if I let you go over it, provided you pay me a dollar for every
+
+00:00:09.209 --> 00:00:10.430
+extra litre?
+
+00:00:11.087 --> 00:00:13.713
+And just to be fair, if you make less than two,
+
+00:00:13.713 --> 00:00:16.719
+I’ll buy back whatever capacity you didn’t use.
+
+00:00:16.719 --> 00:00:20.647
+Same price. Make one and a half and I owe you fifty cents.
+
+00:00:21.341 --> 00:00:23.344
+Run the machine at two and a half.
+
+00:00:23.344 --> 00:00:25.227
+The usual bill is a quarter.
+
+00:00:25.227 --> 00:00:27.911
+Pay me fifty cents for the extra half litre.
+
+00:00:27.911 --> 00:00:30.655
+You walk away paying seventy five cents in all.
+
+00:00:31.361 --> 00:00:33.363
+Now I take away my offer.
+
+00:00:33.363 --> 00:00:35.146
+We’re back to the hard limit.
+
+00:00:35.146 --> 00:00:38.491
+You may be wondering what good that seventy five cents does us.
+
+00:00:38.491 --> 00:00:41.255
+We can’t even use the setting that gave it to us.
+
+00:00:41.880 --> 00:00:45.284
+Here’s the funny part. Give me any setting that’s legal on the
+
+00:00:45.284 --> 00:00:48.969
+original machine. Would taking my deal ever make that setting more
+
+00:00:48.969 --> 00:00:50.130
+expensive?
+
+00:00:53.567 --> 00:00:55.511
+It couldn’t. You get a refund,
+
+00:00:55.511 --> 00:00:57.214
+or you break even.
+
+00:00:57.214 --> 00:01:00.320
+So if you found the cheapest possible bill under my deal,
+
+00:01:00.320 --> 00:01:03.245
+that number would sit below every original bill you’re allowed to
+
+00:01:03.245 --> 00:01:04.047
+pay.
+
+00:01:04.701 --> 00:01:06.604
+That word cheapest matters.
+
+00:01:06.604 --> 00:01:09.609
+Trying a single setting doesn’t establish a floor.
+
+00:01:09.609 --> 00:01:12.855
+Let’s actually find the lowest point on the gold curve.
+
+00:01:13.920 --> 00:01:16.483
+I’ll write the price per litre as lambda.
+
+00:01:16.483 --> 00:01:19.907
+The new bill is the old one plus lambda times the amount over the
+
+00:01:19.907 --> 00:01:22.290
+limit. When the amount is negative,
+
+00:01:22.290 --> 00:01:26.255
+that’s our refund. This new bill is called the Lagrangian.
+
+00:01:26.880 --> 00:01:29.565
+Take the derivative with respect to the setting.
+
+00:01:29.565 --> 00:01:32.469
+The extra term just adds lambda to the slope.
+
+00:01:32.469 --> 00:01:35.453
+So at a price of one, the slope is zero right here,
+
+00:01:35.453 --> 00:01:38.538
+at two and a half. The curve is convex.
+
+00:01:38.538 --> 00:01:39.780
+That settles it.
+
+00:01:40.394 --> 00:01:43.658
+The least we could pay under the deal was seventy five cents.
+
+00:01:43.658 --> 00:01:45.921
+Call that lower bound g of one.
+
+00:01:45.921 --> 00:01:48.945
+And we know a legal plan that costs one dollar.
+
+00:01:48.945 --> 00:01:51.888
+We’ve trapped the answer in a twenty five cent gap.
+
+00:01:52.514 --> 00:01:54.757
+But who said I had to charge a dollar?
+
+00:01:54.757 --> 00:01:58.661
+Any nonnegative price gives a refund on the legal side.
+
+00:01:58.661 --> 00:02:01.865
+Every one of these gold curves offers a lower bound.
+
+00:02:01.865 --> 00:02:04.188
+Which price gives the highest floor?
+
+00:02:07.234 --> 00:02:10.961
+Look at the pin. The gold curve always passes through the one dollar
+
+00:02:10.961 --> 00:02:12.664
+bill at two litres.
+
+00:02:12.664 --> 00:02:15.449
+I want its lowest point to be right at that pin.
+
+00:02:15.449 --> 00:02:17.813
+What price makes its slope there zero?
+
+00:02:21.167 --> 00:02:24.955
+Two dollars per litre. The original slope is minus two.
+
+00:02:24.955 --> 00:02:27.420
+The deal adds two. Those cancel,
+
+00:02:27.420 --> 00:02:30.547
+and the gold curve bottoms out at exactly one dollar.
+
+00:02:31.200 --> 00:02:33.481
+Here’s the entire proof I’d send you.
+
+00:02:33.481 --> 00:02:35.822
+The setting two, and the price two.
+
+00:02:35.822 --> 00:02:38.703
+That setting is legal and costs one dollar.
+
+00:02:38.703 --> 00:02:40.563
+Now expand the gold curve.
+
+00:02:40.563 --> 00:02:42.344
+It’s just a square plus one.
+
+00:02:42.344 --> 00:02:45.105
+Even the cheapest deal costs at least a dollar.
+
+00:02:45.767 --> 00:02:48.711
+Choosing the best setting is the original problem.
+
+00:02:48.711 --> 00:02:52.795
+Choosing the price that makes the strongest lower bound is its dual.
+
+00:02:52.795 --> 00:02:54.698
+In our case the bounds met.
+
+00:02:54.698 --> 00:02:57.821
+This happens for a whole class of convex problems,
+
+00:02:57.821 --> 00:02:59.583
+under the right conditions.
+
+00:02:59.583 --> 00:03:02.447
+Here we can check it just by expanding a square.
+
+00:03:03.560 --> 00:03:05.782
+Now I really can move the stop.
+
+00:03:05.782 --> 00:03:08.925
+I’ll give you another tenth of a litre of capacity.
+
+00:03:08.925 --> 00:03:11.608
+Our special price was two dollars per litre.
+
+00:03:11.608 --> 00:03:14.330
+So should you pay me twenty cents for the upgrade?
+
+00:03:17.747 --> 00:03:20.649
+Try the new setting. Two point one litres.
+
+00:03:20.649 --> 00:03:22.571
+We miss the target by nine tenths,
+
+00:03:22.571 --> 00:03:24.993
+so the new bill is eighty one cents.
+
+00:03:24.993 --> 00:03:26.754
+You only saved nineteen.
+
+00:03:26.754 --> 00:03:29.397
+Pay me twenty and you’d be a penny worse off.
+
+00:03:30.013 --> 00:03:32.295
+Think back to our first tiny step.
+
+00:03:32.295 --> 00:03:34.235
+The straight line predicts the saving,
+
+00:03:34.235 --> 00:03:36.296
+and the curve peels away from it.
+
+00:03:36.296 --> 00:03:38.297
+Call the extra capacity h.
+
+00:03:38.297 --> 00:03:40.538
+That missing penny is h squared.
+
+00:03:41.180 --> 00:03:44.943
+So the price tells us what the next sliver of capacity is worth.
+
+00:03:44.943 --> 00:03:47.926
+The smaller the sliver, the better the estimate.
+
+00:03:47.926 --> 00:03:51.869
+At a cap of two, our best bill is dropping at two dollars per extra
+
+00:03:51.869 --> 00:03:52.730
+litre.
+
+00:03:53.367 --> 00:03:55.188
+Slide the cap past three.
+
+00:03:55.188 --> 00:03:58.509
+Would you pay me anything now? You’re already making exactly what you
+
+00:03:58.509 --> 00:04:01.511
+want. Extra capacity goes unused,
+
+00:04:01.511 --> 00:04:03.772
+and the right price drops to zero.
+
+00:04:05.754 --> 00:04:09.599
+At our solution, either the price is zero or there’s no unused
+
+00:04:09.599 --> 00:04:12.484
+capacity. Their product vanishes.
+
+00:04:12.484 --> 00:04:14.727
+That little relationship has a big name,
+
+00:04:14.727 --> 00:04:16.570
+complementary slackness.
+
+00:04:16.570 --> 00:04:19.113
+Look for it when we bring in a second machine.

@@ -1,0 +1,497 @@
+{
+  "format": 1,
+  "title": "Why the metric changes steepest descent",
+  "summary": "Use two knobs and a linear cost to see how a direction changes a score. The differential evaluates moves; a metric defines the length needed to choose a steepest direction.",
+  "thread": "Let the knob settings form a point x in R², with cost f(x) = 2x₁ + x₂. Start with v = (−1,1). A second visual compares the Euclidean norm and the metric with diagonal entries 4 and 1. The mint unit ball changes, the cost lines stay parallel, and the coral arrow shows the steepest direction.",
+  "teaching": {
+    "assumes": [
+      "Graduate linear algebra, including bases, dual spaces, and positive-definite symmetric bilinear forms",
+      "Real analysis, including differentiability and first-order approximations"
+    ],
+    "introduces": [
+      "An optimization input and cost",
+      "A direction as a vector of changes",
+      "The differential as a linear functional on directions",
+      "A metric as an inner product defining lengths and a gradient",
+      "Steepest descent among unit directions"
+    ],
+    "approach": "Begin with two knobs and a cost to decrease; name symbols in words. Explain that a basis supplies finitely many coordinates, although positive-dimensional spaces contain infinitely many inputs. Evaluate a move exactly for the linear cost, then use differentiability to explain the first-order rule. Distinguish the metric-independent differential from the metric-dependent gradient and show why unit length is needed to define steepest descent.",
+    "destination": "Determine whether a proposed move decreases the example cost and compare steepest unit directions under two specified metrics, explaining how the metric changes the gradient."
+  },
+  "brief": {
+    "topic": "In optimization, what does “a finite-dimensional real vector space” actually buy us? Explain what a direction is and how it changes a score.",
+    "background": "I am a math PhD. Assume real analysis and graduate linear algebra. I want to understand duality and why choosing a metric matters to steepest descent, including precise hypotheses. I have not studied optimization.",
+    "goal": "Understand the opening assumption, reason about one move and decide whether that move improves the score.",
+    "preferences": "Start with one choice about two knobs and a score we want to decrease. Build a coherent explanation at my level. Show a small concrete example visually, then uncover the principle and finish with a fresh prediction. Make each visual clarify something the voice alone cannot. Use legible short labels and generous space. Name symbols in words when speaking. Avoid formula dumps. End with a question I can actually solve.",
+    "notes": "An input can be represented by finitely many real coordinates once a basis is fixed. There are still infinitely many possible inputs in every positive finite dimension. Changes can be added and scaled. With two knobs consider cost changing locally at rates 2 units of cost per unit of the first knob and 1 per unit of the second. Small moves score by twice the first change plus the second. Use the exactly linear cost for arithmetic with finite moves. For a differentiable nonlinear cost this rule is first-order, not an exact finite change. In advanced treatments the differential belongs to the dual space. A positive definite symmetric metric B identifies covectors with vectors via its inverse. Self-adjointness alone does not give a norm. A short explanation can omit any material beyond the designated starting knowledge.",
+    "rigor": "technical",
+    "lessonCount": 1,
+    "minutes": 2
+  },
+  "voice": {
+    "provider": "kokoro",
+    "id": "af_heart",
+    "speed": 1
+  },
+  "palette": "midnight",
+  "sources": [
+    {
+      "label": "Sheldon Axler · Linear Algebra Done Right, chapters 2, 3 and 6",
+      "url": "https://linear.axler.net/LADR4e.pdf#page=41"
+    },
+    {
+      "label": "Boyd and Vandenberghe · Convex Optimization, section 9.4",
+      "url": "https://web.stanford.edu/~boyd/cvxbook/"
+    }
+  ],
+  "lessons": [
+    {
+      "title": "One move, two metrics",
+      "objective": "Predict and calculate a cost change; use a negative differential to identify descent for sufficiently small positive steps. For a nonzero differential and a positive-definite symmetric metric, identify steepest unit descent as the negative normalized metric gradient. Apply this to a fresh move and compare two metrics.",
+      "id": "l1",
+      "sections": [
+        {
+          "title": "One choice, one move",
+          "beats": [
+            {
+              "say": "I’ll keep the cost function fixed and change only how we measure distance. Can that rotate the direction of steepest descent? Let’s test it with two settings.",
+              "visual": {
+                "headline": "Two settings determine one cost",
+                "kind": "equation",
+                "lines": [
+                  "x=(x_1,x_2)\\in\\mathbb{R}^2",
+                  "f(x)=2x_1+x_2"
+                ]
+              },
+              "hold": 0
+            },
+            {
+              "say": "Fix a basis. Your finite dimensional real space becomes a list of coordinates. Our two knobs range over the entire real plane, and cost is twice the first coordinate plus the second.",
+              "visual": {
+                "headline": "Two coordinates, infinitely many choices",
+                "kind": "drawing",
+                "engine": "manim",
+                "parts": [
+                  {
+                    "color": "soft",
+                    "kind": "arrow",
+                    "at": [
+                      120,
+                      440
+                    ],
+                    "to": [
+                      860,
+                      440
+                    ]
+                  },
+                  {
+                    "color": "soft",
+                    "kind": "arrow",
+                    "at": [
+                      300,
+                      500
+                    ],
+                    "to": [
+                      300,
+                      70
+                    ]
+                  },
+                  {
+                    "size": 8,
+                    "color": "ink",
+                    "kind": "dot",
+                    "at": [
+                      300,
+                      440
+                    ]
+                  },
+                  {
+                    "size": 10,
+                    "color": "mint",
+                    "kind": "dot",
+                    "at": [
+                      420,
+                      320
+                    ]
+                  },
+                  {
+                    "size": 10,
+                    "color": "blue",
+                    "kind": "dot",
+                    "at": [
+                      540,
+                      200
+                    ]
+                  },
+                  {
+                    "size": 10,
+                    "color": "gold",
+                    "kind": "dot",
+                    "at": [
+                      600,
+                      320
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "kind": "label",
+                    "at": [
+                      850,
+                      475
+                    ],
+                    "text": "knob 1"
+                  },
+                  {
+                    "size": 32,
+                    "kind": "label",
+                    "at": [
+                      365,
+                      85
+                    ],
+                    "text": "knob 2"
+                  }
+                ]
+              },
+              "hold": 0
+            },
+            {
+              "say": "Start at settings two and one. A direction gives changes: move minus one on the first knob and plus one on the second. Does cost rise or fall?",
+              "visual": {
+                "headline": "Predict the cost change",
+                "kind": "drawing",
+                "engine": "manim",
+                "parts": [
+                  {
+                    "color": "soft",
+                    "kind": "arrow",
+                    "at": [
+                      120,
+                      440
+                    ],
+                    "to": [
+                      860,
+                      440
+                    ]
+                  },
+                  {
+                    "color": "soft",
+                    "kind": "arrow",
+                    "at": [
+                      300,
+                      500
+                    ],
+                    "to": [
+                      300,
+                      70
+                    ]
+                  },
+                  {
+                    "size": 11,
+                    "color": "ink",
+                    "kind": "dot",
+                    "at": [
+                      540,
+                      320
+                    ]
+                  },
+                  {
+                    "color": "blue",
+                    "kind": "arrow",
+                    "at": [
+                      540,
+                      320
+                    ],
+                    "to": [
+                      420,
+                      200
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "kind": "label",
+                    "at": [
+                      620,
+                      355
+                    ],
+                    "text": "start (2, 1)"
+                  },
+                  {
+                    "size": 32,
+                    "kind": "label",
+                    "at": [
+                      380,
+                      165
+                    ],
+                    "text": "move (-1, 1)"
+                  },
+                  {
+                    "size": 32,
+                    "kind": "label",
+                    "at": [
+                      850,
+                      475
+                    ],
+                    "text": "knob 1"
+                  },
+                  {
+                    "size": 32,
+                    "kind": "label",
+                    "at": [
+                      365,
+                      85
+                    ],
+                    "text": "knob 2"
+                  }
+                ]
+              },
+              "hold": 2.25
+            },
+            {
+              "say": "The new settings are one and two. Cost falls from five to four, a change of minus one. Because this cost is linear, the calculation is exact.",
+              "visual": {
+                "headline": "This move lowers cost by one",
+                "kind": "bars",
+                "items": [
+                  {
+                    "label": "Before: (2, 1)",
+                    "value": 5
+                  },
+                  {
+                    "label": "After: (1, 2)",
+                    "value": 4
+                  }
+                ]
+              },
+              "hold": 0
+            }
+          ],
+          "id": "s1"
+        },
+        {
+          "title": "The differential scores a direction",
+          "beats": [
+            {
+              "say": "I want to separate two objects we often conflate. The move is a vector. The differential lives in the dual space. It takes a vector and returns a number.",
+              "visual": {
+                "headline": "The differential evaluates the move",
+                "kind": "equation",
+                "lines": [
+                  "df_x(v)=2v_1+v_2",
+                  "df_x(-1,1)=-1"
+                ]
+              },
+              "hold": 0
+            },
+            {
+              "say": "Feed in the move we tried. Its score is minus two plus one. Nothing in that evaluation asks how long the move was. We haven’t chosen a norm.",
+              "visual": {
+                "headline": "No lengths required",
+                "note": "The differential is fixed before we choose a metric.",
+                "kind": "equation",
+                "lines": [
+                  "df_x=[2\\quad 1]",
+                  "df_x(v)=2(-1)+1(1)=-1"
+                ]
+              }
+            },
+            {
+              "say": "For a differentiable nonlinear cost, this is a first order approximation. If the linear term is strictly negative, it dominates the smaller order remainder for all sufficiently small positive steps.",
+              "visual": {
+                "headline": "A negative score gives local descent",
+                "kind": "equation",
+                "lines": [
+                  "f(x+tv)-f(x)=t\\,df_x(v)+o(t)",
+                  "df_x(v)<0\\implies f(x+tv)<f(x)\\quad(0<t\\ll 1)"
+                ]
+              },
+              "hold": 0
+            }
+          ],
+          "id": "s2"
+        },
+        {
+          "title": "Length determines steepest descent",
+          "beats": [
+            {
+              "say": "To make “steepest” meaningful, give every candidate the same budget. Here that’s Euclidean length one. Each parallel line collects directions with equal first order cost change.",
+              "visual": {
+                "headline": "One unit of motion",
+                "note": "Slide the gold line towards lower cost. Where is its last contact with the circle?",
+                "kind": "levelSet",
+                "gradient": [
+                  2,
+                  1
+                ],
+                "metric": [
+                  1,
+                  1
+                ],
+                "math": "2v_1+v_2=c"
+              }
+            },
+            {
+              "say": "The last contact is a tangency. The radius is normal to that line, pointing downhill. Normalize minus two, minus one, and you’ve found the steepest unit move.",
+              "visual": {
+                "headline": "The supporting line",
+                "note": "Every direction inside the disk lies on the higher-cost side.",
+                "kind": "levelSet",
+                "gradient": [
+                  2,
+                  1
+                ],
+                "metric": [
+                  1,
+                  1
+                ],
+                "from": [
+                  1,
+                  1
+                ],
+                "math": "v_* = (-2,-1)/\\sqrt{5}"
+              }
+            },
+            {
+              "say": "What if horizontal motion costs four times as much in squared length? Before I change the picture, which coordinate would you expect to use less of?",
+              "visual": {
+                "headline": "Make horizontal motion expensive",
+                "note": "The objective stays fixed.",
+                "kind": "levelSet",
+                "gradient": [
+                  2,
+                  1
+                ],
+                "metric": [
+                  1,
+                  1
+                ],
+                "from": [
+                  1,
+                  1
+                ],
+                "math": "v_1^2+v_2^2=1"
+              },
+              "hold": 2.4
+            },
+            {
+              "say": "Watch the horizontal radius shrink to a half. The lines keep their slope because the differential hasn’t changed. But the tangent point swings toward the vertical.",
+              "visual": {
+                "headline": "Same cost, new unit ball",
+                "motion": [0, 0.45],
+                "note": "The former circle is dashed. The arrow still has unit length in the current metric.",
+                "kind": "levelSet",
+                "gradient": [
+                  2,
+                  1
+                ],
+                "metric": [
+                  4,
+                  1
+                ],
+                "from": [
+                  1,
+                  1
+                ],
+                "math": "4v_1^2+v_2^2=1"
+              }
+            },
+            {
+              "say": "To derive that point, represent the differential using a symmetric positive definite form, B. We want a gradient, g, whose inner product with every direction reproduces the differential.",
+              "visual": {
+                "headline": "The metric maps vectors to covectors",
+                "kind": "equation",
+                "lines": [
+                  "B^{\\flat}(u)=B(u,\\cdot)",
+                  "df_x=B^{\\flat}(\\operatorname{grad}_B f)"
+                ]
+              }
+            },
+            {
+              "say": "Here the inner product multiplies the first component by four. Matching coefficients forces four times the first gradient component to equal two. That component is a half. The second stays one.",
+              "visual": {
+                "headline": "Recover the representing vector",
+                "note": "Changing the metric changes the vector representing the same functional.",
+                "kind": "equation",
+                "lines": [
+                  "B(g,v)=4g_1v_1+g_2v_2",
+                  "4g_1v_1+g_2v_2=2v_1+v_2\\quad\\forall v",
+                  "g=(1/2,1)"
+                ]
+              }
+            },
+            {
+              "say": "Why normalize the negative of that vector? Apply Cauchy Schwarz in this very metric. For any unit direction, the differential is bounded below by minus the norm of g.",
+              "visual": {
+                "headline": "Steepest means most decrease per unit",
+                "kind": "equation",
+                "lines": [
+                  "g=(B^\\flat)^{-1}(df_x),\\qquad \\|v\\|_B=1",
+                  "df_x(v)=B(g,v)\\geq-\\|g\\|_B"
+                ]
+              }
+            },
+            {
+              "say": "If g is nonzero, taking the opposite direction attains that lower bound. At zero, every unit direction ties to first order. The derivative alone cannot distinguish them.",
+              "visual": {
+                "headline": "Equality picks out the direction",
+                "kind": "equation",
+                "lines": [
+                  "g\\ne 0\\quad\\Longrightarrow\\quad v_*=-\\frac{g}{\\|g\\|_B}",
+                  "df_x(v_*)=-\\|g\\|_B"
+                ]
+              }
+            },
+            {
+              "say": "Four times a quarter plus one is two. So the new norm of g is the square root of two. Divide by it. That’s exactly the contact point on the ellipse.",
+              "visual": {
+                "headline": "Check the answer",
+                "note": "The largest first-order decrease per unit of this metric is √2.",
+                "kind": "levelSet",
+                "gradient": [
+                  2,
+                  1
+                ],
+                "metric": [
+                  4,
+                  1
+                ],
+                "from": [
+                  4,
+                  1
+                ],
+                "math": "v_*=(-1/2,-1)/\\sqrt{2}"
+              }
+            },
+            {
+              "say": "I’ll slide back to Euclidean length. As you watch, separate what belongs to the function from what belongs to the geometry you chose.",
+              "visual": {
+                "headline": "What changed?",
+                "note": "The covector stayed fixed. Its steepest unit direction moved.",
+                "kind": "levelSet",
+                "gradient": [
+                  2,
+                  1
+                ],
+                "metric": [
+                  1,
+                  1
+                ],
+                "from": [
+                  4,
+                  1
+                ],
+                "math": "df_x(v)=2v_1+v_2"
+              },
+              "hold": 1.3
+            }
+          ],
+          "id": "s3"
+        }
+      ],
+      "check": {
+        "question": "For the same cost, does the move (1, −3) improve it? Compare the steepest unit descent directions for the identity metric and the metric with matrix diag(4, 1).",
+        "answer": "The differential on (1, −3) is 2(1) − 3 = −1, so this finite move decreases the linear cost by 1. For the identity metric, the gradient is (2, 1), giving steepest unit descent (−2, −1)/√5. For diag(4, 1), the gradient is (1/2, 1), whose metric norm is √2, giving steepest unit descent (−1/2, −1)/√2.",
+        "hint": "Evaluate the differential on the move, then apply each inverse metric matrix to the covector (2, 1)."
+      }
+    }
+  ]
+}

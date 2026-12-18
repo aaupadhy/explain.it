@@ -1,0 +1,4811 @@
+{
+  "format": 1,
+  "title": "Two knobs and a score",
+  "summary": "Use a two-knob game to see how choices and directions change a score, and decide whether a move makes the score better.",
+  "thread": "The blue setting counts twice. Orange counts once. Start with both at two, for a score of six. The lower score wins. The sliders can keep going past the window in the picture.",
+  "teaching": {
+    "assumes": [
+      "Adding, subtracting, doubling, simple fractions, and reading a number line"
+    ],
+    "introduces": [
+      "Two settings and a rule for scoring them",
+      "Predicting a move’s effect before trying it",
+      "Two dimensions as two independent choices",
+      "Real numbers as all positions on a number line",
+      "Adding, scaling and reversing moves"
+    ],
+    "approach": "Play one round before naming the terms. Separate the blue and orange contributions so you can explain why two one-step moves do not cancel. Use the same board to name the dimensions and to test a new direction.",
+    "destination": "Given two knob changes, work out the score change and decide whether the move improves a score that should decrease."
+  },
+  "brief": {
+    "topic": "In optimization, what does “a finite-dimensional real vector space” actually buy us? Explain what a direction is and how it changes a score.",
+    "background": "I am in grade five. I can add, subtract, double a number, use simple fractions and read a number line. I have not used letters as numbers or seen coordinate notation. Give me something I can draw. I am curious about how these big words relate to a game.",
+    "goal": "Understand the opening assumption, reason about one move and decide whether that move improves the score.",
+    "preferences": "Start with one choice about two knobs and a score we want to decrease. Build a coherent explanation at my level. Show a small concrete example visually, then uncover the principle and finish with a fresh prediction. Make each visual clarify something the voice alone cannot. Use legible short labels and generous space. Name symbols in words when speaking. Avoid formula dumps. End with a question I can actually solve.",
+    "notes": "An input can be represented by finitely many real coordinates once a basis is fixed. There are still infinitely many possible inputs in every positive finite dimension. Changes can be added and scaled. With two knobs consider cost changing locally at rates 2 units of cost per unit of the first knob and 1 per unit of the second. Small moves score by twice the first change plus the second. Use the exactly linear cost for arithmetic with finite moves. For a differentiable nonlinear cost this rule is first-order, not an exact finite change. In advanced treatments the differential belongs to the dual space. A positive definite symmetric metric B identifies covectors with vectors via its inverse. Self-adjointness alone does not give a norm. A short explanation can omit any material beyond the designated starting knowledge.",
+    "rigor": "intuitive",
+    "lessonCount": 1,
+    "minutes": 2
+  },
+  "voice": {
+    "provider": "kokoro",
+    "id": "af_heart",
+    "speed": 1
+  },
+  "palette": "midnight",
+  "sources": [
+    {
+      "label": "Sheldon Axler · Linear Algebra Done Right, chapter 2",
+      "url": "https://linear.axler.net/LADR4e.pdf#page=41"
+    }
+  ],
+  "lessons": [
+    {
+      "title": "Which way should the knobs move?",
+      "objective": "Use two real-number knob settings to understand a finite-dimensional space, then judge a direction by its score change. Predict and check: blue up one, orange down one raises the score by one. Finally, decide independently whether blue down one and orange up one improves the score.",
+      "id": "l1",
+      "sections": [
+        {
+          "title": "A game with two knobs",
+          "beats": [
+            {
+              "say": "I’ll give you two knobs. The lower score wins. I’ve set them both to two, but the blue knob counts double. What’s my score?",
+              "visual": {
+                "headline": "Can you beat my score?",
+                "kind": "drawing",
+                "engine": "manim",
+                "parts": [
+                  {
+                    "size": 41,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      108,
+                      97
+                    ],
+                    "text": "Blue"
+                  },
+                  {
+                    "size": 6,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      228,
+                      97
+                    ],
+                    "to": [
+                      876,
+                      97
+                    ]
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      258,
+                      84
+                    ],
+                    "to": [
+                      258,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      258,
+                      150
+                    ],
+                    "text": "0"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      404,
+                      84
+                    ],
+                    "to": [
+                      404,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      404,
+                      150
+                    ],
+                    "text": "1"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      550,
+                      84
+                    ],
+                    "to": [
+                      550,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      550,
+                      150
+                    ],
+                    "text": "2"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      696,
+                      84
+                    ],
+                    "to": [
+                      696,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      696,
+                      150
+                    ],
+                    "text": "3"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      842,
+                      84
+                    ],
+                    "to": [
+                      842,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      842,
+                      150
+                    ],
+                    "text": "4"
+                  },
+                  {
+                    "size": 21,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "dot",
+                    "at": [
+                      550,
+                      97
+                    ]
+                  },
+                  {
+                    "size": 41,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      108,
+                      293
+                    ],
+                    "text": "Orange"
+                  },
+                  {
+                    "size": 6,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      228,
+                      293
+                    ],
+                    "to": [
+                      876,
+                      293
+                    ]
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      258,
+                      280
+                    ],
+                    "to": [
+                      258,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      258,
+                      346
+                    ],
+                    "text": "0"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      404,
+                      280
+                    ],
+                    "to": [
+                      404,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      404,
+                      346
+                    ],
+                    "text": "1"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      550,
+                      280
+                    ],
+                    "to": [
+                      550,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      550,
+                      346
+                    ],
+                    "text": "2"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      696,
+                      280
+                    ],
+                    "to": [
+                      696,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      696,
+                      346
+                    ],
+                    "text": "3"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      842,
+                      280
+                    ],
+                    "to": [
+                      842,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      842,
+                      346
+                    ],
+                    "text": "4"
+                  },
+                  {
+                    "size": 21,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "dot",
+                    "at": [
+                      550,
+                      293
+                    ]
+                  },
+                  {
+                    "size": 1.5,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      39,
+                      397
+                    ],
+                    "to": [
+                      948,
+                      397
+                    ]
+                  },
+                  {
+                    "size": 37,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      177,
+                      475
+                    ],
+                    "text": "Blue × 2"
+                  },
+                  {
+                    "size": 37,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      496,
+                      475
+                    ],
+                    "text": "Orange × 1"
+                  },
+                  {
+                    "size": 37,
+                    "color": "gold",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      815,
+                      475
+                    ],
+                    "text": "Score ?"
+                  }
+                ]
+              },
+              "hold": 2.2
+            },
+            {
+              "say": "Blue gives me four points. Orange gives me two. That makes six. Now it’s your turn.",
+              "visual": {
+                "headline": "Start with six points",
+                "kind": "drawing",
+                "engine": "manim",
+                "parts": [
+                  {
+                    "size": 41,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      108,
+                      97
+                    ],
+                    "text": "Blue"
+                  },
+                  {
+                    "size": 6,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      228,
+                      97
+                    ],
+                    "to": [
+                      876,
+                      97
+                    ]
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      258,
+                      84
+                    ],
+                    "to": [
+                      258,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      258,
+                      150
+                    ],
+                    "text": "0"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      404,
+                      84
+                    ],
+                    "to": [
+                      404,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      404,
+                      150
+                    ],
+                    "text": "1"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      550,
+                      84
+                    ],
+                    "to": [
+                      550,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      550,
+                      150
+                    ],
+                    "text": "2"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      696,
+                      84
+                    ],
+                    "to": [
+                      696,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      696,
+                      150
+                    ],
+                    "text": "3"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      842,
+                      84
+                    ],
+                    "to": [
+                      842,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      842,
+                      150
+                    ],
+                    "text": "4"
+                  },
+                  {
+                    "size": 21,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "dot",
+                    "at": [
+                      550,
+                      97
+                    ]
+                  },
+                  {
+                    "size": 41,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      108,
+                      293
+                    ],
+                    "text": "Orange"
+                  },
+                  {
+                    "size": 6,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      228,
+                      293
+                    ],
+                    "to": [
+                      876,
+                      293
+                    ]
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      258,
+                      280
+                    ],
+                    "to": [
+                      258,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      258,
+                      346
+                    ],
+                    "text": "0"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      404,
+                      280
+                    ],
+                    "to": [
+                      404,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      404,
+                      346
+                    ],
+                    "text": "1"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      550,
+                      280
+                    ],
+                    "to": [
+                      550,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      550,
+                      346
+                    ],
+                    "text": "2"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      696,
+                      280
+                    ],
+                    "to": [
+                      696,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      696,
+                      346
+                    ],
+                    "text": "3"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      842,
+                      280
+                    ],
+                    "to": [
+                      842,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      842,
+                      346
+                    ],
+                    "text": "4"
+                  },
+                  {
+                    "size": 21,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "dot",
+                    "at": [
+                      550,
+                      293
+                    ]
+                  },
+                  {
+                    "size": 1.5,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      39,
+                      397
+                    ],
+                    "to": [
+                      948,
+                      397
+                    ]
+                  },
+                  {
+                    "size": 37,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      177,
+                      475
+                    ],
+                    "text": "2 × 2 = 4"
+                  },
+                  {
+                    "size": 37,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      496,
+                      475
+                    ],
+                    "text": "2 × 1 = 2"
+                  },
+                  {
+                    "size": 37,
+                    "color": "gold",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      815,
+                      475
+                    ],
+                    "text": "4 + 2 = 6"
+                  }
+                ]
+              }
+            },
+            {
+              "say": "I’ll slide blue up by one and orange down by one. Same size, opposite ways. Do you think those moves cancel?",
+              "visual": {
+                "headline": "Will the score stay the same?",
+                "kind": "drawing",
+                "engine": "manim",
+                "parts": [
+                  {
+                    "size": 41,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      108,
+                      97
+                    ],
+                    "text": "Blue"
+                  },
+                  {
+                    "size": 6,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      228,
+                      97
+                    ],
+                    "to": [
+                      876,
+                      97
+                    ]
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      258,
+                      84
+                    ],
+                    "to": [
+                      258,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      258,
+                      150
+                    ],
+                    "text": "0"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      404,
+                      84
+                    ],
+                    "to": [
+                      404,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      404,
+                      150
+                    ],
+                    "text": "1"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      550,
+                      84
+                    ],
+                    "to": [
+                      550,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      550,
+                      150
+                    ],
+                    "text": "2"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      696,
+                      84
+                    ],
+                    "to": [
+                      696,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      696,
+                      150
+                    ],
+                    "text": "3"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      842,
+                      84
+                    ],
+                    "to": [
+                      842,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      842,
+                      150
+                    ],
+                    "text": "4"
+                  },
+                  {
+                    "size": 21,
+                    "color": "blue",
+                    "start": 0.03,
+                    "end": 0.68,
+                    "move": [
+                      146,
+                      0
+                    ],
+                    "still": true,
+                    "kind": "dot",
+                    "at": [
+                      550,
+                      97
+                    ]
+                  },
+                  {
+                    "size": 22,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "ring",
+                    "at": [
+                      550,
+                      97
+                    ]
+                  },
+                  {
+                    "size": 5,
+                    "color": "blue",
+                    "end": 0.72,
+                    "kind": "arrow",
+                    "at": [
+                      550,
+                      56
+                    ],
+                    "to": [
+                      696,
+                      56
+                    ]
+                  },
+                  {
+                    "size": 41,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      108,
+                      293
+                    ],
+                    "text": "Orange"
+                  },
+                  {
+                    "size": 6,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      228,
+                      293
+                    ],
+                    "to": [
+                      876,
+                      293
+                    ]
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      258,
+                      280
+                    ],
+                    "to": [
+                      258,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      258,
+                      346
+                    ],
+                    "text": "0"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      404,
+                      280
+                    ],
+                    "to": [
+                      404,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      404,
+                      346
+                    ],
+                    "text": "1"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      550,
+                      280
+                    ],
+                    "to": [
+                      550,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      550,
+                      346
+                    ],
+                    "text": "2"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      696,
+                      280
+                    ],
+                    "to": [
+                      696,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      696,
+                      346
+                    ],
+                    "text": "3"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      842,
+                      280
+                    ],
+                    "to": [
+                      842,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      842,
+                      346
+                    ],
+                    "text": "4"
+                  },
+                  {
+                    "size": 21,
+                    "color": "coral",
+                    "start": 0.03,
+                    "end": 0.68,
+                    "move": [
+                      -146,
+                      0
+                    ],
+                    "still": true,
+                    "kind": "dot",
+                    "at": [
+                      550,
+                      293
+                    ]
+                  },
+                  {
+                    "size": 22,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "ring",
+                    "at": [
+                      550,
+                      293
+                    ]
+                  },
+                  {
+                    "size": 5,
+                    "color": "coral",
+                    "end": 0.72,
+                    "kind": "arrow",
+                    "at": [
+                      550,
+                      252
+                    ],
+                    "to": [
+                      404,
+                      252
+                    ]
+                  },
+                  {
+                    "size": 1.5,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      39,
+                      397
+                    ],
+                    "to": [
+                      948,
+                      397
+                    ]
+                  },
+                  {
+                    "size": 37,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      177,
+                      475
+                    ],
+                    "text": "Up 1"
+                  },
+                  {
+                    "size": 37,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      496,
+                      475
+                    ],
+                    "text": "Down 1"
+                  },
+                  {
+                    "size": 37,
+                    "color": "gold",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      815,
+                      475
+                    ],
+                    "text": "Score ?"
+                  }
+                ]
+              },
+              "hold": 3.2
+            },
+            {
+              "say": "Look at the blue side. It adds two points. Orange only takes away one. The score goes up by one, from six to seven. We did worse!",
+              "visual": {
+                "headline": "One step isn’t always one point",
+                "kind": "drawing",
+                "engine": "manim",
+                "parts": [
+                  {
+                    "size": 41,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      108,
+                      97
+                    ],
+                    "text": "Blue"
+                  },
+                  {
+                    "size": 6,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      228,
+                      97
+                    ],
+                    "to": [
+                      876,
+                      97
+                    ]
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      258,
+                      84
+                    ],
+                    "to": [
+                      258,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      258,
+                      150
+                    ],
+                    "text": "0"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      404,
+                      84
+                    ],
+                    "to": [
+                      404,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      404,
+                      150
+                    ],
+                    "text": "1"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      550,
+                      84
+                    ],
+                    "to": [
+                      550,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      550,
+                      150
+                    ],
+                    "text": "2"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      696,
+                      84
+                    ],
+                    "to": [
+                      696,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      696,
+                      150
+                    ],
+                    "text": "3"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      842,
+                      84
+                    ],
+                    "to": [
+                      842,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      842,
+                      150
+                    ],
+                    "text": "4"
+                  },
+                  {
+                    "size": 21,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "dot",
+                    "at": [
+                      696,
+                      97
+                    ]
+                  },
+                  {
+                    "size": 41,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      108,
+                      293
+                    ],
+                    "text": "Orange"
+                  },
+                  {
+                    "size": 6,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      228,
+                      293
+                    ],
+                    "to": [
+                      876,
+                      293
+                    ]
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      258,
+                      280
+                    ],
+                    "to": [
+                      258,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      258,
+                      346
+                    ],
+                    "text": "0"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      404,
+                      280
+                    ],
+                    "to": [
+                      404,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      404,
+                      346
+                    ],
+                    "text": "1"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      550,
+                      280
+                    ],
+                    "to": [
+                      550,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      550,
+                      346
+                    ],
+                    "text": "2"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      696,
+                      280
+                    ],
+                    "to": [
+                      696,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      696,
+                      346
+                    ],
+                    "text": "3"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      842,
+                      280
+                    ],
+                    "to": [
+                      842,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      842,
+                      346
+                    ],
+                    "text": "4"
+                  },
+                  {
+                    "size": 21,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "dot",
+                    "at": [
+                      404,
+                      293
+                    ]
+                  },
+                  {
+                    "size": 1.5,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      39,
+                      397
+                    ],
+                    "to": [
+                      948,
+                      397
+                    ]
+                  },
+                  {
+                    "size": 37,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      177,
+                      475
+                    ],
+                    "text": "Adds 2"
+                  },
+                  {
+                    "size": 37,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      496,
+                      475
+                    ],
+                    "text": "Takes off 1"
+                  },
+                  {
+                    "size": 37,
+                    "color": "gold",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      815,
+                      475
+                    ],
+                    "text": "6 + 1 = 7"
+                  }
+                ]
+              }
+            },
+            {
+              "say": "It’s like trading a two-point coin for a one-point coin. We moved the same number of spaces, but each space has a different price.",
+              "visual": {
+                "headline": "Count what each step is worth",
+                "kind": "drawing",
+                "engine": "manim",
+                "parts": [
+                  {
+                    "size": 41,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      108,
+                      97
+                    ],
+                    "text": "Blue"
+                  },
+                  {
+                    "size": 6,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      228,
+                      97
+                    ],
+                    "to": [
+                      876,
+                      97
+                    ]
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      258,
+                      84
+                    ],
+                    "to": [
+                      258,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      258,
+                      150
+                    ],
+                    "text": "0"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      404,
+                      84
+                    ],
+                    "to": [
+                      404,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      404,
+                      150
+                    ],
+                    "text": "1"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      550,
+                      84
+                    ],
+                    "to": [
+                      550,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      550,
+                      150
+                    ],
+                    "text": "2"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      696,
+                      84
+                    ],
+                    "to": [
+                      696,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      696,
+                      150
+                    ],
+                    "text": "3"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      842,
+                      84
+                    ],
+                    "to": [
+                      842,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      842,
+                      150
+                    ],
+                    "text": "4"
+                  },
+                  {
+                    "size": 21,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "dot",
+                    "at": [
+                      696,
+                      97
+                    ]
+                  },
+                  {
+                    "size": 41,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      108,
+                      293
+                    ],
+                    "text": "Orange"
+                  },
+                  {
+                    "size": 6,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      228,
+                      293
+                    ],
+                    "to": [
+                      876,
+                      293
+                    ]
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      258,
+                      280
+                    ],
+                    "to": [
+                      258,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      258,
+                      346
+                    ],
+                    "text": "0"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      404,
+                      280
+                    ],
+                    "to": [
+                      404,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      404,
+                      346
+                    ],
+                    "text": "1"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      550,
+                      280
+                    ],
+                    "to": [
+                      550,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      550,
+                      346
+                    ],
+                    "text": "2"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      696,
+                      280
+                    ],
+                    "to": [
+                      696,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      696,
+                      346
+                    ],
+                    "text": "3"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      842,
+                      280
+                    ],
+                    "to": [
+                      842,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      842,
+                      346
+                    ],
+                    "text": "4"
+                  },
+                  {
+                    "size": 21,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "dot",
+                    "at": [
+                      404,
+                      293
+                    ]
+                  },
+                  {
+                    "size": 1.5,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      39,
+                      397
+                    ],
+                    "to": [
+                      948,
+                      397
+                    ]
+                  },
+                  {
+                    "size": 37,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      177,
+                      475
+                    ],
+                    "text": "2 per step"
+                  },
+                  {
+                    "size": 37,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      496,
+                      475
+                    ],
+                    "text": "1 per step"
+                  },
+                  {
+                    "size": 37,
+                    "color": "gold",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      815,
+                      475
+                    ],
+                    "text": "Score 7"
+                  }
+                ]
+              }
+            }
+          ],
+          "id": "s1"
+        },
+        {
+          "title": "The big words behind the game",
+          "beats": [
+            {
+              "say": "Now, tell a friend how to copy your board over the phone. You need two numbers. Three for blue and one for orange. Either knob can move without the other.",
+              "visual": {
+                "headline": "Two numbers describe this board",
+                "kind": "drawing",
+                "engine": "manim",
+                "parts": [
+                  {
+                    "size": 41,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      108,
+                      97
+                    ],
+                    "text": "Blue"
+                  },
+                  {
+                    "size": 6,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      228,
+                      97
+                    ],
+                    "to": [
+                      876,
+                      97
+                    ]
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      258,
+                      84
+                    ],
+                    "to": [
+                      258,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      258,
+                      150
+                    ],
+                    "text": "0"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      404,
+                      84
+                    ],
+                    "to": [
+                      404,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      404,
+                      150
+                    ],
+                    "text": "1"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      550,
+                      84
+                    ],
+                    "to": [
+                      550,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      550,
+                      150
+                    ],
+                    "text": "2"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      696,
+                      84
+                    ],
+                    "to": [
+                      696,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      696,
+                      150
+                    ],
+                    "text": "3"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      842,
+                      84
+                    ],
+                    "to": [
+                      842,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      842,
+                      150
+                    ],
+                    "text": "4"
+                  },
+                  {
+                    "size": 21,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "dot",
+                    "at": [
+                      696,
+                      97
+                    ]
+                  },
+                  {
+                    "size": 41,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      108,
+                      293
+                    ],
+                    "text": "Orange"
+                  },
+                  {
+                    "size": 6,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      228,
+                      293
+                    ],
+                    "to": [
+                      876,
+                      293
+                    ]
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      258,
+                      280
+                    ],
+                    "to": [
+                      258,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      258,
+                      346
+                    ],
+                    "text": "0"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      404,
+                      280
+                    ],
+                    "to": [
+                      404,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      404,
+                      346
+                    ],
+                    "text": "1"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      550,
+                      280
+                    ],
+                    "to": [
+                      550,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      550,
+                      346
+                    ],
+                    "text": "2"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      696,
+                      280
+                    ],
+                    "to": [
+                      696,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      696,
+                      346
+                    ],
+                    "text": "3"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      842,
+                      280
+                    ],
+                    "to": [
+                      842,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      842,
+                      346
+                    ],
+                    "text": "4"
+                  },
+                  {
+                    "size": 21,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "dot",
+                    "at": [
+                      404,
+                      293
+                    ]
+                  },
+                  {
+                    "size": 1.5,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      39,
+                      397
+                    ],
+                    "to": [
+                      948,
+                      397
+                    ]
+                  },
+                  {
+                    "size": 37,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      177,
+                      475
+                    ],
+                    "text": "Blue is 3"
+                  },
+                  {
+                    "size": 37,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      496,
+                      475
+                    ],
+                    "text": "Orange is 1"
+                  },
+                  {
+                    "size": 37,
+                    "color": "gold",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      815,
+                      475
+                    ],
+                    "text": "Score 7"
+                  }
+                ]
+              }
+            },
+            {
+              "say": "We call those two independent choices two dimensions. Finite means we can finish counting the knobs. But can we finish counting the settings?",
+              "visual": {
+                "headline": "Two knobs. How many settings?",
+                "kind": "drawing",
+                "engine": "manim",
+                "parts": [
+                  {
+                    "size": 41,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      108,
+                      97
+                    ],
+                    "text": "Blue"
+                  },
+                  {
+                    "size": 6,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      228,
+                      97
+                    ],
+                    "to": [
+                      876,
+                      97
+                    ]
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      258,
+                      84
+                    ],
+                    "to": [
+                      258,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      258,
+                      150
+                    ],
+                    "text": "0"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      404,
+                      84
+                    ],
+                    "to": [
+                      404,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      404,
+                      150
+                    ],
+                    "text": "1"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      550,
+                      84
+                    ],
+                    "to": [
+                      550,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      550,
+                      150
+                    ],
+                    "text": "2"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      696,
+                      84
+                    ],
+                    "to": [
+                      696,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      696,
+                      150
+                    ],
+                    "text": "3"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      842,
+                      84
+                    ],
+                    "to": [
+                      842,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      842,
+                      150
+                    ],
+                    "text": "4"
+                  },
+                  {
+                    "size": 21,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "dot",
+                    "at": [
+                      696,
+                      97
+                    ]
+                  },
+                  {
+                    "size": 41,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      108,
+                      293
+                    ],
+                    "text": "Orange"
+                  },
+                  {
+                    "size": 6,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      228,
+                      293
+                    ],
+                    "to": [
+                      876,
+                      293
+                    ]
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      258,
+                      280
+                    ],
+                    "to": [
+                      258,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      258,
+                      346
+                    ],
+                    "text": "0"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      404,
+                      280
+                    ],
+                    "to": [
+                      404,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      404,
+                      346
+                    ],
+                    "text": "1"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      550,
+                      280
+                    ],
+                    "to": [
+                      550,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      550,
+                      346
+                    ],
+                    "text": "2"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      696,
+                      280
+                    ],
+                    "to": [
+                      696,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      696,
+                      346
+                    ],
+                    "text": "3"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      842,
+                      280
+                    ],
+                    "to": [
+                      842,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      842,
+                      346
+                    ],
+                    "text": "4"
+                  },
+                  {
+                    "size": 21,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "dot",
+                    "at": [
+                      404,
+                      293
+                    ]
+                  },
+                  {
+                    "size": 1.5,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      39,
+                      397
+                    ],
+                    "to": [
+                      948,
+                      397
+                    ]
+                  },
+                  {
+                    "size": 45,
+                    "color": "gold",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      500,
+                      481
+                    ],
+                    "text": "How many places can blue stop?"
+                  }
+                ]
+              },
+              "hold": 1.7
+            },
+            {
+              "say": "Look between zero and one. Blue can stop halfway. And halfway again. Imagine both lines stretching forever, with every spot allowed. These are real number lines.",
+              "visual": {
+                "headline": "Keep going halfway",
+                "kind": "drawing",
+                "engine": "manim",
+                "parts": [
+                  {
+                    "size": 41,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      108,
+                      97
+                    ],
+                    "text": "Blue"
+                  },
+                  {
+                    "size": 6,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      228,
+                      97
+                    ],
+                    "to": [
+                      876,
+                      97
+                    ]
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      258,
+                      84
+                    ],
+                    "to": [
+                      258,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      258,
+                      150
+                    ],
+                    "text": "0"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      404,
+                      84
+                    ],
+                    "to": [
+                      404,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      404,
+                      150
+                    ],
+                    "text": "1"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      550,
+                      84
+                    ],
+                    "to": [
+                      550,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      550,
+                      150
+                    ],
+                    "text": "2"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      696,
+                      84
+                    ],
+                    "to": [
+                      696,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      696,
+                      150
+                    ],
+                    "text": "3"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      842,
+                      84
+                    ],
+                    "to": [
+                      842,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      842,
+                      150
+                    ],
+                    "text": "4"
+                  },
+                  {
+                    "size": 21,
+                    "color": "blue",
+                    "start": 0.35,
+                    "end": 0.8,
+                    "move": [
+                      -36.5,
+                      0
+                    ],
+                    "still": true,
+                    "kind": "dot",
+                    "at": [
+                      331,
+                      97
+                    ]
+                  },
+                  {
+                    "size": 22,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "ring",
+                    "at": [
+                      331,
+                      97
+                    ]
+                  },
+                  {
+                    "size": 5,
+                    "color": "blue",
+                    "end": 0.72,
+                    "kind": "arrow",
+                    "at": [
+                      331,
+                      56
+                    ],
+                    "to": [
+                      294.5,
+                      56
+                    ]
+                  },
+                  {
+                    "size": 31,
+                    "color": "gold",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      331,
+                      151
+                    ],
+                    "text": "½"
+                  },
+                  {
+                    "size": 41,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      108,
+                      293
+                    ],
+                    "text": "Orange"
+                  },
+                  {
+                    "size": 6,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      228,
+                      293
+                    ],
+                    "to": [
+                      876,
+                      293
+                    ]
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      258,
+                      280
+                    ],
+                    "to": [
+                      258,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      258,
+                      346
+                    ],
+                    "text": "0"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      404,
+                      280
+                    ],
+                    "to": [
+                      404,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      404,
+                      346
+                    ],
+                    "text": "1"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      550,
+                      280
+                    ],
+                    "to": [
+                      550,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      550,
+                      346
+                    ],
+                    "text": "2"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      696,
+                      280
+                    ],
+                    "to": [
+                      696,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      696,
+                      346
+                    ],
+                    "text": "3"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      842,
+                      280
+                    ],
+                    "to": [
+                      842,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      842,
+                      346
+                    ],
+                    "text": "4"
+                  },
+                  {
+                    "size": 21,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "dot",
+                    "at": [
+                      404,
+                      293
+                    ]
+                  },
+                  {
+                    "size": 1.5,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      39,
+                      397
+                    ],
+                    "to": [
+                      948,
+                      397
+                    ]
+                  },
+                  {
+                    "size": 45,
+                    "color": "gold",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      500,
+                      481
+                    ],
+                    "text": "½, then ¼"
+                  }
+                ]
+              }
+            },
+            {
+              "say": "Now give your friend a move. Blue up one, orange down one. That pair of changes is a direction. You can follow it even if you start somewhere else.",
+              "visual": {
+                "headline": "A move has two parts",
+                "kind": "drawing",
+                "engine": "manim",
+                "parts": [
+                  {
+                    "size": 41,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      108,
+                      97
+                    ],
+                    "text": "Blue"
+                  },
+                  {
+                    "size": 6,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      228,
+                      97
+                    ],
+                    "to": [
+                      876,
+                      97
+                    ]
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      258,
+                      84
+                    ],
+                    "to": [
+                      258,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      258,
+                      150
+                    ],
+                    "text": "0"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      404,
+                      84
+                    ],
+                    "to": [
+                      404,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      404,
+                      150
+                    ],
+                    "text": "1"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      550,
+                      84
+                    ],
+                    "to": [
+                      550,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      550,
+                      150
+                    ],
+                    "text": "2"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      696,
+                      84
+                    ],
+                    "to": [
+                      696,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      696,
+                      150
+                    ],
+                    "text": "3"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      842,
+                      84
+                    ],
+                    "to": [
+                      842,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      842,
+                      150
+                    ],
+                    "text": "4"
+                  },
+                  {
+                    "size": 21,
+                    "color": "blue",
+                    "start": 0.03,
+                    "end": 0.68,
+                    "move": [
+                      146,
+                      0
+                    ],
+                    "still": true,
+                    "kind": "dot",
+                    "at": [
+                      404,
+                      97
+                    ]
+                  },
+                  {
+                    "size": 22,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "ring",
+                    "at": [
+                      404,
+                      97
+                    ]
+                  },
+                  {
+                    "size": 5,
+                    "color": "blue",
+                    "end": 0.72,
+                    "kind": "arrow",
+                    "at": [
+                      404,
+                      56
+                    ],
+                    "to": [
+                      550,
+                      56
+                    ]
+                  },
+                  {
+                    "size": 41,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      108,
+                      293
+                    ],
+                    "text": "Orange"
+                  },
+                  {
+                    "size": 6,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      228,
+                      293
+                    ],
+                    "to": [
+                      876,
+                      293
+                    ]
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      258,
+                      280
+                    ],
+                    "to": [
+                      258,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      258,
+                      346
+                    ],
+                    "text": "0"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      404,
+                      280
+                    ],
+                    "to": [
+                      404,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      404,
+                      346
+                    ],
+                    "text": "1"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      550,
+                      280
+                    ],
+                    "to": [
+                      550,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      550,
+                      346
+                    ],
+                    "text": "2"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      696,
+                      280
+                    ],
+                    "to": [
+                      696,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      696,
+                      346
+                    ],
+                    "text": "3"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      842,
+                      280
+                    ],
+                    "to": [
+                      842,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      842,
+                      346
+                    ],
+                    "text": "4"
+                  },
+                  {
+                    "size": 21,
+                    "color": "coral",
+                    "start": 0.03,
+                    "end": 0.68,
+                    "move": [
+                      -146,
+                      0
+                    ],
+                    "still": true,
+                    "kind": "dot",
+                    "at": [
+                      696,
+                      293
+                    ]
+                  },
+                  {
+                    "size": 22,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "ring",
+                    "at": [
+                      696,
+                      293
+                    ]
+                  },
+                  {
+                    "size": 5,
+                    "color": "coral",
+                    "end": 0.72,
+                    "kind": "arrow",
+                    "at": [
+                      696,
+                      252
+                    ],
+                    "to": [
+                      550,
+                      252
+                    ]
+                  },
+                  {
+                    "size": 1.5,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      39,
+                      397
+                    ],
+                    "to": [
+                      948,
+                      397
+                    ]
+                  },
+                  {
+                    "size": 37,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      177,
+                      475
+                    ],
+                    "text": "Up 1"
+                  },
+                  {
+                    "size": 37,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      496,
+                      475
+                    ],
+                    "text": "Down 1"
+                  },
+                  {
+                    "size": 37,
+                    "color": "gold",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      815,
+                      475
+                    ],
+                    "text": "Adds 1"
+                  }
+                ]
+              }
+            },
+            {
+              "say": "You can add moves by doing one after the other. You can also take half a move by halving both steps. That’s how arrows work in a vector space.",
+              "visual": {
+                "headline": "Half a move",
+                "kind": "drawing",
+                "engine": "manim",
+                "parts": [
+                  {
+                    "size": 41,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      108,
+                      97
+                    ],
+                    "text": "Blue"
+                  },
+                  {
+                    "size": 6,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      228,
+                      97
+                    ],
+                    "to": [
+                      876,
+                      97
+                    ]
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      258,
+                      84
+                    ],
+                    "to": [
+                      258,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      258,
+                      150
+                    ],
+                    "text": "0"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      404,
+                      84
+                    ],
+                    "to": [
+                      404,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      404,
+                      150
+                    ],
+                    "text": "1"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      550,
+                      84
+                    ],
+                    "to": [
+                      550,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      550,
+                      150
+                    ],
+                    "text": "2"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      696,
+                      84
+                    ],
+                    "to": [
+                      696,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      696,
+                      150
+                    ],
+                    "text": "3"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      842,
+                      84
+                    ],
+                    "to": [
+                      842,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      842,
+                      150
+                    ],
+                    "text": "4"
+                  },
+                  {
+                    "size": 21,
+                    "color": "blue",
+                    "start": 0.03,
+                    "end": 0.68,
+                    "move": [
+                      73,
+                      0
+                    ],
+                    "still": true,
+                    "kind": "dot",
+                    "at": [
+                      550,
+                      97
+                    ]
+                  },
+                  {
+                    "size": 22,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "ring",
+                    "at": [
+                      550,
+                      97
+                    ]
+                  },
+                  {
+                    "size": 5,
+                    "color": "blue",
+                    "end": 0.72,
+                    "kind": "arrow",
+                    "at": [
+                      550,
+                      56
+                    ],
+                    "to": [
+                      623,
+                      56
+                    ]
+                  },
+                  {
+                    "size": 41,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      108,
+                      293
+                    ],
+                    "text": "Orange"
+                  },
+                  {
+                    "size": 6,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      228,
+                      293
+                    ],
+                    "to": [
+                      876,
+                      293
+                    ]
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      258,
+                      280
+                    ],
+                    "to": [
+                      258,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      258,
+                      346
+                    ],
+                    "text": "0"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      404,
+                      280
+                    ],
+                    "to": [
+                      404,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      404,
+                      346
+                    ],
+                    "text": "1"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      550,
+                      280
+                    ],
+                    "to": [
+                      550,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      550,
+                      346
+                    ],
+                    "text": "2"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      696,
+                      280
+                    ],
+                    "to": [
+                      696,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      696,
+                      346
+                    ],
+                    "text": "3"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      842,
+                      280
+                    ],
+                    "to": [
+                      842,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      842,
+                      346
+                    ],
+                    "text": "4"
+                  },
+                  {
+                    "size": 21,
+                    "color": "coral",
+                    "start": 0.03,
+                    "end": 0.68,
+                    "move": [
+                      -73,
+                      0
+                    ],
+                    "still": true,
+                    "kind": "dot",
+                    "at": [
+                      550,
+                      293
+                    ]
+                  },
+                  {
+                    "size": 22,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "ring",
+                    "at": [
+                      550,
+                      293
+                    ]
+                  },
+                  {
+                    "size": 5,
+                    "color": "coral",
+                    "end": 0.72,
+                    "kind": "arrow",
+                    "at": [
+                      550,
+                      252
+                    ],
+                    "to": [
+                      477,
+                      252
+                    ]
+                  },
+                  {
+                    "size": 1.5,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      39,
+                      397
+                    ],
+                    "to": [
+                      948,
+                      397
+                    ]
+                  },
+                  {
+                    "size": 37,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      177,
+                      475
+                    ],
+                    "text": "Up ½"
+                  },
+                  {
+                    "size": 37,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      496,
+                      475
+                    ],
+                    "text": "Down ½"
+                  },
+                  {
+                    "size": 37,
+                    "color": "gold",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      815,
+                      475
+                    ],
+                    "text": "Adds ½"
+                  }
+                ]
+              }
+            },
+            {
+              "say": "Put the words together. A finite dimensional real vector space lets us describe the whole position with a fixed number of number lines, and combine moves like these.",
+              "visual": {
+                "headline": "A finite-dimensional real vector space",
+                "kind": "drawing",
+                "engine": "manim",
+                "parts": [
+                  {
+                    "size": 41,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      108,
+                      97
+                    ],
+                    "text": "Blue"
+                  },
+                  {
+                    "size": 6,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      228,
+                      97
+                    ],
+                    "to": [
+                      876,
+                      97
+                    ]
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      258,
+                      84
+                    ],
+                    "to": [
+                      258,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      258,
+                      150
+                    ],
+                    "text": "0"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      404,
+                      84
+                    ],
+                    "to": [
+                      404,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      404,
+                      150
+                    ],
+                    "text": "1"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      550,
+                      84
+                    ],
+                    "to": [
+                      550,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      550,
+                      150
+                    ],
+                    "text": "2"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      696,
+                      84
+                    ],
+                    "to": [
+                      696,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      696,
+                      150
+                    ],
+                    "text": "3"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      842,
+                      84
+                    ],
+                    "to": [
+                      842,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      842,
+                      150
+                    ],
+                    "text": "4"
+                  },
+                  {
+                    "size": 21,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "dot",
+                    "at": [
+                      623,
+                      97
+                    ]
+                  },
+                  {
+                    "size": 41,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      108,
+                      293
+                    ],
+                    "text": "Orange"
+                  },
+                  {
+                    "size": 6,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      228,
+                      293
+                    ],
+                    "to": [
+                      876,
+                      293
+                    ]
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      258,
+                      280
+                    ],
+                    "to": [
+                      258,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      258,
+                      346
+                    ],
+                    "text": "0"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      404,
+                      280
+                    ],
+                    "to": [
+                      404,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      404,
+                      346
+                    ],
+                    "text": "1"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      550,
+                      280
+                    ],
+                    "to": [
+                      550,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      550,
+                      346
+                    ],
+                    "text": "2"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      696,
+                      280
+                    ],
+                    "to": [
+                      696,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      696,
+                      346
+                    ],
+                    "text": "3"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      842,
+                      280
+                    ],
+                    "to": [
+                      842,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      842,
+                      346
+                    ],
+                    "text": "4"
+                  },
+                  {
+                    "size": 21,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "dot",
+                    "at": [
+                      477,
+                      293
+                    ]
+                  },
+                  {
+                    "size": 1.5,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      39,
+                      397
+                    ],
+                    "to": [
+                      948,
+                      397
+                    ]
+                  },
+                  {
+                    "size": 45,
+                    "color": "gold",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      500,
+                      481
+                    ],
+                    "text": "Two numbers pin down a position"
+                  }
+                ]
+              }
+            },
+            {
+              "say": "Your turn. Start again at six. This time blue goes down one and orange goes up one. Try to beat me. Tell me why your move works.",
+              "visual": {
+                "headline": "Can you beat six?",
+                "kind": "drawing",
+                "engine": "manim",
+                "parts": [
+                  {
+                    "size": 41,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      108,
+                      97
+                    ],
+                    "text": "Blue"
+                  },
+                  {
+                    "size": 6,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      228,
+                      97
+                    ],
+                    "to": [
+                      876,
+                      97
+                    ]
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      258,
+                      84
+                    ],
+                    "to": [
+                      258,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      258,
+                      150
+                    ],
+                    "text": "0"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      404,
+                      84
+                    ],
+                    "to": [
+                      404,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      404,
+                      150
+                    ],
+                    "text": "1"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      550,
+                      84
+                    ],
+                    "to": [
+                      550,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      550,
+                      150
+                    ],
+                    "text": "2"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      696,
+                      84
+                    ],
+                    "to": [
+                      696,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      696,
+                      150
+                    ],
+                    "text": "3"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      842,
+                      84
+                    ],
+                    "to": [
+                      842,
+                      110
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      842,
+                      150
+                    ],
+                    "text": "4"
+                  },
+                  {
+                    "size": 21,
+                    "color": "blue",
+                    "start": 0.03,
+                    "end": 0.68,
+                    "move": [
+                      -146,
+                      0
+                    ],
+                    "still": true,
+                    "kind": "dot",
+                    "at": [
+                      550,
+                      97
+                    ]
+                  },
+                  {
+                    "size": 22,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "ring",
+                    "at": [
+                      550,
+                      97
+                    ]
+                  },
+                  {
+                    "size": 5,
+                    "color": "blue",
+                    "end": 0.72,
+                    "kind": "arrow",
+                    "at": [
+                      550,
+                      56
+                    ],
+                    "to": [
+                      404,
+                      56
+                    ]
+                  },
+                  {
+                    "size": 41,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      108,
+                      293
+                    ],
+                    "text": "Orange"
+                  },
+                  {
+                    "size": 6,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      228,
+                      293
+                    ],
+                    "to": [
+                      876,
+                      293
+                    ]
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      258,
+                      280
+                    ],
+                    "to": [
+                      258,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      258,
+                      346
+                    ],
+                    "text": "0"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      404,
+                      280
+                    ],
+                    "to": [
+                      404,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      404,
+                      346
+                    ],
+                    "text": "1"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      550,
+                      280
+                    ],
+                    "to": [
+                      550,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      550,
+                      346
+                    ],
+                    "text": "2"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      696,
+                      280
+                    ],
+                    "to": [
+                      696,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      696,
+                      346
+                    ],
+                    "text": "3"
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      842,
+                      280
+                    ],
+                    "to": [
+                      842,
+                      306
+                    ]
+                  },
+                  {
+                    "size": 32,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      842,
+                      346
+                    ],
+                    "text": "4"
+                  },
+                  {
+                    "size": 21,
+                    "color": "coral",
+                    "start": 0.03,
+                    "end": 0.68,
+                    "move": [
+                      146,
+                      0
+                    ],
+                    "still": true,
+                    "kind": "dot",
+                    "at": [
+                      550,
+                      293
+                    ]
+                  },
+                  {
+                    "size": 22,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "ring",
+                    "at": [
+                      550,
+                      293
+                    ]
+                  },
+                  {
+                    "size": 5,
+                    "color": "coral",
+                    "end": 0.72,
+                    "kind": "arrow",
+                    "at": [
+                      550,
+                      252
+                    ],
+                    "to": [
+                      696,
+                      252
+                    ]
+                  },
+                  {
+                    "size": 1.5,
+                    "color": "soft",
+                    "still": true,
+                    "kind": "line",
+                    "at": [
+                      39,
+                      397
+                    ],
+                    "to": [
+                      948,
+                      397
+                    ]
+                  },
+                  {
+                    "size": 37,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      177,
+                      475
+                    ],
+                    "text": "Down 1"
+                  },
+                  {
+                    "size": 37,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      496,
+                      475
+                    ],
+                    "text": "Up 1"
+                  },
+                  {
+                    "size": 37,
+                    "color": "gold",
+                    "still": true,
+                    "kind": "label",
+                    "at": [
+                      815,
+                      475
+                    ],
+                    "text": "Score ?"
+                  }
+                ]
+              },
+              "hold": 3.6
+            }
+          ],
+          "id": "s2"
+        }
+      ],
+      "check": {
+        "question": "In the same game, blue goes down one and orange goes up one. Does the score improve? Find the score change.",
+        "answer": "Blue goes from two to one, so you lose two points. Orange goes from two to three and adds one back. The score falls from six to five. You win by one.",
+        "hint": "Cover the orange line for a moment. How much does one blue step take off the score?"
+      }
+    }
+  ]
+}

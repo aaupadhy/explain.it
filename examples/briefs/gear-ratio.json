@@ -1,0 +1,9 @@
+{
+  "topic": "Why does a bigger gear turn more slowly?",
+  "background": "I'm 12. I can count teeth and divide whole numbers. I know what a bicycle wheel is but have never studied mechanics.",
+  "goal": "Predict the direction and number of turns of a second gear. Explain why it has to move at that speed, even if I turn the first gear faster.",
+  "rigor": "intuitive",
+  "minutes": 2,
+  "lessonCount": 1,
+  "preferences": "Let me watch a pair of real 3D gears turn and follow one marked tooth. Give me a moment to predict what happens. Use a simple drawing where counting helps."
+}

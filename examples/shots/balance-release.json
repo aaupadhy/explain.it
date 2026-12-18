@@ -1,0 +1,1663 @@
+{
+  "scene": "objects",
+  "camera": [
+    {
+      "at": 0,
+      "yaw": 0,
+      "pitch": 0,
+      "width": 11.5,
+      "target": [
+        0,
+        0,
+        -0.18
+      ]
+    }
+  ],
+  "lens": 110,
+  "lighting": "studio",
+  "objects": [
+    {
+      "id": "sole",
+      "kind": "box",
+      "color": "#284051",
+      "finish": "steel",
+      "size": [
+        9.48,
+        1.12,
+        0.116
+      ],
+      "bevel": 0.05,
+      "position": [
+        0,
+        0,
+        -1.982
+      ]
+    },
+    {
+      "id": "base",
+      "kind": "box",
+      "color": "#b5773f",
+      "finish": "wood",
+      "size": [
+        9.36,
+        1.08,
+        0.16
+      ],
+      "bevel": 0.047,
+      "position": [
+        0,
+        0,
+        -1.856
+      ]
+    },
+    {
+      "id": "inlay",
+      "kind": "box",
+      "color": "#db9c46",
+      "finish": "brass",
+      "size": [
+        9.24,
+        0.012,
+        0.029
+      ],
+      "bevel": 0.004,
+      "position": [
+        0,
+        -0.543,
+        -1.873
+      ]
+    },
+    {
+      "id": "plinth",
+      "kind": "box",
+      "color": "#284051",
+      "finish": "steel",
+      "size": [
+        1.72,
+        1.02,
+        0.112
+      ],
+      "bevel": 0.044,
+      "position": [
+        0,
+        0,
+        -1.725
+      ]
+    },
+    {
+      "id": "saddle-l",
+      "kind": "box",
+      "color": "#284051",
+      "finish": "steel",
+      "size": [
+        0.32,
+        0.62,
+        0.3900701569449976
+      ],
+      "bevel": 0.039,
+      "position": [
+        -4.26,
+        0,
+        -1.5849649215275012
+      ]
+    },
+    {
+      "id": "stop-l",
+      "kind": "cylinder",
+      "color": "#586b76",
+      "finish": "matte",
+      "size": [
+        0.2,
+        0.2,
+        0.72
+      ],
+      "bevel": 0.012,
+      "position": [
+        -4.26,
+        0,
+        -1.3899298430550024
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "cap-l",
+      "kind": "cylinder",
+      "color": "#db9c46",
+      "finish": "brass",
+      "size": [
+        0.092,
+        0.092,
+        0.02
+      ],
+      "bevel": 0.012,
+      "position": [
+        -4.26,
+        -0.372,
+        -1.3899298430550024
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "brace-l-near",
+      "kind": "box",
+      "color": "#284051",
+      "finish": "steel",
+      "size": [
+        0.167,
+        0.12,
+        1.8183783984638622
+      ],
+      "bevel": 0.031,
+      "position": [
+        -0.28,
+        -0.36,
+        -0.865
+      ],
+      "rotation": [
+        0,
+        17.936737210308372,
+        0
+      ]
+    },
+    {
+      "id": "brace-l-far",
+      "kind": "box",
+      "color": "#284051",
+      "finish": "steel",
+      "size": [
+        0.167,
+        0.12,
+        1.8183783984638622
+      ],
+      "bevel": 0.031,
+      "position": [
+        -0.28,
+        0.36,
+        -0.865
+      ],
+      "rotation": [
+        0,
+        17.936737210308372,
+        0
+      ]
+    },
+    {
+      "id": "saddle-r",
+      "kind": "box",
+      "color": "#284051",
+      "finish": "steel",
+      "size": [
+        0.32,
+        0.62,
+        0.3900701569449976
+      ],
+      "bevel": 0.039,
+      "position": [
+        4.26,
+        0,
+        -1.5849649215275012
+      ]
+    },
+    {
+      "id": "stop-r",
+      "kind": "cylinder",
+      "color": "#586b76",
+      "finish": "matte",
+      "size": [
+        0.2,
+        0.2,
+        0.72
+      ],
+      "bevel": 0.012,
+      "position": [
+        4.26,
+        0,
+        -1.3899298430550024
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "cap-r",
+      "kind": "cylinder",
+      "color": "#db9c46",
+      "finish": "brass",
+      "size": [
+        0.092,
+        0.092,
+        0.02
+      ],
+      "bevel": 0.012,
+      "position": [
+        4.26,
+        -0.372,
+        -1.3899298430550024
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "brace-r-near",
+      "kind": "box",
+      "color": "#284051",
+      "finish": "steel",
+      "size": [
+        0.167,
+        0.12,
+        1.8183783984638622
+      ],
+      "bevel": 0.031,
+      "position": [
+        0.28,
+        -0.36,
+        -0.865
+      ],
+      "rotation": [
+        0,
+        -17.936737210308372,
+        0
+      ]
+    },
+    {
+      "id": "brace-r-far",
+      "kind": "box",
+      "color": "#284051",
+      "finish": "steel",
+      "size": [
+        0.167,
+        0.12,
+        1.8183783984638622
+      ],
+      "bevel": 0.031,
+      "position": [
+        0.28,
+        0.36,
+        -0.865
+      ],
+      "rotation": [
+        0,
+        -17.936737210308372,
+        0
+      ]
+    },
+    {
+      "id": "bearing",
+      "kind": "cylinder",
+      "color": "#284051",
+      "finish": "steel",
+      "size": [
+        0.504,
+        0.504,
+        0.89
+      ],
+      "bevel": 0.012,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "rim",
+      "kind": "cylinder",
+      "color": "#db9c46",
+      "finish": "brass",
+      "size": [
+        0.39,
+        0.39,
+        0.065
+      ],
+      "bevel": 0.012,
+      "position": [
+        0,
+        -0.46,
+        0
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "axle",
+      "kind": "cylinder",
+      "color": "#a4b5bc",
+      "finish": "steel",
+      "size": [
+        0.238,
+        0.238,
+        0.065
+      ],
+      "bevel": 0.012,
+      "position": [
+        0,
+        -0.5,
+        0
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "hub",
+      "kind": "cylinder",
+      "color": "#284051",
+      "finish": "steel",
+      "size": [
+        0.15,
+        0.15,
+        0.014
+      ],
+      "bevel": 0.012,
+      "position": [
+        0,
+        -0.535,
+        0
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "slot",
+      "kind": "box",
+      "color": "#db9c46",
+      "finish": "brass",
+      "size": [
+        0.095,
+        0.015,
+        0.021
+      ],
+      "bevel": 0.003,
+      "position": [
+        0,
+        -0.548,
+        0
+      ]
+    },
+    {
+      "id": "pivot",
+      "kind": "group",
+      "keys": [
+        {
+          "at": 0.3,
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "ease": "linear"
+        },
+        {
+          "at": 0.3264705882352941,
+          "rotation": [
+            0,
+            -0.05397666667950337,
+            0
+          ],
+          "ease": "linear"
+        },
+        {
+          "at": 0.3529411764705882,
+          "rotation": [
+            0,
+            -0.2066213722505574,
+            0
+          ],
+          "ease": "linear"
+        },
+        {
+          "at": 0.37941176470588234,
+          "rotation": [
+            0,
+            -0.4718101138613549,
+            0
+          ],
+          "ease": "linear"
+        },
+        {
+          "at": 0.40588235294117647,
+          "rotation": [
+            0,
+            -0.826480116223234,
+            0
+          ],
+          "ease": "linear"
+        },
+        {
+          "at": 0.4323529411764706,
+          "rotation": [
+            0,
+            -1.3028661623911928,
+            0
+          ],
+          "ease": "linear"
+        },
+        {
+          "at": 0.45882352941176474,
+          "rotation": [
+            0,
+            -1.8871764793945425,
+            0
+          ],
+          "ease": "linear"
+        },
+        {
+          "at": 0.4852941176470588,
+          "rotation": [
+            0,
+            -2.547041192655016,
+            0
+          ],
+          "ease": "linear"
+        },
+        {
+          "at": 0.5117647058823529,
+          "rotation": [
+            0,
+            -3.342398943728547,
+            0
+          ],
+          "ease": "linear"
+        },
+        {
+          "at": 0.538235294117647,
+          "rotation": [
+            0,
+            -4.204017653115878,
+            0
+          ],
+          "ease": "linear"
+        },
+        {
+          "at": 0.5647058823529412,
+          "rotation": [
+            0,
+            -5.210117862963957,
+            0
+          ],
+          "ease": "linear"
+        },
+        {
+          "at": 0.5911764705882353,
+          "rotation": [
+            0,
+            -6.273070521991814,
+            0
+          ],
+          "ease": "linear"
+        },
+        {
+          "at": 0.6176470588235294,
+          "rotation": [
+            0,
+            -7.489304828155015,
+            0
+          ],
+          "ease": "linear"
+        },
+        {
+          "at": 0.6441176470588235,
+          "rotation": [
+            0,
+            -8.812564982015939,
+            0
+          ],
+          "ease": "linear"
+        },
+        {
+          "at": 0.6705882352941177,
+          "rotation": [
+            0,
+            -10.1781130364644,
+            0
+          ],
+          "ease": "linear"
+        },
+        {
+          "at": 0.6970588235294117,
+          "rotation": [
+            0,
+            -11.709660794458367,
+            0
+          ],
+          "ease": "linear"
+        },
+        {
+          "at": 0.7235294117647059,
+          "rotation": [
+            0,
+            -13.273531385024425,
+            0
+          ],
+          "ease": "linear"
+        },
+        {
+          "at": 0.75,
+          "rotation": [
+            0,
+            -15,
+            0
+          ],
+          "ease": "linear"
+        }
+      ]
+    },
+    {
+      "id": "beam",
+      "parent": "pivot",
+      "kind": "box",
+      "color": "#b5773f",
+      "finish": "wood",
+      "size": [
+        9.1,
+        0.41,
+        0.28
+      ],
+      "bevel": 0.027,
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "keyway",
+      "parent": "pivot",
+      "kind": "box",
+      "color": "#284051",
+      "finish": "steel",
+      "size": [
+        8.94,
+        0.016,
+        0.052
+      ],
+      "bevel": 0.005,
+      "position": [
+        0,
+        -0.208,
+        0
+      ]
+    },
+    {
+      "id": "guide",
+      "parent": "pivot",
+      "kind": "box",
+      "color": "#a4b5bc",
+      "finish": "steel",
+      "size": [
+        8.93,
+        0.006,
+        0.012
+      ],
+      "bevel": 0.003,
+      "position": [
+        0,
+        -0.217,
+        0.004
+      ]
+    },
+    {
+      "id": "mark-blue-1",
+      "parent": "pivot",
+      "kind": "box",
+      "color": "#284051",
+      "finish": "matte",
+      "size": [
+        0.017,
+        0.015,
+        0.048
+      ],
+      "bevel": 0.003,
+      "position": [
+        -0.25,
+        -0.211,
+        0.09
+      ]
+    },
+    {
+      "id": "mark-blue-2",
+      "parent": "pivot",
+      "kind": "box",
+      "color": "#284051",
+      "finish": "matte",
+      "size": [
+        0.017,
+        0.015,
+        0.048
+      ],
+      "bevel": 0.003,
+      "position": [
+        -0.5,
+        -0.211,
+        0.09
+      ]
+    },
+    {
+      "id": "mark-blue-3",
+      "parent": "pivot",
+      "kind": "box",
+      "color": "#284051",
+      "finish": "matte",
+      "size": [
+        0.017,
+        0.015,
+        0.048
+      ],
+      "bevel": 0.003,
+      "position": [
+        -0.75,
+        -0.211,
+        0.09
+      ]
+    },
+    {
+      "id": "mark-blue-4",
+      "parent": "pivot",
+      "kind": "box",
+      "color": "#fff4c8",
+      "finish": "ceramic",
+      "size": [
+        0.041,
+        0.015,
+        0.093
+      ],
+      "bevel": 0.003,
+      "position": [
+        -1,
+        -0.211,
+        0.09
+      ]
+    },
+    {
+      "id": "mark-blue-5",
+      "parent": "pivot",
+      "kind": "box",
+      "color": "#284051",
+      "finish": "matte",
+      "size": [
+        0.017,
+        0.015,
+        0.048
+      ],
+      "bevel": 0.003,
+      "position": [
+        -1.25,
+        -0.211,
+        0.09
+      ]
+    },
+    {
+      "id": "mark-blue-6",
+      "parent": "pivot",
+      "kind": "box",
+      "color": "#284051",
+      "finish": "matte",
+      "size": [
+        0.017,
+        0.015,
+        0.048
+      ],
+      "bevel": 0.003,
+      "position": [
+        -1.5,
+        -0.211,
+        0.09
+      ]
+    },
+    {
+      "id": "mark-blue-7",
+      "parent": "pivot",
+      "kind": "box",
+      "color": "#284051",
+      "finish": "matte",
+      "size": [
+        0.017,
+        0.015,
+        0.048
+      ],
+      "bevel": 0.003,
+      "position": [
+        -1.75,
+        -0.211,
+        0.09
+      ]
+    },
+    {
+      "id": "mark-blue-8",
+      "parent": "pivot",
+      "kind": "box",
+      "color": "#fff4c8",
+      "finish": "ceramic",
+      "size": [
+        0.041,
+        0.015,
+        0.093
+      ],
+      "bevel": 0.003,
+      "position": [
+        -2,
+        -0.211,
+        0.09
+      ]
+    },
+    {
+      "id": "mark-blue-9",
+      "parent": "pivot",
+      "kind": "box",
+      "color": "#284051",
+      "finish": "matte",
+      "size": [
+        0.017,
+        0.015,
+        0.048
+      ],
+      "bevel": 0.003,
+      "position": [
+        -2.25,
+        -0.211,
+        0.09
+      ]
+    },
+    {
+      "id": "mark-blue-10",
+      "parent": "pivot",
+      "kind": "box",
+      "color": "#284051",
+      "finish": "matte",
+      "size": [
+        0.017,
+        0.015,
+        0.048
+      ],
+      "bevel": 0.003,
+      "position": [
+        -2.5,
+        -0.211,
+        0.09
+      ]
+    },
+    {
+      "id": "mark-blue-11",
+      "parent": "pivot",
+      "kind": "box",
+      "color": "#284051",
+      "finish": "matte",
+      "size": [
+        0.017,
+        0.015,
+        0.048
+      ],
+      "bevel": 0.003,
+      "position": [
+        -2.75,
+        -0.211,
+        0.09
+      ]
+    },
+    {
+      "id": "mark-blue-12",
+      "parent": "pivot",
+      "kind": "box",
+      "color": "#fff4c8",
+      "finish": "ceramic",
+      "size": [
+        0.041,
+        0.015,
+        0.093
+      ],
+      "bevel": 0.003,
+      "position": [
+        -3,
+        -0.211,
+        0.09
+      ]
+    },
+    {
+      "id": "mark-blue-13",
+      "parent": "pivot",
+      "kind": "box",
+      "color": "#284051",
+      "finish": "matte",
+      "size": [
+        0.017,
+        0.015,
+        0.048
+      ],
+      "bevel": 0.003,
+      "position": [
+        -3.25,
+        -0.211,
+        0.09
+      ]
+    },
+    {
+      "id": "mark-blue-14",
+      "parent": "pivot",
+      "kind": "box",
+      "color": "#284051",
+      "finish": "matte",
+      "size": [
+        0.017,
+        0.015,
+        0.048
+      ],
+      "bevel": 0.003,
+      "position": [
+        -3.5,
+        -0.211,
+        0.09
+      ]
+    },
+    {
+      "id": "mark-blue-15",
+      "parent": "pivot",
+      "kind": "box",
+      "color": "#284051",
+      "finish": "matte",
+      "size": [
+        0.017,
+        0.015,
+        0.048
+      ],
+      "bevel": 0.003,
+      "position": [
+        -3.75,
+        -0.211,
+        0.09
+      ]
+    },
+    {
+      "id": "mark-blue-16",
+      "parent": "pivot",
+      "kind": "box",
+      "color": "#fff4c8",
+      "finish": "ceramic",
+      "size": [
+        0.041,
+        0.015,
+        0.093
+      ],
+      "bevel": 0.003,
+      "position": [
+        -4,
+        -0.211,
+        0.09
+      ]
+    },
+    {
+      "id": "mark-blue-17",
+      "parent": "pivot",
+      "kind": "box",
+      "color": "#284051",
+      "finish": "matte",
+      "size": [
+        0.017,
+        0.015,
+        0.048
+      ],
+      "bevel": 0.003,
+      "position": [
+        -4.25,
+        -0.211,
+        0.09
+      ]
+    },
+    {
+      "id": "end-blue",
+      "parent": "pivot",
+      "kind": "box",
+      "color": "#db9c46",
+      "finish": "brass",
+      "size": [
+        0.13,
+        0.432,
+        0.305
+      ],
+      "bevel": 0.019,
+      "position": [
+        -4.486,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "mark-amber-1",
+      "parent": "pivot",
+      "kind": "box",
+      "color": "#284051",
+      "finish": "matte",
+      "size": [
+        0.017,
+        0.015,
+        0.048
+      ],
+      "bevel": 0.003,
+      "position": [
+        0.25,
+        -0.211,
+        0.09
+      ]
+    },
+    {
+      "id": "mark-amber-2",
+      "parent": "pivot",
+      "kind": "box",
+      "color": "#284051",
+      "finish": "matte",
+      "size": [
+        0.017,
+        0.015,
+        0.048
+      ],
+      "bevel": 0.003,
+      "position": [
+        0.5,
+        -0.211,
+        0.09
+      ]
+    },
+    {
+      "id": "mark-amber-3",
+      "parent": "pivot",
+      "kind": "box",
+      "color": "#284051",
+      "finish": "matte",
+      "size": [
+        0.017,
+        0.015,
+        0.048
+      ],
+      "bevel": 0.003,
+      "position": [
+        0.75,
+        -0.211,
+        0.09
+      ]
+    },
+    {
+      "id": "mark-amber-4",
+      "parent": "pivot",
+      "kind": "box",
+      "color": "#fff4c8",
+      "finish": "ceramic",
+      "size": [
+        0.041,
+        0.015,
+        0.093
+      ],
+      "bevel": 0.003,
+      "position": [
+        1,
+        -0.211,
+        0.09
+      ]
+    },
+    {
+      "id": "mark-amber-5",
+      "parent": "pivot",
+      "kind": "box",
+      "color": "#284051",
+      "finish": "matte",
+      "size": [
+        0.017,
+        0.015,
+        0.048
+      ],
+      "bevel": 0.003,
+      "position": [
+        1.25,
+        -0.211,
+        0.09
+      ]
+    },
+    {
+      "id": "mark-amber-6",
+      "parent": "pivot",
+      "kind": "box",
+      "color": "#284051",
+      "finish": "matte",
+      "size": [
+        0.017,
+        0.015,
+        0.048
+      ],
+      "bevel": 0.003,
+      "position": [
+        1.5,
+        -0.211,
+        0.09
+      ]
+    },
+    {
+      "id": "mark-amber-7",
+      "parent": "pivot",
+      "kind": "box",
+      "color": "#284051",
+      "finish": "matte",
+      "size": [
+        0.017,
+        0.015,
+        0.048
+      ],
+      "bevel": 0.003,
+      "position": [
+        1.75,
+        -0.211,
+        0.09
+      ]
+    },
+    {
+      "id": "mark-amber-8",
+      "parent": "pivot",
+      "kind": "box",
+      "color": "#fff4c8",
+      "finish": "ceramic",
+      "size": [
+        0.041,
+        0.015,
+        0.093
+      ],
+      "bevel": 0.003,
+      "position": [
+        2,
+        -0.211,
+        0.09
+      ]
+    },
+    {
+      "id": "mark-amber-9",
+      "parent": "pivot",
+      "kind": "box",
+      "color": "#284051",
+      "finish": "matte",
+      "size": [
+        0.017,
+        0.015,
+        0.048
+      ],
+      "bevel": 0.003,
+      "position": [
+        2.25,
+        -0.211,
+        0.09
+      ]
+    },
+    {
+      "id": "mark-amber-10",
+      "parent": "pivot",
+      "kind": "box",
+      "color": "#284051",
+      "finish": "matte",
+      "size": [
+        0.017,
+        0.015,
+        0.048
+      ],
+      "bevel": 0.003,
+      "position": [
+        2.5,
+        -0.211,
+        0.09
+      ]
+    },
+    {
+      "id": "mark-amber-11",
+      "parent": "pivot",
+      "kind": "box",
+      "color": "#284051",
+      "finish": "matte",
+      "size": [
+        0.017,
+        0.015,
+        0.048
+      ],
+      "bevel": 0.003,
+      "position": [
+        2.75,
+        -0.211,
+        0.09
+      ]
+    },
+    {
+      "id": "mark-amber-12",
+      "parent": "pivot",
+      "kind": "box",
+      "color": "#fff4c8",
+      "finish": "ceramic",
+      "size": [
+        0.041,
+        0.015,
+        0.093
+      ],
+      "bevel": 0.003,
+      "position": [
+        3,
+        -0.211,
+        0.09
+      ]
+    },
+    {
+      "id": "mark-amber-13",
+      "parent": "pivot",
+      "kind": "box",
+      "color": "#284051",
+      "finish": "matte",
+      "size": [
+        0.017,
+        0.015,
+        0.048
+      ],
+      "bevel": 0.003,
+      "position": [
+        3.25,
+        -0.211,
+        0.09
+      ]
+    },
+    {
+      "id": "mark-amber-14",
+      "parent": "pivot",
+      "kind": "box",
+      "color": "#284051",
+      "finish": "matte",
+      "size": [
+        0.017,
+        0.015,
+        0.048
+      ],
+      "bevel": 0.003,
+      "position": [
+        3.5,
+        -0.211,
+        0.09
+      ]
+    },
+    {
+      "id": "mark-amber-15",
+      "parent": "pivot",
+      "kind": "box",
+      "color": "#284051",
+      "finish": "matte",
+      "size": [
+        0.017,
+        0.015,
+        0.048
+      ],
+      "bevel": 0.003,
+      "position": [
+        3.75,
+        -0.211,
+        0.09
+      ]
+    },
+    {
+      "id": "mark-amber-16",
+      "parent": "pivot",
+      "kind": "box",
+      "color": "#fff4c8",
+      "finish": "ceramic",
+      "size": [
+        0.041,
+        0.015,
+        0.093
+      ],
+      "bevel": 0.003,
+      "position": [
+        4,
+        -0.211,
+        0.09
+      ]
+    },
+    {
+      "id": "mark-amber-17",
+      "parent": "pivot",
+      "kind": "box",
+      "color": "#284051",
+      "finish": "matte",
+      "size": [
+        0.017,
+        0.015,
+        0.048
+      ],
+      "bevel": 0.003,
+      "position": [
+        4.25,
+        -0.211,
+        0.09
+      ]
+    },
+    {
+      "id": "end-amber",
+      "parent": "pivot",
+      "kind": "box",
+      "color": "#db9c46",
+      "finish": "brass",
+      "size": [
+        0.13,
+        0.432,
+        0.305
+      ],
+      "bevel": 0.019,
+      "position": [
+        4.486,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "load0-mount",
+      "parent": "pivot",
+      "kind": "group",
+      "position": [
+        -1.365,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "load0",
+      "parent": "load0-mount",
+      "kind": "box",
+      "color": "#409fd4",
+      "finish": "ceramic",
+      "size": [
+        0.331,
+        0.592,
+        0.7
+      ],
+      "bevel": 0.047,
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "load0-rim",
+      "parent": "load0-mount",
+      "kind": "cylinder",
+      "color": "#db9c46",
+      "finish": "brass",
+      "size": [
+        0.22,
+        0.22,
+        0.041
+      ],
+      "bevel": 0.012,
+      "position": [
+        0,
+        -0.3,
+        0
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "load0-screw",
+      "parent": "load0-mount",
+      "kind": "cylinder",
+      "color": "#284051",
+      "finish": "steel",
+      "size": [
+        0.132,
+        0.132,
+        0.032
+      ],
+      "bevel": 0.007,
+      "position": [
+        0,
+        -0.329,
+        0
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "load0-slot",
+      "parent": "load0-mount",
+      "kind": "box",
+      "color": "#a4b5bc",
+      "finish": "steel",
+      "size": [
+        0.089,
+        0.012,
+        0.022
+      ],
+      "bevel": 0.003,
+      "position": [
+        0,
+        -0.348,
+        0
+      ],
+      "rotation": [
+        0,
+        -35,
+        0
+      ]
+    },
+    {
+      "id": "load1-mount",
+      "parent": "pivot",
+      "kind": "group",
+      "position": [
+        -1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "load1",
+      "parent": "load1-mount",
+      "kind": "box",
+      "color": "#409fd4",
+      "finish": "ceramic",
+      "size": [
+        0.331,
+        0.592,
+        0.7
+      ],
+      "bevel": 0.047,
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "load1-rim",
+      "parent": "load1-mount",
+      "kind": "cylinder",
+      "color": "#db9c46",
+      "finish": "brass",
+      "size": [
+        0.22,
+        0.22,
+        0.041
+      ],
+      "bevel": 0.012,
+      "position": [
+        0,
+        -0.3,
+        0
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "load1-screw",
+      "parent": "load1-mount",
+      "kind": "cylinder",
+      "color": "#284051",
+      "finish": "steel",
+      "size": [
+        0.132,
+        0.132,
+        0.032
+      ],
+      "bevel": 0.007,
+      "position": [
+        0,
+        -0.329,
+        0
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "load1-slot",
+      "parent": "load1-mount",
+      "kind": "box",
+      "color": "#a4b5bc",
+      "finish": "steel",
+      "size": [
+        0.089,
+        0.012,
+        0.022
+      ],
+      "bevel": 0.003,
+      "position": [
+        0,
+        -0.348,
+        0
+      ],
+      "rotation": [
+        0,
+        -35,
+        0
+      ]
+    },
+    {
+      "id": "load2-mount",
+      "parent": "pivot",
+      "kind": "group",
+      "position": [
+        -0.635,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "load2",
+      "parent": "load2-mount",
+      "kind": "box",
+      "color": "#409fd4",
+      "finish": "ceramic",
+      "size": [
+        0.331,
+        0.592,
+        0.7
+      ],
+      "bevel": 0.047,
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "load2-rim",
+      "parent": "load2-mount",
+      "kind": "cylinder",
+      "color": "#db9c46",
+      "finish": "brass",
+      "size": [
+        0.22,
+        0.22,
+        0.041
+      ],
+      "bevel": 0.012,
+      "position": [
+        0,
+        -0.3,
+        0
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "load2-screw",
+      "parent": "load2-mount",
+      "kind": "cylinder",
+      "color": "#284051",
+      "finish": "steel",
+      "size": [
+        0.132,
+        0.132,
+        0.032
+      ],
+      "bevel": 0.007,
+      "position": [
+        0,
+        -0.329,
+        0
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "load2-slot",
+      "parent": "load2-mount",
+      "kind": "box",
+      "color": "#a4b5bc",
+      "finish": "steel",
+      "size": [
+        0.089,
+        0.012,
+        0.022
+      ],
+      "bevel": 0.003,
+      "position": [
+        0,
+        -0.348,
+        0
+      ],
+      "rotation": [
+        0,
+        -35,
+        0
+      ]
+    },
+    {
+      "id": "slider-mount",
+      "parent": "pivot",
+      "kind": "group",
+      "position": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "slider",
+      "parent": "slider-mount",
+      "kind": "box",
+      "color": "#ee7726",
+      "finish": "ceramic",
+      "size": [
+        0.331,
+        0.592,
+        0.7
+      ],
+      "bevel": 0.047,
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "slider-rim",
+      "parent": "slider-mount",
+      "kind": "cylinder",
+      "color": "#db9c46",
+      "finish": "brass",
+      "size": [
+        0.22,
+        0.22,
+        0.041
+      ],
+      "bevel": 0.012,
+      "position": [
+        0,
+        -0.3,
+        0
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "slider-screw",
+      "parent": "slider-mount",
+      "kind": "cylinder",
+      "color": "#284051",
+      "finish": "steel",
+      "size": [
+        0.132,
+        0.132,
+        0.032
+      ],
+      "bevel": 0.007,
+      "position": [
+        0,
+        -0.329,
+        0
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "slider-slot",
+      "parent": "slider-mount",
+      "kind": "box",
+      "color": "#a4b5bc",
+      "finish": "steel",
+      "size": [
+        0.089,
+        0.012,
+        0.022
+      ],
+      "bevel": 0.003,
+      "position": [
+        0,
+        -0.348,
+        0
+      ],
+      "rotation": [
+        0,
+        -35,
+        0
+      ]
+    }
+  ],
+  "floor": -2.04,
+  "duration": 6
+}

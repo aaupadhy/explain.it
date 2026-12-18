@@ -1,0 +1,274 @@
+WEBVTT
+
+00:00:00.520 --> 00:00:03.844
+See that little dial? It sets how many litres we make.
+
+00:00:03.844 --> 00:00:06.006
+I’ve hidden the entire price curve.
+
+00:00:06.006 --> 00:00:08.228
+All you can see is your setting, your bill,
+
+00:00:08.228 --> 00:00:09.930
+and one extra reading.
+
+00:00:10.587 --> 00:00:14.069
+Right now we’re making nothing. The bill is nine dollars.
+
+00:00:14.069 --> 00:00:17.531
+That last number, minus six, is the slope of the price curve,
+
+00:00:17.531 --> 00:00:18.872
+right where we’re sitting.
+
+00:00:19.514 --> 00:00:23.064
+What does that buy you? Suppose I nudge the dial to the right by a
+
+00:00:23.064 --> 00:00:26.613
+tenth of a litre. By about how much should the bill change?
+
+00:00:29.967 --> 00:00:31.811
+Well, six dollars less per litre,
+
+00:00:31.811 --> 00:00:33.594
+times a tenth of a litre.
+
+00:00:33.594 --> 00:00:35.818
+I’d expect to save sixty cents.
+
+00:00:35.818 --> 00:00:38.383
+Let’s check. Eight dollars forty one.
+
+00:00:38.383 --> 00:00:40.347
+We saved fifty nine cents.
+
+00:00:41.041 --> 00:00:43.725
+Now I want to try something a little reckless.
+
+00:00:43.725 --> 00:00:47.312
+Start over, and trust that same slope for a whole litre.
+
+00:00:47.312 --> 00:00:49.916
+It promises a saving of six dollars.
+
+00:00:49.916 --> 00:00:51.880
+How much do we actually save?
+
+00:00:54.774 --> 00:00:56.797
+Five. Let me pull back the curtain.
+
+00:00:56.797 --> 00:00:59.140
+The gold line is what we expected.
+
+00:00:59.140 --> 00:01:01.003
+The curve is what we paid.
+
+00:01:01.003 --> 00:01:03.125
+The further you trust that straight line,
+
+00:01:03.125 --> 00:01:05.188
+the more expensive the surprise.
+
+00:01:06.234 --> 00:01:07.996
+You recognize this curve.
+
+00:01:07.996 --> 00:01:10.879
+We pay the square of our miss from three litres.
+
+00:01:10.879 --> 00:01:14.483
+Take its derivative and you’ll find that minus six again.
+
+00:01:14.483 --> 00:01:18.207
+Let’s use this familiar machine to test a rule we could use on an
+
+00:01:18.207 --> 00:01:19.588
+unfamiliar one.
+
+00:01:20.213 --> 00:01:23.735
+The rule is to subtract a little of the slope from the setting.
+
+00:01:23.735 --> 00:01:26.076
+A negative slope moves us right.
+
+00:01:26.076 --> 00:01:29.277
+Over here, a positive slope sends us left.
+
+00:01:29.277 --> 00:01:32.238
+It even suggests shorter moves near the bottom.
+
+00:01:32.920 --> 00:01:35.783
+How much is a little? I’ve given you a second dial,
+
+00:01:35.783 --> 00:01:37.784
+called eta, to control that.
+
+00:01:37.784 --> 00:01:40.286
+Set it to a quarter. Starting at zero,
+
+00:01:40.286 --> 00:01:42.948
+we subtract a quarter of negative six.
+
+00:01:42.948 --> 00:01:44.830
+That puts us at one and a half.
+
+00:01:45.467 --> 00:01:49.009
+This is the bit I like. Leave your hand off that second dial.
+
+00:01:49.009 --> 00:01:51.110
+The machine measures the slope again.
+
+00:01:51.110 --> 00:01:54.772
+Now it’s minus three. So how far does it move this time?
+
+00:01:57.554 --> 00:01:59.315
+Three quarters of a litre.
+
+00:01:59.315 --> 00:02:01.537
+Run it again. And again.
+
+00:02:01.537 --> 00:02:05.480
+Each step takes us exactly halfway across the gap that’s left.
+
+00:02:05.480 --> 00:02:08.923
+We call this way of repeatedly stepping against the slope gradient
+
+00:02:08.923 --> 00:02:09.763
+descent.
+
+00:02:10.401 --> 00:02:12.185
+Watch what happens to the bill.
+
+00:02:12.185 --> 00:02:15.312
+When you halve the distance, each side of this square gets cut in
+
+00:02:15.312 --> 00:02:18.580
+half. What fraction of the old bill do we pay?
+
+00:02:21.814 --> 00:02:25.704
+One quarter. So we’re closing in on the answer rather quickly.
+
+00:02:25.704 --> 00:02:28.370
+But if a quarter on the dial gets us halfway there,
+
+00:02:28.370 --> 00:02:29.613
+what would a half do?
+
+00:02:32.467 --> 00:02:34.851
+Straight to three. Every time.
+
+00:02:34.851 --> 00:02:38.457
+You’d have to be quite lucky for this trick to work on another curve.
+
+00:02:38.457 --> 00:02:41.422
+In a minute we’ll see exactly why it works on this one.
+
+00:02:42.467 --> 00:02:44.512
+Here’s a bet. I’ll turn the dial up again,
+
+00:02:44.512 --> 00:02:47.981
+to three quarters. I guarantee that we’ll shoot straight past the
+
+00:02:47.981 --> 00:02:50.447
+answer. Have I ruined the method?
+
+00:02:53.660 --> 00:02:55.883
+We go all the way to four and a half.
+
+00:02:55.883 --> 00:02:59.368
+But hang on. We’re only one and a half away from three.
+
+00:02:59.368 --> 00:03:02.393
+That’s the very same gap we had with the quarter setting.
+
+00:03:02.393 --> 00:03:04.155
+It’s just on the other side.
+
+00:03:04.801 --> 00:03:07.805
+Try it again and the mistake flips sides again.
+
+00:03:07.805 --> 00:03:10.910
+Watch it shrink. Now turn the dial up to one.
+
+00:03:10.910 --> 00:03:12.793
+We go from zero to six.
+
+00:03:12.793 --> 00:03:14.776
+Then right back to zero.
+
+00:03:14.776 --> 00:03:17.180
+What’s the difference between those two movies?
+
+00:03:19.554 --> 00:03:21.418
+Let’s put a sign on the gap.
+
+00:03:21.418 --> 00:03:25.004
+I’ll call it the error. To the left of three it’s negative.
+
+00:03:25.004 --> 00:03:26.928
+To the right it’s positive.
+
+00:03:26.928 --> 00:03:29.713
+Now our little step rule has a lovely feature.
+
+00:03:30.347 --> 00:03:34.331
+The slope of this particular curve is exactly twice that error.
+
+00:03:34.331 --> 00:03:36.413
+So every step takes the old error,
+
+00:03:36.413 --> 00:03:40.197
+and subtracts twice the dial setting times that same error.
+
+00:03:40.854 --> 00:03:43.017
+In other words we’re just multiplying,
+
+00:03:43.017 --> 00:03:45.120
+over and over, by one number.
+
+00:03:45.120 --> 00:03:48.245
+Here’s the quarter setting. We multiply by a half.
+
+00:03:48.245 --> 00:03:51.970
+Here’s three quarters. We multiply by negative a half.
+
+00:03:51.970 --> 00:03:54.213
+That minus sign is the overshoot.
+
+00:03:54.907 --> 00:03:57.570
+Right in the middle, the multiplier is zero.
+
+00:03:57.570 --> 00:03:59.992
+That’s our lucky one-step solution.
+
+00:03:59.992 --> 00:04:02.274
+At the far end it’s negative one.
+
+00:04:02.274 --> 00:04:04.897
+That’s why we kept bouncing back and forth.
+
+00:04:05.514 --> 00:04:07.336
+For every starting point to work,
+
+00:04:07.336 --> 00:04:11.400
+the multiplier has to sit strictly between minus one and one.
+
+00:04:11.400 --> 00:04:13.863
+Read off the matching stretch of the dial.
+
+00:04:13.863 --> 00:04:16.446
+Bigger than zero, smaller than one.
+
+00:04:16.446 --> 00:04:18.888
+That’s the entire answer for this curve.
+
+00:04:19.534 --> 00:04:21.816
+Let me put one last wrinkle in this.
+
+00:04:21.816 --> 00:04:24.298
+Our machine can only make two litres.
+
+00:04:24.298 --> 00:04:27.601
+If it gets there and the slope is still telling it to move right,
+
+00:04:27.601 --> 00:04:29.763
+how can it possibly know it’s done?

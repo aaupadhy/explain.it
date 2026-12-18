@@ -1,0 +1,193 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:04.022
+I’ll keep the cost function fixed and change only how we measure
+
+00:00:04.022 --> 00:00:08.044
+distance. Can that rotate the direction of steepest descent?
+
+00:00:08.044 --> 00:00:10.105
+Let’s test it with two settings.
+
+00:00:10.767 --> 00:00:15.034
+Fix a basis. Your finite dimensional real space becomes a list of
+
+00:00:15.034 --> 00:00:19.321
+coordinates. Our two knobs range over the entire real plane,
+
+00:00:19.321 --> 00:00:22.747
+and cost is twice the first coordinate plus the second.
+
+00:00:23.400 --> 00:00:25.202
+Start at settings two and one.
+
+00:00:25.202 --> 00:00:27.064
+A direction gives changes:
+
+00:00:27.064 --> 00:00:30.888
+move minus one on the first knob and plus one on the second.
+
+00:00:30.888 --> 00:00:33.130
+Does cost rise or fall?
+
+00:00:36.014 --> 00:00:38.217
+The new settings are one and two.
+
+00:00:38.217 --> 00:00:40.080
+Cost falls from five to four,
+
+00:00:40.080 --> 00:00:43.445
+a change of minus one. Because this cost is linear,
+
+00:00:43.445 --> 00:00:45.488
+the calculation is exact.
+
+00:00:46.574 --> 00:00:49.798
+I want to separate two objects we often conflate.
+
+00:00:49.798 --> 00:00:51.501
+The move is a vector.
+
+00:00:51.501 --> 00:00:54.185
+The differential lives in the dual space.
+
+00:00:54.185 --> 00:00:56.688
+It takes a vector and returns a number.
+
+00:00:57.374 --> 00:00:59.138
+Feed in the move we tried.
+
+00:00:59.138 --> 00:01:01.663
+Its score is minus two plus one.
+
+00:01:01.663 --> 00:01:04.970
+Nothing in that evaluation asks how long the move was.
+
+00:01:04.970 --> 00:01:06.713
+We haven’t chosen a norm.
+
+00:01:07.367 --> 00:01:09.549
+For a differentiable nonlinear cost,
+
+00:01:09.549 --> 00:01:12.451
+this is a first order approximation.
+
+00:01:12.451 --> 00:01:14.873
+If the linear term is strictly negative,
+
+00:01:14.873 --> 00:01:18.676
+it dominates the smaller order remainder for all sufficiently small
+
+00:01:18.676 --> 00:01:20.097
+positive steps.
+
+00:01:21.114 --> 00:01:22.997
+To make “steepest” meaningful,
+
+00:01:22.997 --> 00:01:25.502
+give every candidate the same budget.
+
+00:01:25.502 --> 00:01:27.645
+Here that’s Euclidean length one.
+
+00:01:27.645 --> 00:01:31.332
+Each parallel line collects directions with equal first order cost
+
+00:01:31.332 --> 00:01:32.213
+change.
+
+00:01:32.827 --> 00:01:35.348
+The last contact is a tangency.
+
+00:01:35.348 --> 00:01:37.409
+The radius is normal to that line,
+
+00:01:37.409 --> 00:01:40.430
+pointing downhill. Normalize minus two,
+
+00:01:40.430 --> 00:01:43.472
+minus one, and you’ve found the steepest unit move.
+
+00:01:44.134 --> 00:01:48.819
+What if horizontal motion costs four times as much in squared length?
+
+00:01:48.819 --> 00:01:50.520
+Before I change the picture,
+
+00:01:50.520 --> 00:01:53.363
+which coordinate would you expect to use less of?
+
+00:01:56.420 --> 00:01:59.562
+Watch the horizontal radius shrink to a half.
+
+00:01:59.562 --> 00:02:03.384
+The lines keep their slope because the differential hasn’t changed.
+
+00:02:03.384 --> 00:02:06.405
+But the tangent point swings toward the vertical.
+
+00:02:07.047 --> 00:02:10.708
+To derive that point, represent the differential using a symmetric
+
+00:02:10.708 --> 00:02:13.189
+positive definite form, B.
+
+00:02:13.189 --> 00:02:15.050
+We want a gradient, g,
+
+00:02:15.050 --> 00:02:18.872
+whose inner product with every direction reproduces the differential.
+
+00:02:19.534 --> 00:02:23.458
+Here the inner product multiplies the first component by four.
+
+00:02:23.458 --> 00:02:27.303
+Matching coefficients forces four times the first gradient component
+
+00:02:27.303 --> 00:02:30.546
+to equal two. That component is a half.
+
+00:02:30.546 --> 00:02:32.188
+The second stays one.
+
+00:02:32.874 --> 00:02:35.516
+Why normalize the negative of that vector?
+
+00:02:35.516 --> 00:02:38.459
+Apply Cauchy Schwarz in this very metric.
+
+00:02:38.459 --> 00:02:42.322
+For any unit direction, the differential is bounded below by minus
+
+00:02:42.322 --> 00:02:43.763
+the norm of g.
+
+00:02:44.440 --> 00:02:46.142
+If g is nonzero,
+
+00:02:46.142 --> 00:02:49.785
+taking the opposite direction attains that lower bound.
+
+00:02:49.785 --> 00:02:53.488
+At zero, every unit direction ties to first order.
+
+00:02:53.488 --> 00:02:56.230
+The derivative alone cannot distinguish them.
+
+00:02:56.887 --> 00:02:59.332
+Four times a quarter plus one is two.
+
+00:02:59.332 --> 00:03:02.298
+So the new norm of g is the square root of two.
+
+00:03:02.298 --> 00:03:06.547
+Divide by it. That’s exactly the contact point on the ellipse.
+
+00:03:07.220 --> 00:03:09.703
+I’ll slide back to Euclidean length.
+
+00:03:09.703 --> 00:03:13.468
+As you watch, separate what belongs to the function from what belongs
+
+00:03:13.468 --> 00:03:15.430
+to the geometry you chose.

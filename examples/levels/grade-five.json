@@ -1,0 +1,10 @@
+{
+  "topic": "In optimization, what does “a finite-dimensional real vector space” actually buy us? Explain what a direction is and how it changes a score.",
+  "goal": "Understand the opening assumption, reason about one move and decide whether that move improves the score.",
+  "preferences": "Start with one choice about two knobs and a score we want to decrease. Build a coherent explanation at my level. Show a small concrete example visually, then uncover the principle and finish with a fresh prediction. Make each visual clarify something the voice alone cannot. Use legible short labels and generous space. Name symbols in words when speaking. Avoid formula dumps. End with a question I can actually solve.",
+  "notes": "An input can be represented by finitely many real coordinates once a basis is fixed. There are still infinitely many possible inputs in every positive finite dimension. Changes can be added and scaled. With two knobs consider cost changing locally at rates 2 units of cost per unit of the first knob and 1 per unit of the second. Small moves score by twice the first change plus the second. Use the exactly linear cost for arithmetic with finite moves. For a differentiable nonlinear cost this rule is first-order, not an exact finite change. In advanced treatments the differential belongs to the dual space. A positive definite symmetric metric B identifies covectors with vectors via its inverse. Self-adjointness alone does not give a norm. A short explanation can omit any material beyond the designated starting knowledge.",
+  "lessonCount": 1,
+  "minutes": 2,
+  "rigor": "intuitive",
+  "background": "I am in grade five. I can add, subtract, double a number, use simple fractions and read a number line. I have not used letters as numbers or seen coordinate notation. Give me something I can draw. I am curious about how these big words relate to a game."
+}

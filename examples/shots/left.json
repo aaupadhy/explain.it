@@ -1,0 +1,119 @@
+{
+  "scene": "chambers",
+  "duration": 8,
+  "context": "isolate",
+  "parts": [
+    {
+      "id": "left-atrium",
+      "color": "#f19173",
+      "keys": [
+        {
+          "at": 0.16,
+          "position": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "at": 0.79,
+          "position": [
+            -0.89,
+            0,
+            0.32
+          ]
+        }
+      ]
+    },
+    {
+      "id": "left-ventricle",
+      "color": "#cd483b",
+      "keys": [
+        {
+          "at": 0.16,
+          "position": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "at": 0.79,
+          "position": [
+            0.82,
+            0,
+            -0.3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mitral",
+      "color": "#ebc467",
+      "keys": [
+        {
+          "at": 0.16,
+          "position": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "at": 0.79,
+          "position": [
+            -0.04,
+            -0.1,
+            -0.05
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aortic",
+      "color": "#9ee1bc",
+      "keys": [
+        {
+          "at": 0.16,
+          "position": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "at": 0.79,
+          "position": [
+            0.56,
+            -0.15,
+            0.65
+          ]
+        }
+      ]
+    }
+  ],
+  "camera": [
+    {
+      "at": 0,
+      "yaw": 12,
+      "pitch": 10,
+      "target": [
+        0,
+        -0.04,
+        0.045
+      ],
+      "width": 6.6
+    },
+    {
+      "at": 1,
+      "yaw": 0,
+      "pitch": 5,
+      "target": [
+        -0.01,
+        0.06,
+        0.08
+      ],
+      "width": 8.7
+    }
+  ]
+}

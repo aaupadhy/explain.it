@@ -1,0 +1,10 @@
+{
+  "topic": "How water climbs a hundred-metre redwood without a mechanical pump",
+  "goal": "Explain which end drives the flow, then predict what a humid afternoon or a broken water column does. I want a mental movie I can replay.",
+  "background": "I know about gravity and pressure and can do arithmetic. I've seen giant trees. No botany or thermodynamics.",
+  "rigor": "balanced",
+  "preferences": "Talk directly to me like a curious field guide. Take me from the ground looking up, into a leaf, down to the retreating water film, then back into a single strand of wood. Ask me to predict something. Open with a single 8 to 10 word line that a four-second shot from the forest floor can carry. Use drawings only as fallbacks for real external media the next director will source. Include one precise interactive-feeling visual for the ten metre atmospheric pressure limit if it helps. When zooming inside use a physical analogy and explain just where it stops working. Avoid stacked metaphors. Clean spoken numbers. Keep it tight, no recaps or channel welcome.",
+  "notes": "OpenStax Biology 2e 30.5 and Buffalo State Penaloza Biology 408 ch.11. Consider a dry sunny day with wet soil. Water evaporates from moist internal leaf cell walls into air spaces, vapor diffuses out of stomata. As water recedes in tiny wall pores the meniscus curves more tightly, surface tension lowers liquid pressure, drawing water from xylem. Cohesion maintains continuous columns under tension. Redwood is a conifer with networks of overlapping tracheids linked through pits. No single trunk-length tube. One embolized conduit needn't kill tree. Other factors equal, more humid air lowers evaporation and pull. A pressure difference of one atmosphere supports around ten metres of a water column. A perfect vacuum straw is not how trees work. Avoid implying stomata pump or root pressure explains tall trees.",
+  "lessonCount": 1,
+  "minutes": 2
+}

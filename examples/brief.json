@@ -1,0 +1,9 @@
+{
+  "topic": "Convex optimization",
+  "background": "I can differentiate polynomials and multiply matrices. Optimization proofs are new to me.",
+  "goal": "Fit a constrained model and prove whether I found the best solution.",
+  "rigor": "technical",
+  "preferences": "Start with a picture, then give the actual proof. Use error on a tiny regression problem throughout.",
+  "lessonCount": 4,
+  "minutes": 3
+}

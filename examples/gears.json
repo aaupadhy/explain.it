@@ -1,0 +1,700 @@
+{
+  "format": 1,
+  "title": "Why a bigger gear takes fewer turns",
+  "summary": "Follow a marked tooth on two meshing gears to discover why equal numbers of teeth must pass their meeting point. Use that count to predict direction and turns, then explain why turning the first gear faster changes both speeds but keeps their turn ratio fixed.",
+  "thread": "Use two real 3D gears on fixed axles, viewed from the same side: a blue gear with 12 teeth and an orange gear with 24. Their outer teeth mesh directly without slipping or skipping. Mark one tooth on each gear with a white dot. Beside them, show a simple drawing with countable teeth and matching colors. One clockwise blue turn pushes 12 orange teeth past the meeting point: half an orange turn, counterclockwise. Replay faster to separate speed from turns per turn.",
+  "teaching": {
+    "assumes": [
+      "You can count teeth and divide whole numbers.",
+      "You recognize a complete turn and half a turn.",
+      "You have no mechanics background; explain clockwise using a clock's hands."
+    ],
+    "introduces": [
+      "Meshing: gear teeth fitting into the gaps of another gear",
+      "Meeting point: the place where the teeth push each other",
+      "Turn ratio: how many turns one gear makes for each turn of the other"
+    ],
+    "approach": "Open with the stationary gears: 'If you turn blue once, will orange turn once too?' Give you a quiet prediction pause. Animate slowly and track the marked teeth, then spend most of the two minutes connecting equal tooth counts to unequal turns. Use the drawing to count 12 of orange's 24 teeth. Show opposite movement at contact, replay faster, and finish with a new pair you solve independently. Keep the explanation physical and arithmetic-based, without formulas or a second proof.",
+    "destination": "Given tooth counts and the first gear's direction and turns, predict the second gear's direction and turns. Explain that each passing tooth advances the other gear by one tooth, so a gear with more teeth needs more incoming teeth to complete a turn."
+  },
+  "brief": {
+    "topic": "Why does a bigger gear turn more slowly?",
+    "background": "I'm 12. I can count teeth and divide whole numbers. I know what a bicycle wheel is but have never studied mechanics.",
+    "goal": "Predict the direction and number of turns of a second gear. Explain why it has to move at that speed, even if I turn the first gear faster.",
+    "preferences": "Let me watch a pair of real 3D gears turn and follow one marked tooth. Give me a moment to predict what happens. Use a simple drawing where counting helps.",
+    "notes": "",
+    "rigor": "intuitive",
+    "lessonCount": 1,
+    "minutes": 2
+  },
+  "voice": {
+    "provider": "kokoro",
+    "id": "af_heart",
+    "speed": 1
+  },
+  "palette": "midnight",
+  "sources": [
+    {
+      "label": "Geometry of an involute gear pair",
+      "url": "https://www.tec-science.com/mechanical-power-transmission/involute-gear/calculation-of-involute-gears/"
+    }
+  ],
+  "lessons": [
+    {
+      "title": "Same tooth count passing, different number of turns",
+      "objective": "Predict, then explain why one clockwise turn of a 12-tooth blue gear produces half a counterclockwise turn of a 24-tooth orange gear. Refute 'turning blue faster makes orange catch up in turns' by following the same 12 tooth advances during a faster replay. Independently predict a 10-tooth gear driving a 30-tooth gear for six turns.",
+      "id": "gears",
+      "sections": [
+        {
+          "title": "Follow the marks",
+          "program": {
+            "source": "'use strict';\nconst tau=2*Math.PI;\nconst cx1=500,cx2=950,cy=420,r1=150,r2=300;\nconst cue=t<1?0:t<2?1:2;\nconst phrase=s=>words.includes(s)?at(s):0;\nconst pushAt=words.includes('pushes downward')?phrase('pushes downward'):0.2;\nconst watchAt=words.includes('Watch those edges')?phrase('Watch those edges'):0.55;\nconst oppositeAt=words.includes('opposite ways')?phrase('opposite ways'):0.78;\nconst motionEnd=Math.min(oppositeAt,Math.max(pushAt+0.18,watchAt+0.17));\nlet advance=0;\nif(cue===2)advance=smooth((p-pushAt)/Math.max(0.12,motionEnd-pushAt));\nconst turn1=advance*tau/12,turn2=-turn1/2;\nconst phase2=Math.PI/24;\nfunction polar(cx,yy,r,a){return [cx+r*Math.cos(a),yy+r*Math.sin(a)];}\nfunction gear(cx,r,n,rotation,color){\n  const phase=rotation*n/tau;\n  spurGear(cx,cy+11,n,2*r/n,phase,color,.35,4,.4);\n  spurGear(cx,cy,n,2*r/n,phase,color,.3,4);\n  ring(cx,cy,r-49,color,3,0.55);for(let k=0;k<6;k++){const a=rotation+k*tau/6;const q=polar(cx,cy,r-65,a);const h=polar(cx,cy,39,a);line(h[0],h[1],q[0],q[1],color,15,0.25);}dot(cx,cy,33,'bg');ring(cx,cy,33,color,4);dot(cx,cy,10,'ink');line(cx-17,cy,cx+17,cy,'ink',3,0.7);line(cx,cy-17,cx,cy+17,'ink',3,0.7);}\ngear(cx1,r1,12,turn1,'blue');\ngear(cx2,r2,24,phase2+turn2,'coral');\nconst home1=-Math.PI/2,home2=-Math.PI/2+phase2;\nfunction marker(cx,r,home,rotation,color){const h=polar(cx,cy,r+41,home),hh=polar(cx,cy,r+57,home);line(h[0],h[1],hh[0],hh[1],'ink',7);const old=polar(cx,cy,r+12,home);if(advance>0){ring(old[0],old[1],11,'ink',3,0.25);path(sample(u=>polar(cx,cy,r+12,home+rotation*u),0,1,36),color,3,0.35);}const m=polar(cx,cy,r+12,home+rotation);dot(m[0],m[1],11,'ink');return m;}\nconst m1=marker(cx1,r1,home1,turn1,'blue');\nconst m2=marker(cx2,r2,home2,turn2,'coral');\nif(cue===0){const blueAt=words.includes('twelve teeth')?phrase('twelve teeth'):0.22;const orangeAt=words.includes('twenty-four')?phrase('twenty-four'):0.4;if(p>=blueAt)text('12 teeth',cx1,655,42,'blue');if(p>=orangeAt)text('24 teeth',cx2,821,42,'coral');const marksAt=words.includes('marked tooth')?phrase('marked tooth'):0.6;if(p>=marksAt&&p<0.81){ring(m1[0],m1[1],20,'ink',3);ring(m2[0],m2[1],20,'ink',3);}if(words.includes('axles stay still')&&p>=phrase('axles stay still')){ring(cx1,cy,22,'gold',3);ring(cx2,cy,22,'gold',3);}}\nif(cue===1){text('12 teeth',cx1,655,42,'blue');text('24 teeth',cx2,821,42,'coral');text('Will the orange mark come home?',100,85,38,'ink',1,'left');const ba=words.includes('blue')?phrase('blue'):0.1;const ha=words.includes('come home')?phrase('come home'):0.7;if(p>=ba&&p<ba+0.18)ring(m1[0],m1[1],22,'gold',4);if(p>=ha&&p<ha+0.2){const h=polar(cx2,cy,r2+49,home2);ring(h[0],h[1],21,'gold',4);}}\nif(cue===2){const touchX=cx1+r1;const arcAt=Math.max(motionEnd,oppositeAt);const contactOpacity=1-smooth((p-arcAt)/0.08);ring(touchX,cy,38,'gold',4,contactOpacity);if(p>=pushAt&&p<arcAt){arrow(touchX-34,cy-60,touchX-34,cy+65,'blue',6);arrow(touchX+34,cy-60,touchX+34,cy+65,'coral',6);}if(p>=arcAt){const u=smooth((p-arcAt)/Math.max(0.08,1-arcAt));const end=Math.PI-u*0.8;const rr=205;path(sample(a=>polar(cx2,cy,rr,a),Math.PI,end,40),'coral',5);if(u>0.05){const a=polar(cx2,cy,rr,end+0.1),b=polar(cx2,cy,rr,end);arrow(a[0],a[1],b[0],b[1],'coral',5);}text('Opposite ways',390,100,46,'ink');}}",
+            "formulas": {}
+          },
+          "beats": [
+            {
+              "say": "Two gears have teeth that fit into each other’s gaps. Blue has twelve teeth; orange has twenty-four. Each has one marked tooth. Their axles stay still, but the gears can turn.",
+              "staging": "Render working 3D gears face-on: blue left, 12 teeth; orange right, 24 teeth; pitch radii 1:2. Use correctly meshing geometry and fixed axle centers. Begin stationary. Synchronize tooth-count labels with the spoken counts. Put a white dot on one tooth of each gear and a stationary home tick aligned with each dot. Keep both gears fully visible.",
+              "visual": {
+                "headline": "Follow the marks",
+                "kind": "motion",
+                "range": [
+                  0,
+                  1
+                ]
+              },
+              "hold": 0
+            },
+            {
+              "say": "If blue turns once, will orange’s marked tooth come home too?",
+              "staging": "Hold this exact stationary pair throughout the question. Briefly brighten blue’s dot at “blue” and orange’s home tick at “come home.” Reveal no motion, outcome or answer.",
+              "visual": {
+                "headline": "Will orange’s mark come home?",
+                "kind": "motion",
+                "range": [
+                  1,
+                  2
+                ]
+              },
+              "hold": 3
+            },
+            {
+              "say": "I’ll turn blue clockwise, like a clock’s hands. When its mark comes home, orange’s mark is halfway around. They moved together. Why didn’t they finish together?",
+              "staging": "Rotate blue clockwise one turn and orange counterclockwise half a turn. Briefly show a clockwise arc on blue. Stop with blue’s dot home and orange’s dot opposite home. Remove the arc and hold the endpoint.",
+              "visual": {
+                "kind": "media",
+                "asset": "2e472f0904099670060eff21865054815efe45c53a66b52494f5df4c4e1327ac",
+                "headline": "Follow each marked tooth",
+                "fit": "contain",
+                "clean": true,
+                "playback": "fit"
+              },
+              "spatial": {
+                "shot": {
+                  "scene": "objects",
+                  "camera": [
+                    {
+                      "at": 0,
+                      "yaw": -8,
+                      "pitch": 12,
+                      "width": 7.8,
+                      "target": [
+                        0.55,
+                        0,
+                        0.18
+                      ]
+                    },
+                    {
+                      "at": 1,
+                      "yaw": -8,
+                      "pitch": 12,
+                      "width": 7.8,
+                      "target": [
+                        0.55,
+                        0,
+                        0.18
+                      ]
+                    }
+                  ],
+                  "lens": 70,
+                  "lighting": "studio",
+                  "background": "slate",
+                  "objects": [
+                    {
+                      "id": "gear-rig",
+                      "kind": "group",
+                      "position": [
+                        -1.25,
+                        0,
+                        0.25
+                      ],
+                      "rotation": [
+                        90,
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "id": "blue-driver",
+                      "parent": "gear-rig",
+                      "kind": "gear",
+                      "color": "#358BD6",
+                      "finish": "steel",
+                      "teeth": 12,
+                      "module": 0.12,
+                      "thickness": 0.28,
+                      "mark": {
+                        "tooth": 0,
+                        "color": "#ffffff"
+                      },
+                      "position": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "rotation": [
+                        0,
+                        0,
+                        90
+                      ],
+                      "keys": [
+                        {
+                          "at": 0,
+                          "rotation": [
+                            0,
+                            0,
+                            90
+                          ]
+                        },
+                        {
+                          "at": 0.12,
+                          "rotation": [
+                            0,
+                            0,
+                            90
+                          ]
+                        },
+                        {
+                          "at": 0.75,
+                          "rotation": [
+                            0,
+                            0,
+                            -270
+                          ],
+                          "ease": "smooth"
+                        },
+                        {
+                          "at": 1,
+                          "rotation": [
+                            0,
+                            0,
+                            -270
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "orange-follower",
+                      "parent": "gear-rig",
+                      "kind": "gear",
+                      "color": "#E89540",
+                      "finish": "steel",
+                      "teeth": 24,
+                      "meshWith": "blue-driver",
+                      "meshAngle": -5,
+                      "mark": {
+                        "tooth": 6,
+                        "color": "#ffffff"
+                      }
+                    },
+                    {
+                      "id": "blue-axle",
+                      "parent": "gear-rig",
+                      "kind": "cylinder",
+                      "color": "#A6ADB5",
+                      "finish": "steel",
+                      "size": [
+                        0.2,
+                        0.2,
+                        0.65
+                      ],
+                      "position": [
+                        0,
+                        0,
+                        -0.13
+                      ]
+                    },
+                    {
+                      "id": "orange-axle",
+                      "parent": "gear-rig",
+                      "kind": "cylinder",
+                      "color": "#A6ADB5",
+                      "finish": "steel",
+                      "size": [
+                        0.24,
+                        0.24,
+                        0.65
+                      ],
+                      "position": [
+                        2.1518,
+                        -0.1883,
+                        -0.13
+                      ]
+                    },
+                    {
+                      "id": "axle-support",
+                      "parent": "gear-rig",
+                      "kind": "box",
+                      "color": "#454F5B",
+                      "finish": "matte",
+                      "size": [
+                        2.65,
+                        0.38,
+                        0.18
+                      ],
+                      "bevel": 0.06,
+                      "position": [
+                        1.0759,
+                        -0.0941,
+                        -0.5
+                      ],
+                      "rotation": [
+                        0,
+                        0,
+                        -5
+                      ]
+                    },
+                    {
+                      "id": "blue-home",
+                      "parent": "gear-rig",
+                      "kind": "box",
+                      "color": "#FFFFFF",
+                      "finish": "matte",
+                      "size": [
+                        0.045,
+                        0.17,
+                        0.05
+                      ],
+                      "position": [
+                        0,
+                        1.02,
+                        0.18
+                      ]
+                    },
+                    {
+                      "id": "orange-home",
+                      "parent": "gear-rig",
+                      "kind": "box",
+                      "color": "#FFFFFF",
+                      "finish": "matte",
+                      "size": [
+                        0.045,
+                        0.17,
+                        0.05
+                      ],
+                      "position": [
+                        2.1518,
+                        1.5517,
+                        0.18
+                      ]
+                    },
+                    {
+                      "id": "clockwise-guide",
+                      "parent": "gear-rig",
+                      "kind": "group",
+                      "position": [
+                        0,
+                        0,
+                        0.2
+                      ],
+                      "keys": [
+                        {
+                          "at": 0,
+                          "scale": [
+                            1,
+                            1,
+                            1
+                          ]
+                        },
+                        {
+                          "at": 0.27,
+                          "scale": [
+                            1,
+                            1,
+                            1
+                          ]
+                        },
+                        {
+                          "at": 0.3,
+                          "scale": [
+                            0.003,
+                            0.003,
+                            0.003
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "clockwise-arc",
+                      "parent": "clockwise-guide",
+                      "kind": "tube",
+                      "color": "#BDDFFF",
+                      "finish": "matte",
+                      "radius": 0.025,
+                      "points": [
+                        [
+                          -1.02,
+                          -0.45,
+                          0
+                        ],
+                        [
+                          -1.14,
+                          -0.2,
+                          0
+                        ],
+                        [
+                          -1.17,
+                          0.08,
+                          0
+                        ],
+                        [
+                          -1.12,
+                          0.36,
+                          0
+                        ],
+                        [
+                          -0.99,
+                          0.61,
+                          0
+                        ],
+                        [
+                          -0.81,
+                          0.81,
+                          0
+                        ]
+                      ]
+                    },
+                    {
+                      "id": "clockwise-arrow",
+                      "parent": "clockwise-guide",
+                      "kind": "tube",
+                      "color": "#BDDFFF",
+                      "finish": "matte",
+                      "radius": 0.025,
+                      "points": [
+                        [
+                          -1.06,
+                          0.78,
+                          0
+                        ],
+                        [
+                          -0.81,
+                          0.81,
+                          0
+                        ],
+                        [
+                          -0.86,
+                          0.56,
+                          0
+                        ]
+                      ]
+                    }
+                  ],
+                  "labels": [
+                    {
+                      "text": "12 teeth",
+                      "point": [
+                        -1.25,
+                        0,
+                        1.27
+                      ],
+                      "side": "left",
+                      "y": 0.24,
+                      "color": "#77BCF0"
+                    },
+                    {
+                      "text": "24 teeth",
+                      "point": [
+                        0.9018,
+                        0,
+                        1.8017
+                      ],
+                      "side": "right",
+                      "y": 0.2,
+                      "color": "#F4B76D"
+                    }
+                  ],
+                  "duration": 10.033333333333333
+                },
+                "why": "Show that meshing teeth force one complete blue turn to produce half an orange turn in the opposite direction.",
+                "state": "baked"
+              },
+              "hold": 3
+            },
+            {
+              "say": "First, look where they touch. Blue’s right edge pushes downward, so orange’s left edge moves downward too. Watch those edges: moving down on opposite sides of their centers makes the gears turn opposite ways.",
+              "staging": "Highlight the meeting point. Advance blue one tooth and orange one space. Attach downward arrows to both touching edges. Then trace orange’s counterclockwise arc while keeping its center visible. Remove arrows before the next beat.",
+              "visual": {
+                "headline": "Both touching edges move down",
+                "kind": "motion",
+                "range": [
+                  2,
+                  3
+                ]
+              },
+              "hold": 0
+            }
+          ],
+          "id": "s1"
+        },
+        {
+          "title": "Count what passes",
+          "program": {
+            "source": "'use strict';\nconst TAU=2*Math.PI;\nconst q=clamp(p);\nconst cue=Math.max(0,Math.min(5,Math.round(t-q)));\nconst phrase=(s,f)=>words.includes(s)?at(s):f;\nconst ease=(a,b)=>smooth((q-a)/Math.max(.001,b-a));\nlet advances=0,depth=0,countOn=false;\nif(cue===0){\n const home=phrase('home',.18),drawing=phrase('drawing',.36),first=phrase('One blue tooth',.48),next=phrase('The next tooth',.8);\n advances=6*(1-ease(0,home))+ease(first,Math.min(next-.09,first+.13))+ease(next,Math.min(.98,next+.13));\n depth=1-ease(home,drawing);\n}else if(cue===1){advances=2+ease(phrase('With the teeth fitted',.69),.96);}\nelse if(cue===2){\n const start=phrase('One blue turn',.27);\n advances=3*(1-ease(0,start*.7))+12*ease(start,start+6/Math.max(1,seconds));\n countOn=q>=start;\n}else if(cue===3){advances=12;}\nelse if(cue===4){advances=12;depth=ease(0,.2);}\nelse{\n const reset=phrase('Faster still',.15);\n const duration=3/Math.max(1,seconds);\n const firstEnd=reset+duration;\n const another=Math.max(phrase('Another blue turn',.5),firstEnd+.07);\n advances=12*(1-ease(0,reset*.85))+12*ease(reset,firstEnd)+12*ease(another,another+duration);\n depth=1;countOn=q>=reset;\n}\nadvances=quantize(advances,3);\nconst a=advances*TAU/12,b=-advances*TAU/24;\nconst cx1=400,cx2=880,cy=430;\nconst polar=(cx,yy,r,ang)=>[cx+r*Math.cos(ang),yy+r*Math.sin(ang)];\nconst drawGear=(cx,r,n,ang,col,markAngle)=>{\n const offset=n*ang/TAU;\n if(depth>0){\n  spurGear(cx,cy+17*depth,n,2*r/n,offset,col,.4,5,.6*depth);\n  for(let i=0;i<n;i++){\n   const aa=ang+i*TAU/n;\n   if(Math.sin(aa)>0){const z=polar(cx,cy,r+12,aa);line(z[0],z[1],z[0],z[1]+17*depth,col,3,.45*depth);}\n  }\n }\n spurGear(cx,cy,n,2*r/n,offset,col,.12+.18*depth,4);\n ring(cx,cy,r-39,col,2,.25+.25*depth);\n if(depth>0)for(let j=0;j<4;j++){\n  const z=polar(cx,cy,r*.62,ang+j*TAU/4);\n  line(cx,cy,z[0],z[1],col,13,.16*depth);\n }\n ring(cx,cy,27,col,5,.8);dot(cx,cy,8,'ink');\n const home=polar(cx,cy,r+27,markAngle),home2=polar(cx,cy,r+43,markAngle);\n line(home[0],home[1],home2[0],home2[1],'soft',5);\n const origin=polar(cx,cy,r+3,markAngle);dot(origin[0],origin[1],9,'soft',.16);\n const mark=polar(cx,cy,r+3,markAngle+ang-(n===24?Math.PI/24:0));\n dot(mark[0],mark[1],11,'ink');ring(mark[0],mark[1],15,'bg',3);\n};\nconst countedSpaces=(amount,opacity=1)=>{\n const passed=Math.min(24,Math.floor(amount+.0001));\n for(let i=1;i<=passed;i++){\n  const angle=Math.PI+i*TAU/24+b;\n  line(...polar(cx2,cy,286,angle),...polar(cx2,cy,307,angle),'gold',6,opacity);\n }\n};\nif(cue===1){\n const stillEnd=phrase('Moving an extra space',.34),valid=phrase('With the teeth fitted',.69);\n const trial1=ease(.04,Math.max(.12,stillEnd-.12))*(1-ease(stillEnd-.08,stillEnd));\n const trial2=ease(stillEnd,Math.max(stillEnd+.08,valid-.16))*(1-ease(valid-.08,valid));\n const good=ease(valid,Math.min(.96,valid+.19)),pitch=160;\n const rack=(side,offset,opacity)=>{\n  const left=side===0;\n  for(let k=-2;k<6;k++){\n   const y=250+k*pitch+offset,lo=Math.max(150,y-40),hi=Math.min(730,y+40);\n   if(hi>lo){\n    if(left){rect(550,lo,300,hi-lo,'blue',opacity);line(550,lo,850,lo,'blue',4,opacity);line(850,lo,850,hi,'blue',4,opacity);line(850,hi,550,hi,'blue',4,opacity);}\n    else{rect(750,lo,300,hi-lo,'coral',opacity);line(1050,lo,750,lo,'coral',4,opacity);line(750,lo,750,hi,'coral',4,opacity);line(750,hi,1050,hi,'coral',4,opacity);}\n   }\n  }\n  rect(left?430:1050,150,120,580,left?'blue':'coral',opacity*.6);\n };\n text('Contact enlarged',800,100,36,'soft');\n const shift=good*pitch;\n if(q<stillEnd){\n  rack(0,0,.18);rack(0,trial1*18,.48);rack(1,80,.48);\n  if(trial1>.05){rect(750,290,100,18*trial1,'gold',.6);ring(800,299,31,'gold',4,trial1);text('Orange held still',800,795,38,'ink',trial1);}\n }else if(q<valid){\n  rack(0,0,.48);rack(1,80,.18);rack(1,80+18*trial2,.48);\n  const attempt=ease(stillEnd,Math.max(stillEnd+.08,valid-.16));\n  const visibility=1-ease(valid-.08,valid);\n  arrow(1190,330,1190,330+pitch*attempt,'coral',5,visibility);\n  line(1168,330+pitch,1212,330+pitch,'coral',4,visibility);\n  text('1 space',1320,410,38,'coral',visibility);\n  if(trial2>.05){rect(750,370,100,18*trial2,'gold',.6);ring(800,379,31,'gold',4,trial2);text('Blocked before 1 space',800,795,38,'ink',trial2);}\n }else{\n  rack(0,shift,.48);rack(1,80+shift,.48);\n  dot(650,410,12,'blue',.2);ring(930,410,22,'coral',3,.2);\n  line(650,410,650,410+shift,'blue',3,.35,8);\n  line(930,410,930,410+shift,'coral',3,.35,8);\n  dot(650,410+shift,13,'ink');ring(650,410+shift,18,'blue',4);\n  ring(930,410+shift,22,'coral',5);\n  if(good<.99){arrow(650,455+shift,650,510+shift,'blue',5);arrow(930,455+shift,930,510+shift,'coral',5);}\n  text('One tooth ↔ one space',800,795,44,'ink');\n }\n}else{\n drawGear(cx2,320,24,b+Math.PI/24,'coral',Math.PI/2+Math.PI/24);\n drawGear(cx1,160,12,a,'blue',-Math.PI/2);\n const contactX=560;\n if(cue===0&&q>=phrase('One blue tooth',.48)){\n  const next=phrase('The next tooth',.8),pair=q<next?1:2;\n  const toothAngle=a-pair*TAU/12,gapAngle=Math.PI+b+pair*TAU/24;\n  const tooth=sample(u=>polar(cx1,cy,174,u),toothAngle-.085,toothAngle+.085,10);\n  path(tooth,'gold',9);\n  const gap=sample(u=>polar(cx2,cy,309,u),gapAngle-.045,gapAngle+.045,10);\n  path(gap,'gold',9);\n  const tip=polar(cx1,cy,174,toothAngle),space=polar(cx2,cy,309,gapAngle);\n  ring(tip[0],tip[1],21,'gold',3);\n  ring(space[0],space[1],21,'gold',3);\n }\n if(cue===0){text('12 teeth',cx1,690,42,'blue');text('24 teeth',cx2,830,42,'coral');}\n let halfway=false,secondStart=0,secondEnd=0;\n if(cue===5){\n  const reset=phrase('Faster still',.15),duration=3/Math.max(1,seconds);\n  secondStart=Math.max(phrase('Another blue turn',.5),reset+duration+.07);\n  secondEnd=secondStart+duration;\n  halfway=q>=reset+duration&&q<secondStart;\n }\n if(countOn){\n  countedSpaces(advances,halfway?.3:.95);\n  if(!halfway){\n   text(String(Math.min(24,Math.floor(advances+.0001))),400,160,64,'gold');\n   ring(contactX,cy,31,'gold',3,.7);\n  }\n }\n if(cue===2&&countOn&&advances>=11.999)text('1 turn',cx1,690,44,'blue');\n if(cue===3){\n  countedSpaces(12);\n  const first=ease(0,phrase('twelve remaining',.35));\n  const second=ease(phrase('twelve remaining',.35),phrase('Two equal groups',.49));\n  const arc=(start,end,col,opacity)=>{\n   path(sample(u=>polar(cx2,cy,264,u),start,end,48),col,7,opacity);\n   for(const aa of [start,end])line(...polar(cx2,cy,252,aa),...polar(cx2,cy,276,aa),col,5,opacity);\n  };\n  arc(0,Math.PI,'gold',first);\n  if(first>.6)text('12 passed',cx2,600,40,'gold',first);\n  arc(-Math.PI,0,'violet',second);\n  if(second>.5)text('12 remaining',cx2,270,40,'violet',second);\n  if(q>=phrase('half a turn',.86))tex('half',cx1,730,66,ease(phrase('half a turn',.86),.98));\n }\n if(cue===4){\n  text('Faster blue…',cx1,130,42,'blue');\n  if(q>=phrase('Could orange',.36))text('A whole orange turn?',850,795,48,'ink');\n }\n if(cue===5){\n  const final=Math.max(phrase('Faster changes',.82),secondEnd);\n  if(halfway){\n   text('1 turn',cx1,690,44,'blue');\n   text('12 spaces',1340,340,38,'gold');\n   text('½ turn',1340,410,48,'coral');\n  }\n  if(q>=secondStart&&q<final)text('12 + '+String(Math.max(0,Math.floor(advances+.0001)-12)),cx1,720,52,'gold');\n  if(q>=final){\n   text('2 turns',cx1,690,46,'blue');\n   text('1 turn · home',cx2,830,46,'coral');\n   text('Same count.',1340,350,38,'ink');\n   text('Less time.',1340,410,38,'ink');\n  }\n }\n}",
+            "formulas": {
+              "half": [
+                "\\frac{12}{24}=\\frac{1}{2}\\text{ turn}",
+                "coral"
+              ]
+            }
+          },
+          "beats": [
+            {
+              "say": "But why only half a turn? I’ll bring both marks home and use a drawing. One blue tooth pushes orange forward one tooth space. The next tooth needs the next gap.",
+              "staging": "Reverse the linked gears until both dots reach their original home ticks. Dissolve into matching countable outlines. Advance one matched tooth step, then another, highlighting each arriving blue tooth and receiving orange gap.",
+              "visual": {
+                "headline": "One tooth needs the next gap",
+                "kind": "motion",
+                "range": [
+                  0,
+                  1
+                ]
+              },
+              "hold": 0
+            },
+            {
+              "say": "These rows stand for the teeth passing where our gears touch. Follow this blue tooth and this orange gap. Keep the axles fixed: can blue reach the next position if orange stays still?",
+              "visual": {
+                "headline": "Can blue advance while orange stays still?",
+                "kind": "motion",
+                "range": [
+                  0,
+                  1
+                ],
+                "program": {
+                  "source": "'use strict';\nconst cue=Math.min(4,Math.floor(t));\nconst q=clamp(t-cue);\nconst phrase=(s,f)=>words.includes(s)?at(s):f;\nlet b=0,o=0,hit=0,legal=0,targets=0;\nif(cue===1){const a=phrase('Blue starts downward',0.15);const z=phrase('hits an orange tooth',0.48);const u=smooth((q-a)/Math.max(0.12,z-a));b=12*u;hit=u>=0.999?1:0;}\nif(cue===2){const reset=1-smooth(q/0.12);const identify=phrase('Orange’s marked gap',0.32);const a=Math.max(0.2,phrase('one gap-to-gap spacing',0.65));const z=Math.min(0.98,Math.max(a+0.14,phrase('spacing too',0.94)));targets=smooth((q-identify)/0.08);legal=smooth((q-a)/Math.max(0.08,z-a));b=12*reset+120*legal;o=120*legal;}\nif(cue===3){const reset=1-smooth(q/0.12);const a=phrase('Try moving orange two spaces',0.2);const z=phrase('an orange tooth catches blue',0.55);targets=smooth((q-a)/0.07);const u=smooth((q-a-0.08)/Math.max(0.12,z-a-0.08));b=120*reset+12*u;o=120*reset+24*u;hit=u>=0.999?1:0;}\nconst back=0;\nconst alpha=1-back;\nconst bx=430,ox=1050,left=540,right=840,top=150,bottom=690;\nconst tooth=(x,y,w,h,c,a)=>{rect(x,y,w,h,c,0.43*a);path([[x,y],[x+w,y],[x+w,y+h],[x,y+h]],c,3,a);};\nif(alpha>0.001){\nrect(bx,top,110,bottom-top,'blue',0.28*alpha);rect(ox,top,110,bottom-top,'coral',0.28*alpha);\nfor(let k=-2;k<5;k++){\nconst yb=300+120*k,yo=240+120*k;\nif(yb-24>=top&&yb+24<=bottom)path([[left,yb-24],[right,yb-24],[right,yb+24],[left,yb+24]],'blue',2,0.15*alpha,7);\nif(yo-24>=top&&yo+24<=bottom)path([[700,yo-24],[ox,yo-24],[ox,yo+24],[700,yo+24]],'coral',2,0.15*alpha,7);\nconst yy=yb+b,zz=yo+o;\nif(yy-24>=top&&yy+24<=bottom)tooth(left,yy-24,right-left,48,'blue',alpha);\nif(zz-24>=top&&zz+24<=bottom)tooth(700,zz-24,ox-700,48,'coral',alpha);\n}\ndot(790,300,9,'ink',0.16*alpha);ring(950,300,19,'gold',2,0.18*alpha);ring(950,420,19,'soft',2,0.28*alpha);\ndot(790,300+b,10,'ink',alpha);ring(950,300+o,19,'gold',4,alpha);\nif(cue===0){const show=smooth((q-phrase('Follow this blue tooth',0.24))/0.12);text('marked tooth',650,105,35,'blue',show*alpha);line(700,125,790,267,'blue',2,show*alpha);text('marked gap',1040,105,35,'gold',show*alpha);line(1010,125,950,270,'gold',2,show*alpha);const ask=smooth((q-phrase('can blue reach',0.65))/0.1);arrow(790,337,790,403,'blue',4,ask*alpha);text('Orange stays still?',800,770,44,'ink',ask*alpha);}\nif(cue===1){text('Orange held still',1100,105,35,'coral',alpha);if(hit>0){line(700,336,840,336,'gold',6,hit*alpha);ring(770,336,37,'gold',4,hit*alpha);text('Solid teeth meet',800,770,44,'gold',hit*alpha);}}\nif(cue===2){const a=targets*alpha;ring(790,420,17,'blue',3,a);ring(950,420,25,'gold',3,a);arrow(360,300,360,420,'blue',3,a);arrow(1210,300,1210,420,'gold',3,a);line(335,300,385,300,'blue',2,a);line(335,420,385,420,'blue',2,a);line(1185,300,1235,300,'gold',2,a);line(1185,420,1235,420,'gold',2,a);if(legal>=0.999){text('1 space',240,365,39,'blue',alpha);text('1 space',1330,365,39,'gold',alpha);text('Tooth to tooth. Gap to gap.',800,770,41,'ink',alpha);}}\nif(cue===3){const a=targets*alpha;arrow(360,300,360,420,'blue',3,a);line(335,420,385,420,'blue',3,a);ring(790,420,17,'blue',3,a);text('Try 1 space',260,590,34,'blue',a);arrow(1240,300,1240,540,'coral',3,a);line(1215,540,1265,540,'coral',3,a);ring(950,540,25,'coral',3,a);text('Try 2 spaces',1280,590,34,'coral',a);if(hit>0){line(700,288,840,288,'gold',6,hit*alpha);ring(770,288,37,'gold',4,hit*alpha);text('Blocked before 2 spaces',800,770,44,'gold',hit*alpha);}}\n}\n",
+                  "formulas": {}
+                }
+              },
+              "hold": 3,
+              "learner": {
+                "background": "I'm 12. I can count teeth and divide whole numbers. I know what a bicycle wheel is but have never studied mechanics.",
+                "rigor": "balanced"
+              }
+            },
+            {
+              "say": "Hold orange still. Blue starts downward, but its marked tooth hits an orange tooth before reaching the next position. The solid teeth block further movement.",
+              "visual": {
+                "headline": "Orange frozen: blue meets solid material",
+                "kind": "motion",
+                "range": [
+                  1,
+                  2
+                ],
+                "program": {
+                  "source": "'use strict';\nconst cue=Math.min(4,Math.floor(t));\nconst q=clamp(t-cue);\nconst phrase=(s,f)=>words.includes(s)?at(s):f;\nlet b=0,o=0,hit=0,legal=0,targets=0;\nif(cue===1){const a=phrase('Blue starts downward',0.15);const z=phrase('hits an orange tooth',0.48);const u=smooth((q-a)/Math.max(0.12,z-a));b=12*u;hit=u>=0.999?1:0;}\nif(cue===2){const reset=1-smooth(q/0.12);const identify=phrase('Orange’s marked gap',0.32);const a=Math.max(0.2,phrase('one gap-to-gap spacing',0.65));const z=Math.min(0.98,Math.max(a+0.14,phrase('spacing too',0.94)));targets=smooth((q-identify)/0.08);legal=smooth((q-a)/Math.max(0.08,z-a));b=12*reset+120*legal;o=120*legal;}\nif(cue===3){const reset=1-smooth(q/0.12);const a=phrase('Try moving orange two spaces',0.2);const z=phrase('an orange tooth catches blue',0.55);targets=smooth((q-a)/0.07);const u=smooth((q-a-0.08)/Math.max(0.12,z-a-0.08));b=120*reset+12*u;o=120*reset+24*u;hit=u>=0.999?1:0;}\nconst back=0;\nconst alpha=1-back;\nconst bx=430,ox=1050,left=540,right=840,top=150,bottom=690;\nconst tooth=(x,y,w,h,c,a)=>{rect(x,y,w,h,c,0.43*a);path([[x,y],[x+w,y],[x+w,y+h],[x,y+h]],c,3,a);};\nif(alpha>0.001){\nrect(bx,top,110,bottom-top,'blue',0.28*alpha);rect(ox,top,110,bottom-top,'coral',0.28*alpha);\nfor(let k=-2;k<5;k++){\nconst yb=300+120*k,yo=240+120*k;\nif(yb-24>=top&&yb+24<=bottom)path([[left,yb-24],[right,yb-24],[right,yb+24],[left,yb+24]],'blue',2,0.15*alpha,7);\nif(yo-24>=top&&yo+24<=bottom)path([[700,yo-24],[ox,yo-24],[ox,yo+24],[700,yo+24]],'coral',2,0.15*alpha,7);\nconst yy=yb+b,zz=yo+o;\nif(yy-24>=top&&yy+24<=bottom)tooth(left,yy-24,right-left,48,'blue',alpha);\nif(zz-24>=top&&zz+24<=bottom)tooth(700,zz-24,ox-700,48,'coral',alpha);\n}\ndot(790,300,9,'ink',0.16*alpha);ring(950,300,19,'gold',2,0.18*alpha);ring(950,420,19,'soft',2,0.28*alpha);\ndot(790,300+b,10,'ink',alpha);ring(950,300+o,19,'gold',4,alpha);\nif(cue===0){const show=smooth((q-phrase('Follow this blue tooth',0.24))/0.12);text('marked tooth',650,105,35,'blue',show*alpha);line(700,125,790,267,'blue',2,show*alpha);text('marked gap',1040,105,35,'gold',show*alpha);line(1010,125,950,270,'gold',2,show*alpha);const ask=smooth((q-phrase('can blue reach',0.65))/0.1);arrow(790,337,790,403,'blue',4,ask*alpha);text('Orange stays still?',800,770,44,'ink',ask*alpha);}\nif(cue===1){text('Orange held still',1100,105,35,'coral',alpha);if(hit>0){line(700,336,840,336,'gold',6,hit*alpha);ring(770,336,37,'gold',4,hit*alpha);text('Solid teeth meet',800,770,44,'gold',hit*alpha);}}\nif(cue===2){const a=targets*alpha;ring(790,420,17,'blue',3,a);ring(950,420,25,'gold',3,a);arrow(360,300,360,420,'blue',3,a);arrow(1210,300,1210,420,'gold',3,a);line(335,300,385,300,'blue',2,a);line(335,420,385,420,'blue',2,a);line(1185,300,1235,300,'gold',2,a);line(1185,420,1235,420,'gold',2,a);if(legal>=0.999){text('1 space',240,365,39,'blue',alpha);text('1 space',1330,365,39,'gold',alpha);text('Tooth to tooth. Gap to gap.',800,770,41,'ink',alpha);}}\nif(cue===3){const a=targets*alpha;arrow(360,300,360,420,'blue',3,a);line(335,420,385,420,'blue',3,a);ring(790,420,17,'blue',3,a);text('Try 1 space',260,590,34,'blue',a);arrow(1240,300,1240,540,'coral',3,a);line(1215,540,1265,540,'coral',3,a);ring(950,540,25,'coral',3,a);text('Try 2 spaces',1280,590,34,'coral',a);if(hit>0){line(700,288,840,288,'gold',6,hit*alpha);ring(770,288,37,'gold',4,hit*alpha);text('Blocked before 2 spaces',800,770,44,'gold',hit*alpha);}}\n}\n",
+                  "formulas": {}
+                }
+              },
+              "hold": 0,
+              "learner": {
+                "background": "I'm 12. I can count teeth and divide whole numbers. I know what a bicycle wheel is but have never studied mechanics.",
+                "rigor": "balanced"
+              }
+            },
+            {
+              "say": "Reset. Now both rows advance together. Orange’s marked gap moves to where its next gap started: one gap-to-gap spacing. Blue advances one tooth-to-tooth spacing too.",
+              "visual": {
+                "headline": "One legal advance: both move one spacing",
+                "kind": "motion",
+                "range": [
+                  2,
+                  3
+                ],
+                "program": {
+                  "source": "'use strict';\nconst cue=Math.min(4,Math.floor(t));\nconst q=clamp(t-cue);\nconst phrase=(s,f)=>words.includes(s)?at(s):f;\nlet b=0,o=0,hit=0,legal=0,targets=0;\nif(cue===1){const a=phrase('Blue starts downward',0.15);const z=phrase('hits an orange tooth',0.48);const u=smooth((q-a)/Math.max(0.12,z-a));b=12*u;hit=u>=0.999?1:0;}\nif(cue===2){const reset=1-smooth(q/0.12);const identify=phrase('Orange’s marked gap',0.32);const a=Math.max(0.2,phrase('one gap-to-gap spacing',0.65));const z=Math.min(0.98,Math.max(a+0.14,phrase('spacing too',0.94)));targets=smooth((q-identify)/0.08);legal=smooth((q-a)/Math.max(0.08,z-a));b=12*reset+120*legal;o=120*legal;}\nif(cue===3){const reset=1-smooth(q/0.12);const a=phrase('Try moving orange two spaces',0.2);const z=phrase('an orange tooth catches blue',0.55);targets=smooth((q-a)/0.07);const u=smooth((q-a-0.08)/Math.max(0.12,z-a-0.08));b=120*reset+12*u;o=120*reset+24*u;hit=u>=0.999?1:0;}\nconst back=0;\nconst alpha=1-back;\nconst bx=430,ox=1050,left=540,right=840,top=150,bottom=690;\nconst tooth=(x,y,w,h,c,a)=>{rect(x,y,w,h,c,0.43*a);path([[x,y],[x+w,y],[x+w,y+h],[x,y+h]],c,3,a);};\nif(alpha>0.001){\nrect(bx,top,110,bottom-top,'blue',0.28*alpha);rect(ox,top,110,bottom-top,'coral',0.28*alpha);\nfor(let k=-2;k<5;k++){\nconst yb=300+120*k,yo=240+120*k;\nif(yb-24>=top&&yb+24<=bottom)path([[left,yb-24],[right,yb-24],[right,yb+24],[left,yb+24]],'blue',2,0.15*alpha,7);\nif(yo-24>=top&&yo+24<=bottom)path([[700,yo-24],[ox,yo-24],[ox,yo+24],[700,yo+24]],'coral',2,0.15*alpha,7);\nconst yy=yb+b,zz=yo+o;\nif(yy-24>=top&&yy+24<=bottom)tooth(left,yy-24,right-left,48,'blue',alpha);\nif(zz-24>=top&&zz+24<=bottom)tooth(700,zz-24,ox-700,48,'coral',alpha);\n}\ndot(790,300,9,'ink',0.16*alpha);ring(950,300,19,'gold',2,0.18*alpha);ring(950,420,19,'soft',2,0.28*alpha);\ndot(790,300+b,10,'ink',alpha);ring(950,300+o,19,'gold',4,alpha);\nif(cue===0){const show=smooth((q-phrase('Follow this blue tooth',0.24))/0.12);text('marked tooth',650,105,35,'blue',show*alpha);line(700,125,790,267,'blue',2,show*alpha);text('marked gap',1040,105,35,'gold',show*alpha);line(1010,125,950,270,'gold',2,show*alpha);const ask=smooth((q-phrase('can blue reach',0.65))/0.1);arrow(790,337,790,403,'blue',4,ask*alpha);text('Orange stays still?',800,770,44,'ink',ask*alpha);}\nif(cue===1){text('Orange held still',1100,105,35,'coral',alpha);if(hit>0){line(700,336,840,336,'gold',6,hit*alpha);ring(770,336,37,'gold',4,hit*alpha);text('Solid teeth meet',800,770,44,'gold',hit*alpha);}}\nif(cue===2){const a=targets*alpha;ring(790,420,17,'blue',3,a);ring(950,420,25,'gold',3,a);arrow(360,300,360,420,'blue',3,a);arrow(1210,300,1210,420,'gold',3,a);line(335,300,385,300,'blue',2,a);line(335,420,385,420,'blue',2,a);line(1185,300,1235,300,'gold',2,a);line(1185,420,1235,420,'gold',2,a);if(legal>=0.999){text('1 space',240,365,39,'blue',alpha);text('1 space',1330,365,39,'gold',alpha);text('Tooth to tooth. Gap to gap.',800,770,41,'ink',alpha);}}\nif(cue===3){const a=targets*alpha;arrow(360,300,360,420,'blue',3,a);line(335,420,385,420,'blue',3,a);ring(790,420,17,'blue',3,a);text('Try 1 space',260,590,34,'blue',a);arrow(1240,300,1240,540,'coral',3,a);line(1215,540,1265,540,'coral',3,a);ring(950,540,25,'coral',3,a);text('Try 2 spaces',1280,590,34,'coral',a);if(hit>0){line(700,288,840,288,'gold',6,hit*alpha);ring(770,288,37,'gold',4,hit*alpha);text('Blocked before 2 spaces',800,770,44,'gold',hit*alpha);}}\n}\n",
+                  "formulas": {}
+                }
+              },
+              "hold": 0,
+              "learner": {
+                "background": "I'm 12. I can count teeth and divide whole numbers. I know what a bicycle wheel is but have never studied mechanics.",
+                "rigor": "balanced"
+              }
+            },
+            {
+              "say": "Reset again. Try moving orange two spaces while blue moves one. Before that finishes, an orange tooth catches blue: the extra advance would require solid teeth to pass through each other.",
+              "visual": {
+                "headline": "The extra-space attempt collides on the way",
+                "kind": "motion",
+                "range": [
+                  3,
+                  4
+                ],
+                "program": {
+                  "source": "'use strict';\nconst cue=Math.min(4,Math.floor(t));\nconst q=clamp(t-cue);\nconst phrase=(s,f)=>words.includes(s)?at(s):f;\nlet b=0,o=0,hit=0,legal=0,targets=0;\nif(cue===1){const a=phrase('Blue starts downward',0.15);const z=phrase('hits an orange tooth',0.48);const u=smooth((q-a)/Math.max(0.12,z-a));b=12*u;hit=u>=0.999?1:0;}\nif(cue===2){const reset=1-smooth(q/0.12);const identify=phrase('Orange’s marked gap',0.32);const a=Math.max(0.2,phrase('one gap-to-gap spacing',0.65));const z=Math.min(0.98,Math.max(a+0.14,phrase('spacing too',0.94)));targets=smooth((q-identify)/0.08);legal=smooth((q-a)/Math.max(0.08,z-a));b=12*reset+120*legal;o=120*legal;}\nif(cue===3){const reset=1-smooth(q/0.12);const a=phrase('Try moving orange two spaces',0.2);const z=phrase('an orange tooth catches blue',0.55);targets=smooth((q-a)/0.07);const u=smooth((q-a-0.08)/Math.max(0.12,z-a-0.08));b=120*reset+12*u;o=120*reset+24*u;hit=u>=0.999?1:0;}\nconst back=0;\nconst alpha=1-back;\nconst bx=430,ox=1050,left=540,right=840,top=150,bottom=690;\nconst tooth=(x,y,w,h,c,a)=>{rect(x,y,w,h,c,0.43*a);path([[x,y],[x+w,y],[x+w,y+h],[x,y+h]],c,3,a);};\nif(alpha>0.001){\nrect(bx,top,110,bottom-top,'blue',0.28*alpha);rect(ox,top,110,bottom-top,'coral',0.28*alpha);\nfor(let k=-2;k<5;k++){\nconst yb=300+120*k,yo=240+120*k;\nif(yb-24>=top&&yb+24<=bottom)path([[left,yb-24],[right,yb-24],[right,yb+24],[left,yb+24]],'blue',2,0.15*alpha,7);\nif(yo-24>=top&&yo+24<=bottom)path([[700,yo-24],[ox,yo-24],[ox,yo+24],[700,yo+24]],'coral',2,0.15*alpha,7);\nconst yy=yb+b,zz=yo+o;\nif(yy-24>=top&&yy+24<=bottom)tooth(left,yy-24,right-left,48,'blue',alpha);\nif(zz-24>=top&&zz+24<=bottom)tooth(700,zz-24,ox-700,48,'coral',alpha);\n}\ndot(790,300,9,'ink',0.16*alpha);ring(950,300,19,'gold',2,0.18*alpha);ring(950,420,19,'soft',2,0.28*alpha);\ndot(790,300+b,10,'ink',alpha);ring(950,300+o,19,'gold',4,alpha);\nif(cue===0){const show=smooth((q-phrase('Follow this blue tooth',0.24))/0.12);text('marked tooth',650,105,35,'blue',show*alpha);line(700,125,790,267,'blue',2,show*alpha);text('marked gap',1040,105,35,'gold',show*alpha);line(1010,125,950,270,'gold',2,show*alpha);const ask=smooth((q-phrase('can blue reach',0.65))/0.1);arrow(790,337,790,403,'blue',4,ask*alpha);text('Orange stays still?',800,770,44,'ink',ask*alpha);}\nif(cue===1){text('Orange held still',1100,105,35,'coral',alpha);if(hit>0){line(700,336,840,336,'gold',6,hit*alpha);ring(770,336,37,'gold',4,hit*alpha);text('Solid teeth meet',800,770,44,'gold',hit*alpha);}}\nif(cue===2){const a=targets*alpha;ring(790,420,17,'blue',3,a);ring(950,420,25,'gold',3,a);arrow(360,300,360,420,'blue',3,a);arrow(1210,300,1210,420,'gold',3,a);line(335,300,385,300,'blue',2,a);line(335,420,385,420,'blue',2,a);line(1185,300,1235,300,'gold',2,a);line(1185,420,1235,420,'gold',2,a);if(legal>=0.999){text('1 space',240,365,39,'blue',alpha);text('1 space',1330,365,39,'gold',alpha);text('Tooth to tooth. Gap to gap.',800,770,41,'ink',alpha);}}\nif(cue===3){const a=targets*alpha;arrow(360,300,360,420,'blue',3,a);line(335,420,385,420,'blue',3,a);ring(790,420,17,'blue',3,a);text('Try 1 space',260,590,34,'blue',a);arrow(1240,300,1240,540,'coral',3,a);line(1215,540,1265,540,'coral',3,a);ring(950,540,25,'coral',3,a);text('Try 2 spaces',1280,590,34,'coral',a);if(hit>0){line(700,288,840,288,'gold',6,hit*alpha);ring(770,288,37,'gold',4,hit*alpha);text('Blocked before 2 spaces',800,770,44,'gold',hit*alpha);}}\n}\n",
+                  "formulas": {}
+                }
+              },
+              "hold": 0,
+              "learner": {
+                "background": "I'm 12. I can count teeth and divide whole numbers. I know what a bicycle wheel is but have never studied mechanics.",
+                "rigor": "balanced"
+              }
+            },
+            {
+              "say": "One space lets the next teeth fit. Getting an extra space would mean passing through a tooth. Back on our gears, count those spaces at the contact.",
+              "visual": {
+                "headline": "Return to the same tooth and gap at contact",
+                "kind": "motion",
+                "range": [
+                  0,
+                  1
+                ],
+                "program": {
+                  "source": "// A common pitch and a quarter-pitch stop put the trailing flank of\n// the blue tooth exactly at the pitch point of the pair.\nconst tau=Math.PI*2\nconst key=(s,f)=>words.includes(s)?at(s):f\nconst extra=key('Getting an extra space',.31),lock=key('passing through',.5),pull=key('Back on our gears',.69)\nconst out=win(pull,pull+.216,p)\nconst z=mix(4.9,1,out),scale=z*160/6\nconst a=1.25+win(.008,extra-.036,p)+.75*win(pull,.986,p)\nconst cx=mix(800,560,out),cy=430\nconst x1=cx-6*scale,x2=cx+12*scale\nconst polar=(x,d,t)=>[x+d*Math.cos(t),cy+d*Math.sin(t)]\nfunction draw(x,r,n,phase,tone) {\n  spurGear(x,cy,n,scale,phase,tone,mix(.34,.18,out),mix(7,4,out))\n  ring(x,cy,r-39*z,tone,3,.4)\n  ring(x,cy,27*z,tone,5,.84)\n  dot(x,cy,8*z,'ink')\n}\ndraw(x1,6*scale,12,a,'blue')\ndraw(x2,12*scale,24,.5-a,'coral')\n// The white dot and yellow ring from the straight racks follow the\n// tooth center and the matching gap, one spacing in the same direction.\nconst hold=1-win(.06,.65,out)\nconst theta=a-2\nconst left=polar(x1,6.4*scale,theta*tau/12)\nconst right=polar(x2,12*scale-1.45*scale,Math.PI-theta*tau/24)\ndot(...left,16*z/4,'ink',hold)\nring(...right,24*z/4,'gold',5,hold)\nconst attempt=win(extra,extra+.09,p)*hold\nconst blocked=win(lock-.045,lock+.072,p)*hold\nconst plate=(txt,x,y,w,col,alpha)=>{\n  rect(x-w/2,y-47,w,94,'bg',.97*alpha,16)\n  text(txt,x,y,44,col,alpha)\n}\nif(hold>.001){\n  if(p<extra)plate('One tooth. One space.',800,100,555,'ink',1-win(extra-.085,extra,p))\n  plate('Hold blue still',322,136,365,'blue',attempt)\n  plate('An extra space?',1250,136,405,'coral',attempt)\n  const s=win(extra+.017,lock,p)\n  arrow(982,228,982,263+95*s,'coral',9,attempt)\n  ring(cx,cy,77-25*blocked,'gold',5,blocked)\n  point(cx,cy,'gold',11,blocked)\n  line(cx+50,cy+42,1020,706,'gold',3,blocked)\n  plate('The teeth block it here.',1110,755,558,'gold',blocked)\n}\nconst show=win(.77,1,out)\nconst mark=(x,n,r,home,phase)=>{\n  const end=polar(x,r+3,home+phase*tau/n)\n  dot(...end,14,'bg',show); dot(...end,11,'ink',show)\n  line(...polar(x,r+27,home),...polar(x,r+43,home),'soft',5,show)\n}\nmark(x1,12,6*scale,-Math.PI/2,a)\nmark(x2,24,12*scale,Math.PI/2+Math.PI/24,-a)\nring(cx,cy,47,'gold',4,show)\ntext('Count here',1247,89,43,'gold',show)\npath([[1100,90],[763,90],[cx+24,cy-47]],'gold',3,show)\n",
+                  "formulas": {}
+                }
+              },
+              "hold": 0,
+              "learner": {
+                "background": "I'm 12. I can count teeth and divide whole numbers. I know what a bicycle wheel is but have never studied mechanics.",
+                "rigor": "balanced"
+              }
+            },
+            {
+              "say": "Let’s start home again. One blue turn sends twelve teeth past. Watch orange advance twelve spaces.",
+              "staging": "Reverse the three valid steps to home. Animate twelve linked steps through one blue turn. Increment a single counter at contact from zero to twelve. Color each orange space as it passes; keep the marked tooth visible. Stop at twelve.",
+              "visual": {
+                "headline": "Count twelve matching advances",
+                "kind": "motion",
+                "range": [
+                  2,
+                  3
+                ]
+              },
+              "hold": 1
+            },
+            {
+              "say": "Orange has twenty-four spaces: twelve here, and twelve remaining. Two equal groups make its full turn. We’ve moved through one group: half a turn.",
+              "staging": "Keep the endpoint frozen. On orange alone, bracket the twelve traversed spaces, then the twelve remaining spaces. Show both equal semicircles together. Preserve the dot and home tick; remove the contact counter.",
+              "visual": {
+                "headline": "Twelve is half of twenty-four",
+                "kind": "motion",
+                "range": [
+                  3,
+                  4
+                ]
+              },
+              "hold": 0
+            }
+          ],
+          "id": "s2"
+        },
+        {
+          "title": "Change the pace",
+          "program": {
+            "source": "'use strict';\nconst TAU=2*Math.PI;\nconst q=clamp(p);\nconst cue=Math.max(0,Math.min(5,Math.round(t-q)));\nconst phrase=(s,f)=>words.includes(s)?at(s):f;\nconst ease=(a,b)=>smooth((q-a)/Math.max(.001,b-a));\nlet advances=0,depth=0,countOn=false;\nif(cue===0){\n const home=phrase('home',.18),drawing=phrase('drawing',.36),first=phrase('One blue tooth',.48),next=phrase('The next tooth',.8);\n advances=6*(1-ease(0,home))+ease(first,Math.min(next-.09,first+.13))+ease(next,Math.min(.98,next+.13));\n depth=1-ease(home,drawing);\n}else if(cue===1){advances=2+ease(phrase('With the teeth fitted',.69),.96);}\nelse if(cue===2){\n const start=phrase('One blue turn',.27);\n advances=3*(1-ease(0,start*.7))+12*ease(start,start+6/Math.max(1,seconds));\n countOn=q>=start;\n}else if(cue===3){advances=12;}\nelse if(cue===4){advances=12;depth=ease(0,.2);}\nelse{\n const reset=phrase('Faster still',.15);\n const duration=3/Math.max(1,seconds);\n const firstEnd=reset+duration;\n const another=Math.max(phrase('Another blue turn',.5),firstEnd+.07);\n advances=12*(1-ease(0,reset*.85))+12*ease(reset,firstEnd)+12*ease(another,another+duration);\n depth=1;countOn=q>=reset;\n}\nadvances=quantize(advances,3);\nconst a=advances*TAU/12,b=-advances*TAU/24;\nconst cx1=400,cx2=880,cy=430;\nconst polar=(cx,yy,r,ang)=>[cx+r*Math.cos(ang),yy+r*Math.sin(ang)];\nconst drawGear=(cx,r,n,ang,col,markAngle)=>{\n const offset=n*ang/TAU;\n if(depth>0){\n  spurGear(cx,cy+17*depth,n,2*r/n,offset,col,.4,5,.6*depth);\n  for(let i=0;i<n;i++){\n   const aa=ang+i*TAU/n;\n   if(Math.sin(aa)>0){const z=polar(cx,cy,r+12,aa);line(z[0],z[1],z[0],z[1]+17*depth,col,3,.45*depth);}\n  }\n }\n spurGear(cx,cy,n,2*r/n,offset,col,.12+.18*depth,4);\n ring(cx,cy,r-39,col,2,.25+.25*depth);\n if(depth>0)for(let j=0;j<4;j++){\n  const z=polar(cx,cy,r*.62,ang+j*TAU/4);\n  line(cx,cy,z[0],z[1],col,13,.16*depth);\n }\n ring(cx,cy,27,col,5,.8);dot(cx,cy,8,'ink');\n const home=polar(cx,cy,r+27,markAngle),home2=polar(cx,cy,r+43,markAngle);\n line(home[0],home[1],home2[0],home2[1],'soft',5);\n const origin=polar(cx,cy,r+3,markAngle);dot(origin[0],origin[1],9,'soft',.16);\n const mark=polar(cx,cy,r+3,markAngle+ang-(n===24?Math.PI/24:0));\n dot(mark[0],mark[1],11,'ink');ring(mark[0],mark[1],15,'bg',3);\n};\nconst countedSpaces=(amount,opacity=1)=>{\n const passed=Math.min(24,Math.floor(amount+.0001));\n for(let i=1;i<=passed;i++){\n  const angle=Math.PI+i*TAU/24+b;\n  line(...polar(cx2,cy,286,angle),...polar(cx2,cy,307,angle),'gold',6,opacity);\n }\n};\nif(cue===1){\n const stillEnd=phrase('Moving an extra space',.34),valid=phrase('With the teeth fitted',.69);\n const trial1=ease(.04,Math.max(.12,stillEnd-.12))*(1-ease(stillEnd-.08,stillEnd));\n const trial2=ease(stillEnd,Math.max(stillEnd+.08,valid-.16))*(1-ease(valid-.08,valid));\n const good=ease(valid,Math.min(.96,valid+.19)),pitch=160;\n const rack=(side,offset,opacity)=>{\n  const left=side===0;\n  for(let k=-2;k<6;k++){\n   const y=250+k*pitch+offset,lo=Math.max(150,y-40),hi=Math.min(730,y+40);\n   if(hi>lo){\n    if(left){rect(550,lo,300,hi-lo,'blue',opacity);line(550,lo,850,lo,'blue',4,opacity);line(850,lo,850,hi,'blue',4,opacity);line(850,hi,550,hi,'blue',4,opacity);}\n    else{rect(750,lo,300,hi-lo,'coral',opacity);line(1050,lo,750,lo,'coral',4,opacity);line(750,lo,750,hi,'coral',4,opacity);line(750,hi,1050,hi,'coral',4,opacity);}\n   }\n  }\n  rect(left?430:1050,150,120,580,left?'blue':'coral',opacity*.6);\n };\n text('Contact enlarged',800,100,36,'soft');\n const shift=good*pitch;\n if(q<stillEnd){\n  rack(0,0,.18);rack(0,trial1*18,.48);rack(1,80,.48);\n  if(trial1>.05){rect(750,290,100,18*trial1,'gold',.6);ring(800,299,31,'gold',4,trial1);text('Orange held still',800,795,38,'ink',trial1);}\n }else if(q<valid){\n  rack(0,0,.48);rack(1,80,.18);rack(1,80+18*trial2,.48);\n  const attempt=ease(stillEnd,Math.max(stillEnd+.08,valid-.16));\n  const visibility=1-ease(valid-.08,valid);\n  arrow(1190,330,1190,330+pitch*attempt,'coral',5,visibility);\n  line(1168,330+pitch,1212,330+pitch,'coral',4,visibility);\n  text('1 space',1320,410,38,'coral',visibility);\n  if(trial2>.05){rect(750,370,100,18*trial2,'gold',.6);ring(800,379,31,'gold',4,trial2);text('Blocked before 1 space',800,795,38,'ink',trial2);}\n }else{\n  rack(0,shift,.48);rack(1,80+shift,.48);\n  dot(650,410,12,'blue',.2);ring(930,410,22,'coral',3,.2);\n  line(650,410,650,410+shift,'blue',3,.35,8);\n  line(930,410,930,410+shift,'coral',3,.35,8);\n  dot(650,410+shift,13,'ink');ring(650,410+shift,18,'blue',4);\n  ring(930,410+shift,22,'coral',5);\n  if(good<.99){arrow(650,455+shift,650,510+shift,'blue',5);arrow(930,455+shift,930,510+shift,'coral',5);}\n  text('One tooth ↔ one space',800,795,44,'ink');\n }\n}else{\n drawGear(cx2,320,24,b+Math.PI/24,'coral',Math.PI/2+Math.PI/24);\n drawGear(cx1,160,12,a,'blue',-Math.PI/2);\n const contactX=560;\n if(cue===0&&q>=phrase('One blue tooth',.48)){\n  const next=phrase('The next tooth',.8),pair=q<next?1:2;\n  const toothAngle=a-pair*TAU/12,gapAngle=Math.PI+b+pair*TAU/24;\n  const tooth=sample(u=>polar(cx1,cy,174,u),toothAngle-.085,toothAngle+.085,10);\n  path(tooth,'gold',9);\n  const gap=sample(u=>polar(cx2,cy,309,u),gapAngle-.045,gapAngle+.045,10);\n  path(gap,'gold',9);\n  const tip=polar(cx1,cy,174,toothAngle),space=polar(cx2,cy,309,gapAngle);\n  ring(tip[0],tip[1],21,'gold',3);\n  ring(space[0],space[1],21,'gold',3);\n }\n if(cue===0){text('12 teeth',cx1,690,42,'blue');text('24 teeth',cx2,830,42,'coral');}\n let halfway=false,secondStart=0,secondEnd=0;\n if(cue===5){\n  const reset=phrase('Faster still',.15),duration=3/Math.max(1,seconds);\n  secondStart=Math.max(phrase('Another blue turn',.5),reset+duration+.07);\n  secondEnd=secondStart+duration;\n  halfway=q>=reset+duration&&q<secondStart;\n }\n if(countOn){\n  countedSpaces(advances,halfway?.3:.95);\n  if(!halfway){\n   text(String(Math.min(24,Math.floor(advances+.0001))),400,160,64,'gold');\n   ring(contactX,cy,31,'gold',3,.7);\n  }\n }\n if(cue===2&&countOn&&advances>=11.999)text('1 turn',cx1,690,44,'blue');\n if(cue===3){\n  countedSpaces(12);\n  const first=ease(0,phrase('twelve remaining',.35));\n  const second=ease(phrase('twelve remaining',.35),phrase('Two equal groups',.49));\n  const arc=(start,end,col,opacity)=>{\n   path(sample(u=>polar(cx2,cy,264,u),start,end,48),col,7,opacity);\n   for(const aa of [start,end])line(...polar(cx2,cy,252,aa),...polar(cx2,cy,276,aa),col,5,opacity);\n  };\n  arc(0,Math.PI,'gold',first);\n  if(first>.6)text('12 passed',cx2,600,40,'gold',first);\n  arc(-Math.PI,0,'violet',second);\n  if(second>.5)text('12 remaining',cx2,270,40,'violet',second);\n  if(q>=phrase('half a turn',.86))tex('half',cx1,730,66,ease(phrase('half a turn',.86),.98));\n }\n if(cue===4){\n  text('Faster blue…',cx1,130,42,'blue');\n  if(q>=phrase('Could orange',.36))text('A whole orange turn?',850,795,48,'ink');\n }\n if(cue===5){\n  const final=Math.max(phrase('Faster changes',.82),secondEnd);\n  if(halfway){\n   text('1 turn',cx1,690,44,'blue');\n   text('12 spaces',1340,340,38,'gold');\n   text('½ turn',1340,410,48,'coral');\n  }\n  if(q>=secondStart&&q<final)text('12 + '+String(Math.max(0,Math.floor(advances+.0001)-12)),cx1,720,52,'gold');\n  if(q>=final){\n   text('2 turns',cx1,690,46,'blue');\n   text('1 turn · home',cx2,830,46,'coral');\n   text('Same count.',1340,350,38,'ink');\n   text('Less time.',1340,410,38,'ink');\n  }\n }\n}",
+            "formulas": {
+              "half": [
+                "\\frac{12}{24}=\\frac{1}{2}\\text{ turn}",
+                "coral"
+              ]
+            }
+          },
+          "beats": [
+            {
+              "say": "Suppose we turn blue faster. Could orange now finish a whole turn during one blue turn?",
+              "staging": "Preserve the half-turn endpoint while the drawing resolves back into the original 3D pair, with identical positions and dot angles. Fade counting colors. Hold the gears still for the entire prediction question; show no speed comparison or answer.",
+              "visual": {
+                "headline": "Could orange finish a whole turn?",
+                "kind": "motion",
+                "range": [
+                  4,
+                  5
+                ]
+              },
+              "hold": 3
+            },
+            {
+              "say": "Watch blue’s mark. We’ll stop when it first gets home. Count the orange spaces passing their meeting point.",
+              "visual": {
+                "headline": "Stop at blue’s first return",
+                "kind": "motion",
+                "range": [
+                  0,
+                  1
+                ],
+                "program": {
+                  "source": "'use strict';\nconst tau=2*Math.PI;\nconst secondCue=words.includes('Watch blue');\nconst thirdCue=words.includes('The same twelve');\nconst fourthCue=words.includes('Now another');\nconst stage=secondCue?0:thirdCue?1:fourthCue?2:(t<1?0:t<2?1:2);\nlet spaces=0;\nif(stage===0){\n  let start=0.25;\n  if(words.includes('Count the orange')) start=at('Count the orange');\n  spaces=12*ramp(start,0.98,p);\n}else if(stage===1){\n  spaces=12;\n}else{\n  let stop=0.6;\n  if(words.includes('At twenty-four')) stop=at('At twenty-four');\n  spaces=12+12*ramp(0,Math.max(0.25,stop),p);\n}\nconst count=Math.min(24,Math.floor(spaces+0.000001));\nconst blueAngle=tau*spaces/12;\nconst orangeAngle=-tau*spaces/24;\nconst bx=400,ox=880,cy=430;\nfunction gear(cx,n,r,color,angle,phase){\n  const a=(angle+phase)*n/tau;\n  spurGear(cx,cy+9,n,2*r/n,a,color,.15,3,.42);\n  spurGear(cx,cy,n,2*r/n,a,color,.43,4,.95);\n  ring(cx,cy,r-32,color,2,0.42);\n  for(let k=0;k<4;k++){\n    const a=angle+phase+k*Math.PI/2;\n    line(cx+24*Math.cos(a),cy+24*Math.sin(a),cx+(r-112)*Math.cos(a),cy+(r-112)*Math.sin(a),color,12,0.22);\n  }\n  ring(cx,cy,26,color,5,0.85);\n  dot(cx,cy,8,'ink');\n}\nconst bp=-Math.PI/2;\nconst op=-Math.PI/2+Math.PI/24;\ngear(bx,12,160,'blue',blueAngle,bp);\ngear(ox,24,320,'coral',orangeAngle,op);\nconst blueHome=[bx,cy-164];\nconst orangeHome=[ox+324*Math.cos(op),cy+324*Math.sin(op)];\nline(bx,cy-204,bx,cy-185,'ink',4,0.8);\nline(ox+354*Math.cos(op),cy+354*Math.sin(op),ox+337*Math.cos(op),cy+337*Math.sin(op),'ink',4,0.8);\nring(blueHome[0],blueHome[1],12,'blue',3,0.2);\nring(orangeHome[0],orangeHome[1],12,'coral',3,0.22);\nconst bm=[bx+164*Math.cos(bp+blueAngle),cy+164*Math.sin(bp+blueAngle)];\nconst om=[ox+324*Math.cos(op+orangeAngle),cy+324*Math.sin(op+orangeAngle)];\ndot(bm[0],bm[1],15,'bg');\ndot(bm[0],bm[1],11,'ink');\ndot(om[0],om[1],15,'bg');\ndot(om[0],om[1],11,'ink');\nif(stage===0){\n  const contactFade=1-smooth((spaces-3)/2);\n  if(contactFade>0){\n    const crossing=Math.pow(Math.max(0,Math.cos(tau*spaces)),8);\n    ring(560,430,31,'gold',5,contactFade*(0.55+0.45*crossing));\n    dot(560,430,7+5*crossing,'gold',contactFade);\n    arrow(540,390,540,470,'blue',5,contactFade);\n    arrow(580,390,580,470,'coral',5,contactFade);\n    text('1 tooth pushes 1 space',800,824,42,'ink',contactFade);\n  }\n}\n// Leave an auditable count even when the teeth are moving quickly.\nconst reveal=stage===0?win(.12,.29,p):1;\ntext('Orange spaces',1360,287,36,'coral',reveal)\ntext(String(count),1360,367,76,'ink',reveal)\nfor(let i=0;i<24;i++){\n  const x=1250+(i%6)*43,y=460+Math.floor(i/6)*42+(i>=12?29:0)\n  const color=i<12?'gold':'violet'\n  ring(x,y,13,color,2,.52*reveal)\n  if(i<count)dot(x,y,11,color,reveal)\n}\nline(1232,538,1482,538,'soft',2,.54*reveal)\nif(stage===1){\n  text('blue: 1 turn',390,670,39,'blue');\n  let reveal=0.55;\n  if(words.includes('orange’s mark')) reveal=at('orange’s mark');\n  if(p>=reveal){\n    text('12 of 24 spaces = half a turn',800,824,44,'coral');\n    const a0=-0.65,a1=-1.2;\n    path(sample(u=>[bx+115*Math.cos(u),cy+115*Math.sin(u)],a1,a0,18),'blue',6);\n    arrow(bx+115*Math.cos(a0-0.14),cy+115*Math.sin(a0-0.14),bx+115*Math.cos(a0),cy+115*Math.sin(a0),'blue',6);\n    const b0=-2.1,b1=-2.65;\n    path(sample(u=>[ox+225*Math.cos(u),cy+225*Math.sin(u)],b1,b0,18),'coral',6);\n    arrow(ox+225*Math.cos(b1+0.08),cy+225*Math.sin(b1+0.08),ox+225*Math.cos(b1),cy+225*Math.sin(b1),'coral',6);\n  }\n}\nif(stage===2){\n  const done=spaces>=24-0.000001;\n  if(done){\n    text('blue: home',390,670,38,'blue');\n    text('orange: home',1280,110,36,'coral');\n  }\n}",
+                  "formulas": {}
+                }
+              },
+              "hold": 0,
+              "learner": {
+                "background": "I'm 12. I can count teeth and divide whole numbers. I know what a bicycle wheel is but have never studied mechanics.",
+                "rigor": "balanced"
+              }
+            },
+            {
+              "say": "The same twelve spaces arrived sooner. Blue’s mark is home; orange’s mark is opposite home, exactly halfway around.",
+              "visual": {
+                "headline": "Inspect the stop at twelve",
+                "kind": "motion",
+                "range": [
+                  1,
+                  2
+                ],
+                "program": {
+                  "source": "'use strict';\nconst tau=2*Math.PI;\nconst secondCue=words.includes('Watch blue');\nconst thirdCue=words.includes('The same twelve');\nconst fourthCue=words.includes('Now another');\nconst stage=secondCue?0:thirdCue?1:fourthCue?2:(t<1?0:t<2?1:2);\nlet spaces=0;\nif(stage===0){\n  let start=0.25;\n  if(words.includes('Count the orange')) start=at('Count the orange');\n  spaces=12*ramp(start,0.98,p);\n}else if(stage===1){\n  spaces=12;\n}else{\n  let stop=0.6;\n  if(words.includes('At twenty-four')) stop=at('At twenty-four');\n  spaces=12+12*ramp(0,Math.max(0.25,stop),p);\n}\nconst count=Math.min(24,Math.floor(spaces+0.000001));\nconst blueAngle=tau*spaces/12;\nconst orangeAngle=-tau*spaces/24;\nconst bx=400,ox=880,cy=430;\nfunction gear(cx,n,r,color,angle,phase){\n  const a=(angle+phase)*n/tau;\n  spurGear(cx,cy+9,n,2*r/n,a,color,.15,3,.42);\n  spurGear(cx,cy,n,2*r/n,a,color,.43,4,.95);\n  ring(cx,cy,r-32,color,2,0.42);\n  for(let k=0;k<4;k++){\n    const a=angle+phase+k*Math.PI/2;\n    line(cx+24*Math.cos(a),cy+24*Math.sin(a),cx+(r-112)*Math.cos(a),cy+(r-112)*Math.sin(a),color,12,0.22);\n  }\n  ring(cx,cy,26,color,5,0.85);\n  dot(cx,cy,8,'ink');\n}\nconst bp=-Math.PI/2;\nconst op=-Math.PI/2+Math.PI/24;\ngear(bx,12,160,'blue',blueAngle,bp);\ngear(ox,24,320,'coral',orangeAngle,op);\nconst blueHome=[bx,cy-164];\nconst orangeHome=[ox+324*Math.cos(op),cy+324*Math.sin(op)];\nline(bx,cy-204,bx,cy-185,'ink',4,0.8);\nline(ox+354*Math.cos(op),cy+354*Math.sin(op),ox+337*Math.cos(op),cy+337*Math.sin(op),'ink',4,0.8);\nring(blueHome[0],blueHome[1],12,'blue',3,0.2);\nring(orangeHome[0],orangeHome[1],12,'coral',3,0.22);\nconst bm=[bx+164*Math.cos(bp+blueAngle),cy+164*Math.sin(bp+blueAngle)];\nconst om=[ox+324*Math.cos(op+orangeAngle),cy+324*Math.sin(op+orangeAngle)];\ndot(bm[0],bm[1],15,'bg');\ndot(bm[0],bm[1],11,'ink');\ndot(om[0],om[1],15,'bg');\ndot(om[0],om[1],11,'ink');\nif(stage===0){\n  const contactFade=1-smooth((spaces-3)/2);\n  if(contactFade>0){\n    const crossing=Math.pow(Math.max(0,Math.cos(tau*spaces)),8);\n    ring(560,430,31,'gold',5,contactFade*(0.55+0.45*crossing));\n    dot(560,430,7+5*crossing,'gold',contactFade);\n    arrow(540,390,540,470,'blue',5,contactFade);\n    arrow(580,390,580,470,'coral',5,contactFade);\n    text('1 tooth pushes 1 space',800,824,42,'ink',contactFade);\n  }\n}\n// Leave an auditable count even when the teeth are moving quickly.\nconst reveal=stage===0?win(.12,.29,p):1;\ntext('Orange spaces',1360,287,36,'coral',reveal)\ntext(String(count),1360,367,76,'ink',reveal)\nfor(let i=0;i<24;i++){\n  const x=1250+(i%6)*43,y=460+Math.floor(i/6)*42+(i>=12?29:0)\n  const color=i<12?'gold':'violet'\n  ring(x,y,13,color,2,.52*reveal)\n  if(i<count)dot(x,y,11,color,reveal)\n}\nline(1232,538,1482,538,'soft',2,.54*reveal)\nif(stage===1){\n  text('blue: 1 turn',390,670,39,'blue');\n  let reveal=0.55;\n  if(words.includes('orange’s mark')) reveal=at('orange’s mark');\n  if(p>=reveal){\n    text('12 of 24 spaces = half a turn',800,824,44,'coral');\n    const a0=-0.65,a1=-1.2;\n    path(sample(u=>[bx+115*Math.cos(u),cy+115*Math.sin(u)],a1,a0,18),'blue',6);\n    arrow(bx+115*Math.cos(a0-0.14),cy+115*Math.sin(a0-0.14),bx+115*Math.cos(a0),cy+115*Math.sin(a0),'blue',6);\n    const b0=-2.1,b1=-2.65;\n    path(sample(u=>[ox+225*Math.cos(u),cy+225*Math.sin(u)],b1,b0,18),'coral',6);\n    arrow(ox+225*Math.cos(b1+0.08),cy+225*Math.sin(b1+0.08),ox+225*Math.cos(b1),cy+225*Math.sin(b1),'coral',6);\n  }\n}\nif(stage===2){\n  const done=spaces>=24-0.000001;\n  if(done){\n    text('blue: home',390,670,38,'blue');\n    text('orange: home',1280,110,36,'coral');\n  }\n}",
+                  "formulas": {}
+                }
+              },
+              "hold": 3,
+              "learner": {
+                "background": "I'm 12. I can count teeth and divide whole numbers. I know what a bicycle wheel is but have never studied mechanics.",
+                "rigor": "balanced"
+              }
+            },
+            {
+              "say": "Now another blue turn pushes twelve more spaces past. At twenty-four, orange comes home. Faster changes the time, not the count.",
+              "visual": {
+                "headline": "Another twelve brings orange home",
+                "kind": "motion",
+                "range": [
+                  2,
+                  3
+                ],
+                "program": {
+                  "source": "'use strict';\nconst tau=2*Math.PI;\nconst secondCue=words.includes('Watch blue');\nconst thirdCue=words.includes('The same twelve');\nconst fourthCue=words.includes('Now another');\nconst stage=secondCue?0:thirdCue?1:fourthCue?2:(t<1?0:t<2?1:2);\nlet spaces=0;\nif(stage===0){\n  let start=0.25;\n  if(words.includes('Count the orange')) start=at('Count the orange');\n  spaces=12*ramp(start,0.98,p);\n}else if(stage===1){\n  spaces=12;\n}else{\n  let stop=0.6;\n  if(words.includes('At twenty-four')) stop=at('At twenty-four');\n  spaces=12+12*ramp(0,Math.max(0.25,stop),p);\n}\nconst count=Math.min(24,Math.floor(spaces+0.000001));\nconst blueAngle=tau*spaces/12;\nconst orangeAngle=-tau*spaces/24;\nconst bx=400,ox=880,cy=430;\nfunction gear(cx,n,r,color,angle,phase){\n  const a=(angle+phase)*n/tau;\n  spurGear(cx,cy+9,n,2*r/n,a,color,.15,3,.42);\n  spurGear(cx,cy,n,2*r/n,a,color,.43,4,.95);\n  ring(cx,cy,r-32,color,2,0.42);\n  for(let k=0;k<4;k++){\n    const a=angle+phase+k*Math.PI/2;\n    line(cx+24*Math.cos(a),cy+24*Math.sin(a),cx+(r-112)*Math.cos(a),cy+(r-112)*Math.sin(a),color,12,0.22);\n  }\n  ring(cx,cy,26,color,5,0.85);\n  dot(cx,cy,8,'ink');\n}\nconst bp=-Math.PI/2;\nconst op=-Math.PI/2+Math.PI/24;\ngear(bx,12,160,'blue',blueAngle,bp);\ngear(ox,24,320,'coral',orangeAngle,op);\nconst blueHome=[bx,cy-164];\nconst orangeHome=[ox+324*Math.cos(op),cy+324*Math.sin(op)];\nline(bx,cy-204,bx,cy-185,'ink',4,0.8);\nline(ox+354*Math.cos(op),cy+354*Math.sin(op),ox+337*Math.cos(op),cy+337*Math.sin(op),'ink',4,0.8);\nring(blueHome[0],blueHome[1],12,'blue',3,0.2);\nring(orangeHome[0],orangeHome[1],12,'coral',3,0.22);\nconst bm=[bx+164*Math.cos(bp+blueAngle),cy+164*Math.sin(bp+blueAngle)];\nconst om=[ox+324*Math.cos(op+orangeAngle),cy+324*Math.sin(op+orangeAngle)];\ndot(bm[0],bm[1],15,'bg');\ndot(bm[0],bm[1],11,'ink');\ndot(om[0],om[1],15,'bg');\ndot(om[0],om[1],11,'ink');\nif(stage===0){\n  const contactFade=1-smooth((spaces-3)/2);\n  if(contactFade>0){\n    const crossing=Math.pow(Math.max(0,Math.cos(tau*spaces)),8);\n    ring(560,430,31,'gold',5,contactFade*(0.55+0.45*crossing));\n    dot(560,430,7+5*crossing,'gold',contactFade);\n    arrow(540,390,540,470,'blue',5,contactFade);\n    arrow(580,390,580,470,'coral',5,contactFade);\n    text('1 tooth pushes 1 space',800,824,42,'ink',contactFade);\n  }\n}\n// Leave an auditable count even when the teeth are moving quickly.\nconst reveal=stage===0?win(.12,.29,p):1;\ntext('Orange spaces',1360,287,36,'coral',reveal)\ntext(String(count),1360,367,76,'ink',reveal)\nfor(let i=0;i<24;i++){\n  const x=1250+(i%6)*43,y=460+Math.floor(i/6)*42+(i>=12?29:0)\n  const color=i<12?'gold':'violet'\n  ring(x,y,13,color,2,.52*reveal)\n  if(i<count)dot(x,y,11,color,reveal)\n}\nline(1232,538,1482,538,'soft',2,.54*reveal)\nif(stage===1){\n  text('blue: 1 turn',390,670,39,'blue');\n  let reveal=0.55;\n  if(words.includes('orange’s mark')) reveal=at('orange’s mark');\n  if(p>=reveal){\n    text('12 of 24 spaces = half a turn',800,824,44,'coral');\n    const a0=-0.65,a1=-1.2;\n    path(sample(u=>[bx+115*Math.cos(u),cy+115*Math.sin(u)],a1,a0,18),'blue',6);\n    arrow(bx+115*Math.cos(a0-0.14),cy+115*Math.sin(a0-0.14),bx+115*Math.cos(a0),cy+115*Math.sin(a0),'blue',6);\n    const b0=-2.1,b1=-2.65;\n    path(sample(u=>[ox+225*Math.cos(u),cy+225*Math.sin(u)],b1,b0,18),'coral',6);\n    arrow(ox+225*Math.cos(b1+0.08),cy+225*Math.sin(b1+0.08),ox+225*Math.cos(b1),cy+225*Math.sin(b1),'coral',6);\n  }\n}\nif(stage===2){\n  const done=spaces>=24-0.000001;\n  if(done){\n    text('blue: home',390,670,38,'blue');\n    text('orange: home',1280,110,36,'coral');\n  }\n}",
+                  "formulas": {}
+                }
+              },
+              "hold": 0,
+              "learner": {
+                "background": "I'm 12. I can count teeth and divide whole numbers. I know what a bicycle wheel is but have never studied mechanics.",
+                "rigor": "balanced"
+              }
+            }
+          ],
+          "id": "s3"
+        }
+      ],
+      "check": {
+        "question": "A ten-tooth gear meshes directly with a thirty-tooth gear, without slipping or skipping. The ten-tooth gear makes six clockwise turns. How many turns does the thirty-tooth gear make, and in which direction? Would turning the first gear faster change that answer?",
+        "answer": "Six turns of ten teeth supply sixty tooth advances. The thirty-tooth gear must also pass sixty teeth. Sixty divided by thirty is two, so it makes two counterclockwise turns. Turning the first gear faster makes those two turns happen sooner, but six input turns still supply exactly sixty tooth advances.",
+        "hint": "Count how many teeth pass during all six turns. The other gear must pass the same number. How many groups of thirty is that?"
+      }
+    }
+  ]
+}

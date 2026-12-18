@@ -1,0 +1,13 @@
+{
+  "scene":"objects", "background":"slate","lighting":"studio", "lens":78, "duration":6,
+  "camera":[{"at":0,"yaw":-19,"pitch":13,"target":[0,0,0],"width":8.25},{"at":0.24,"yaw":-6,"pitch":5,"target":[0,0,0],"width":7.95}],
+  "objects":[
+    {"kind":"group","id":"frame","rotation":[90,0,0]},
+    {"kind":"gear","id":"input","parent":"frame","module":0.15,"thickness":0.38,"teeth":12,"color":"#328cd2","finish":"steel","bevel":0.007,"mark":{"tooth":3},"position":[-1.8,0,0],"keys":[{"at":0.2,"rotation":[0,0,0]},{"at":0.86,"rotation":[0,0,-360],"ease":"linear"}]},
+    {"kind":"gear","id":"output","meshWith":"input","teeth":24,"color":"#df852b","finish":"brass","mark":{"tooth":5},"bevel":0.007},
+    {"kind":"cylinder","parent":"frame","id":"spindle-a","color":"#a5aebc","finish":"steel","size":[0.27,0.27,0.58],"position":[-1.8,0,0]},
+    {"kind":"cylinder","parent":"frame","id":"spindle-b","color":"#a5aebc","finish":"steel","size":[0.41,0.41,0.58],"position":[0.9,0,0]},
+    {"kind":"cylinder","parent":"frame","id":"cap-a","color":"#303844","finish":"steel","size":[0.145,0.145,0.028],"position":[-1.8,0,0.29],"bevel":0.005},
+    {"kind":"cylinder","parent":"frame","id":"cap-b","color":"#303844","finish":"steel","size":[0.22,0.22,0.028],"position":[0.9,0,0.29],"bevel":0.005}
+  ]
+}

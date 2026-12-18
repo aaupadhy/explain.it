@@ -1,0 +1,28 @@
+{
+  "scene": "cardiac",
+  "duration": 8,
+  "camera": [
+    {
+      "at": 0,
+      "yaw": -27,
+      "pitch": 12,
+      "width": 7.75,
+      "target": [
+        0.06,
+        -0.16,
+        0.04
+      ]
+    },
+    {
+      "at": 1,
+      "yaw": 38,
+      "pitch": -1,
+      "width": 3.43,
+      "target": [
+        0.42,
+        -0.72,
+        -0.58
+      ]
+    }
+  ]
+}

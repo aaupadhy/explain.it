@@ -1,0 +1,9 @@
+{
+  "topic": "Convex optimization — why can I trust the tangent line as a lower bound?",
+  "background": "I've taken calculus and know what convexity means in terms of chords. I don't know any optimization.",
+  "goal": "I want to be able to reconstruct why the bound holds, then use it to certify a minimum.",
+  "rigor": "technical",
+  "minutes": 2,
+  "lessonCount": 1,
+  "preferences": "Give me intuition and the actual proof. Let me see the geometry change and follow the same example throughout."
+}

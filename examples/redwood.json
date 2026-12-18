@@ -1,0 +1,596 @@
+{
+  "format": 1,
+  "title": "How water climbs a redwood",
+  "summary": "A hundred-metre tree, a ten-metre straw and the tiny curved surface that makes up the difference.",
+  "thread": "Follow liquid water in blue from a wet cell wall to connected tracheids, then revisit the leaf. Microscopic scenes are simplified and magnified.",
+  "teaching": {
+    "assumes": [
+      "Water has weight.",
+      "Air exerts pressure."
+    ],
+    "introduces": [
+      "Atmospheric pressure",
+      "Stomata",
+      "Surface tension",
+      "Cohesion and tension",
+      "Xylem"
+    ],
+    "approach": "Test the longest possible straw, then inspect the pressure difference across a curved water surface.",
+    "destination": "Explain how evaporation can drive flow and predict how closing a pore affects it."
+  },
+  "brief": {
+    "topic": "How water climbs a hundred-metre redwood without a mechanical pump",
+    "background": "I know about gravity and pressure and can do arithmetic. I've seen giant trees. No botany or thermodynamics.",
+    "goal": "Explain which end drives the flow, then predict what a humid afternoon or a broken water column does. I want a mental movie I can replay.",
+    "preferences": "Talk directly to me like a curious field guide. Take me from the ground looking up, into a leaf, down to the retreating water film, then back into a single strand of wood. Ask me to predict something. Open with a single 8 to 10 word line that a four-second shot from the forest floor can carry. Use drawings only as fallbacks for real external media the next director will source. Include one precise interactive-feeling visual for the ten metre atmospheric pressure limit if it helps. When zooming inside use a physical analogy and explain just where it stops working. Avoid stacked metaphors. Clean spoken numbers. Keep it tight, no recaps or channel welcome.",
+    "notes": "OpenStax Biology 2e 30.5 and Buffalo State Penaloza Biology 408 ch.11. Consider a dry sunny day with wet soil. Water evaporates from moist internal leaf cell walls into air spaces, vapor diffuses out of stomata. As water recedes in tiny wall pores the meniscus curves more tightly, surface tension lowers liquid pressure, drawing water from xylem. Cohesion maintains continuous columns under tension. Redwood is a conifer with networks of overlapping tracheids linked through pits. No single trunk-length tube. One embolized conduit needn't kill tree. Other factors equal, more humid air lowers evaporation and pull. A pressure difference of one atmosphere supports around ten metres of a water column. A perfect vacuum straw is not how trees work. Avoid implying stomata pump or root pressure explains tall trees.",
+    "rigor": "balanced",
+    "lessonCount": 1,
+    "minutes": 5
+  },
+  "voice": {
+    "provider": "kokoro",
+    "id": "af_heart",
+    "speed": 1
+  },
+  "palette": "midnight",
+  "sources": [
+    {
+      "label": "OpenStax Biology 2e · Water transport and transpiration",
+      "url": "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants"
+    },
+    {
+      "label": "Venturas, Sperry and Hacke · Plant xylem hydraulics",
+      "url": "https://sperry.biology.utah.edu/publications/Venturas_et_al_2017_JIPB.pdf"
+    },
+    {
+      "label": "Lautrup · Hydrostatic shapes and the pressure jump",
+      "url": "https://cns.gatech.edu/~predrag/courses/PHYS-4421-04/lautrup/7.6/shapes.pdf"
+    }
+  ],
+  "lessons": [
+    {
+      "title": "A leak in the canopy",
+      "objective": "See how evaporation creates the pressure difference that draws water upward.",
+      "id": "redwood",
+      "sections": [
+        {
+          "title": "Look up",
+          "beats": [
+            {
+              "say": "How would you get water all the way up there?",
+              "visual": {
+                "headline": "A hundred metres above the ground",
+                "kind": "media",
+                "asset": "febaf9790e9a8218fcb94e19dafd9754b7abe77cb32808f4263152c2fbeb6e02",
+                "fit": "cover",
+                "compositor": "native",
+                "playback": "fit"
+              },
+              "hold": 0.55,
+              "footage": {
+                "kind": "video",
+                "why": "A four-second forest-floor view gives the opening question a recognizable tree and a felt sense of its immense height.",
+                "prompt": "Four-second silent 16:9 live-action-style shot from the floor of a lush coast redwood forest in late summer. Look steeply upward along the deeply furrowed amber bark of one vast coast redwood, its trunk rising from the lower edge toward a distant canopy of jade evergreen foliage. Clear warm sunlight filters through the branches; the upper foliage moves gently in a breeze while the camera remains steady. Preserve a convincing sense of immense height and natural scale. Cinematic, immersive, physically plausible light and motion. Keep the lower fifth visually quiet for a title. No text, captions, arrows, graphics, inset panels or invented evidence.",
+                "route": "treg-veo",
+                "result": {
+                  "asset": "febaf9790e9a8218fcb94e19dafd9754b7abe77cb32808f4263152c2fbeb6e02",
+                  "model": "replicate.video-gen.veo-3.1-fast",
+                  "applied": true,
+                  "original": {
+                    "headline": "Which end drives the flow?",
+                    "kind": "drawing",
+                    "parts": [
+                      {
+                        "size": 28,
+                        "color": "ink",
+                        "still": true,
+                        "kind": "line",
+                        "at": [
+                          500,
+                          485
+                        ],
+                        "to": [
+                          500,
+                          80
+                        ]
+                      },
+                      {
+                        "size": 12,
+                        "color": "ink",
+                        "still": true,
+                        "kind": "path",
+                        "points": [
+                          [
+                            500,
+                            180
+                          ],
+                          [
+                            390,
+                            120
+                          ],
+                          [
+                            350,
+                            95
+                          ]
+                        ]
+                      },
+                      {
+                        "size": 12,
+                        "color": "ink",
+                        "still": true,
+                        "kind": "path",
+                        "points": [
+                          [
+                            500,
+                            150
+                          ],
+                          [
+                            610,
+                            100
+                          ],
+                          [
+                            650,
+                            80
+                          ]
+                        ]
+                      },
+                      {
+                        "size": 5,
+                        "color": "soft",
+                        "still": true,
+                        "kind": "line",
+                        "at": [
+                          120,
+                          490
+                        ],
+                        "to": [
+                          880,
+                          490
+                        ]
+                      },
+                      {
+                        "size": 36,
+                        "kind": "label",
+                        "at": [
+                          700,
+                          190
+                        ],
+                        "text": "Leaf end"
+                      },
+                      {
+                        "size": 36,
+                        "kind": "label",
+                        "at": [
+                          700,
+                          500
+                        ],
+                        "text": "Root end"
+                      }
+                    ]
+                  },
+                  "review": "The massive, deeply furrowed trunk rises from the foreground toward a distant canopy, while surrounding tall trees reinforce the forest-floor perspective and immense height. This makes the opening question palpable without implying a mechanism for water flow.",
+                  "compositor": "native"
+                }
+              }
+            },
+            {
+              "say": "Now look at one of these little needles. On a sunny afternoon, it’s leaking water into the air. You might think the tree would be better off if we plugged that leak. I want to show you why the opposite happens to the flow.",
+              "visual": {
+                "headline": "What if we stopped the leak?",
+                "kind": "media",
+                "asset": "3b4d083c234567a2594c74f28c01be9b07961e01dd9087ed66b253b5b3083ed5",
+                "fit": "cover",
+                "focus": [
+                  0.405,
+                  0.46
+                ],
+                "compositor": "remotion",
+                "playback": "fit"
+              },
+              "hold": 0,
+              "footage": {
+                "kind": "image",
+                "why": "An intact redwood shoot makes the leaf end recognizable before the film moves inside it.",
+                "prompt": "Create a high-resolution 16:9 scientific museum illustration of an intact coast redwood lateral shoot in a lush late-summer forest, viewed close enough to recognize its short, flat, evergreen needle-like leaflets arranged along the twig. Place the shoot off centre, extending upward from the lower left toward warm sunlight, with the immense softly focused redwood trunk and jade canopy behind it. Show natural amber bark and fresh green foliage; do not depict a broad deciduous leaf. Masterful hand-painted light, crisp pen detail, elegant dimensional depth and cinematic composition. Keep the lower fifth quiet for a title. No text, captions, arrows, writing, inset panels or invented evidence.",
+                "route": "treg-image",
+                "result": {
+                  "asset": "3b4d083c234567a2594c74f28c01be9b07961e01dd9087ed66b253b5b3083ed5",
+                  "model": "replicate.image-gen.gpt-image-2",
+                  "applied": true,
+                  "original": {
+                    "headline": "From wet soil to leaf",
+                    "kind": "drawing",
+                    "parts": [
+                      {
+                        "size": 28,
+                        "color": "ink",
+                        "still": true,
+                        "kind": "line",
+                        "at": [
+                          500,
+                          485
+                        ],
+                        "to": [
+                          500,
+                          80
+                        ]
+                      },
+                      {
+                        "size": 12,
+                        "color": "ink",
+                        "still": true,
+                        "kind": "path",
+                        "points": [
+                          [
+                            500,
+                            150
+                          ],
+                          [
+                            610,
+                            100
+                          ],
+                          [
+                            650,
+                            80
+                          ]
+                        ]
+                      },
+                      {
+                        "size": 5,
+                        "color": "soft",
+                        "still": true,
+                        "kind": "line",
+                        "at": [
+                          120,
+                          490
+                        ],
+                        "to": [
+                          880,
+                          490
+                        ]
+                      },
+                      {
+                        "size": 9,
+                        "color": "blue",
+                        "kind": "arrow",
+                        "at": [
+                          500,
+                          455
+                        ],
+                        "to": [
+                          500,
+                          120
+                        ]
+                      },
+                      {
+                        "color": "mint",
+                        "fill": 0.3,
+                        "kind": "oval",
+                        "at": [
+                          630,
+                          55
+                        ],
+                        "to": [
+                          790,
+                          125
+                        ]
+                      },
+                      {
+                        "size": 36,
+                        "kind": "label",
+                        "at": [
+                          690,
+                          190
+                        ],
+                        "text": "Leaf"
+                      },
+                      {
+                        "size": 36,
+                        "kind": "label",
+                        "at": [
+                          675,
+                          500
+                        ],
+                        "text": "Wet soil"
+                      }
+                    ]
+                  },
+                  "review": "The foreground shoot clearly shows short, flat green needles arranged along intact branching twigs, making the redwood leaf end recognizable. The large trunk and sunlit canopy establish forest context without implying an unseen water-transport mechanism.",
+                  "focus": [
+                    0.405,
+                    0.46
+                  ],
+                  "compositor": "remotion"
+                }
+              }
+            }
+          ],
+          "id": "canopy"
+        },
+        {
+          "title": "What a straw can do",
+          "program": {
+            "source": "// Follow the top of the water as the camera backs away.\nconst shrink=win(2.45,2.91), scale=mix(45,6,shrink), floor=708, x=mix(812,590,shrink), tube=mix(88,23,shrink)\nconst rise=win(.56,1.31)*4.2+win(1.52,2.04)*6.1\nconst level=floor-rise*scale, rim=floor-13.35*scale\nconst pool=mix(290,365,shrink), edge=mix(1312,818,shrink)\nrect(pool,floor,edge-pool,130,'blue',.28,3)\nline(pool,floor,x-tube,floor,'blue',6)\nline(x+tube,floor,edge,floor,'blue',6)\nrect(x-tube,level,tube*2,floor-level+1,'blue',.29)\nline(x-tube,level,x+tube,level,'blue',6)\npath([[pool,floor-27],[pool,838],[edge,838],[edge,floor-27]],'soft',5)\npath([[x-tube,floor+76],[x-tube,rim],[x+tube,rim],[x+tube,floor+76]],'ink',6)\nfor (let i=0;i<65;i++){\n  const u=(i*39%67)/67,v=(i*31%71)/71\n  dot(x+(u-.5)*tube*1.66, mix(rim+12,level-12,v),3.3,'gold',.65*(1-win(.46+u*1.02,.83+u*1.38)))\n}\nconst air=win(.97,1.12)*(1-shrink)\nfor (const dir of [-1,1])for(let i=0;i<3;i++){\n  const a=x+dir*(212+i*101)\n  arrow(a,floor-130,a,floor-17,'gold',6,air)\n}\ntext('Air pushes down',411,487,40,'gold',air)\ntext('Less air inside',1048,291,38,'soft',win(.48,.62)*(1-win(1.41,1.61)),'left')\ntext('Vacuum',1030,166,39,'ink',win(1.61,1.88)*(1-shrink),'left')\nline(1002,166,915,194,'soft',3,win(1.61,1.88)*(1-shrink))\nconst ht=win(.82,1.13),tick=x+tube+68\nline(tick,level,tick,floor,'blue',3.6,ht)\nfor(const y of [floor,level])line(tick-15,y,tick+15,y,'blue',3.6,ht)\ntext(rise.toFixed(1)+' m',tick+28,(level+floor)/2-51*(1-shrink),40,'blue',ht,'left')\ntex('balance',360,220,64,win(2,2.24)*(1-win(2.4,2.55)))\ntext('At sea level',360,119,39,'soft',win(2,2.24)*(1-shrink))\nconst H=100*scale, root=1090, top=floor-H\nif(shrink>0){\n  const h=H*shrink\n  area([[root-64,floor],[root-33,floor-37],[root-8,top],[root+8,top],[root+33,floor-37],[root+64,floor]],'gold',.36*shrink)\n  for(let i=0;i<45;i++){\n    const v=i/45, a=(1+Math.sin(i*26)*.18)*Math.sqrt(v)*196\n    const y=top+8+H*.78*v,dir=i%2?1:-1\n    const end=[root+a*dir,y-25+21*Math.sin(i*4)]\n    line(root,y,...end,'mint',5,shrink*.72)\n    area([[root,y-46],end,[root+dir*a*.24,y+20],[root,y]],'mint',.31*shrink)\n    for(let j=1;j<5;j++)line(root+a*j*.19*dir,y-j*4,root+a*(j*.19+.13)*dir,y-31-j*5,'mint',4,shrink*.58)\n  }\n  line(856,floor,1285,floor,'soft',4,shrink)\n  line(1392,floor,1392,top,'mint',4,shrink)\n  for (const y of [floor,top])line(1377,y,1407,y,'mint',4,shrink)\n  text('100 m',1421,(floor+top)/2,40,'mint',shrink,'left')\n  line(tick,level,1392,level,'blue',3,shrink*.64,10)\n  text('The limit of a push',436,269,57,'ink',win(2.69,2.94),'center','serif')\n  arrow(411,340,564,level-22,'blue',4,shrink)\n}",
+            "formulas": {
+              "balance": [
+                "h=\\frac{P_{\\rm atm}}{\\rho g}\\approx 10.3\\,\\mathrm m",
+                "gold"
+              ]
+            }
+          },
+          "beats": [
+            {
+              "say": "My first instinct is to give the tree a very long straw. So let’s put one in a pool at sea level. I’ll take out some of the air at the top. What actually lifts the water?",
+              "visual": {
+                "headline": "Who’s doing the pushing?",
+                "kind": "motion",
+                "range": [
+                  0,
+                  1
+                ]
+              },
+              "hold": 1.5
+            },
+            {
+              "say": "It’s the air pressing down on the pool. With less pressure inside the straw than outside, the water rises. And we can give the air every possible advantage. Take everything out of the top.",
+              "visual": {
+                "headline": "A perfect vacuum above the water",
+                "kind": "motion",
+                "range": [
+                  1,
+                  2
+                ]
+              }
+            },
+            {
+              "say": "Even then, the weight of about ten metres of water balances the entire atmosphere pressing down. Our tree needs to go ten times as high. So where does the rest of the lift come from?",
+              "visual": {
+                "headline": "There’s a limit to the push",
+                "kind": "motion",
+                "range": [
+                  2,
+                  3
+                ]
+              }
+            }
+          ],
+          "id": "straw"
+        },
+        {
+          "title": "Inside a needle",
+          "program": {
+            "source": "// A cross section of the lower epidermis. Return to the same pore for the final question.\nconst back=t>=3,age=back?t-3:t, zoom=back?0:win(2.18,2.97)\nconst close=back?win(3.26,3.57):0\nconst abate=back?win(4,4.55):0\nconst wt=back?1:win(.96,1.19),escape=back?1:win(1.25,1.58)\nconst lens=1+zoom*2.15\n// Keep the selected wet edge centered in the magnifier.\nconst tr=([x,y])=>[(x-666)*lens+666+134*zoom,(y-327)*lens+327+110*zoom]\nfunction cell(x,y,w,h,ang,seed,wet){\n const oval=(r,s)=>sample(a=>{\n    const mod=1+.043*Math.sin(3*a+seed*7)+.066*Math.cos(5*a+seed*4)\n    const dx=Math.cos(a)*r*mod,dy=Math.sin(a)*s*mod\n    return tr([x+dx*Math.cos(ang)-dy*Math.sin(ang),y+dx*Math.sin(ang)+dy*Math.cos(ang)])\n  },0,Math.PI*2,84)\n  const wall=oval(w,h)\n  area(wall,'mint',.19)\n  path(wall,'mint',5*lens,.8)\n  path(oval(w*.88,h*.83),'mint',2*lens,.33)\n  for(let i=0;i<7;i++){\n    const a=i*2*Math.PI/7+seed\n    const x0=w*.69*Math.cos(a),y0=h*.61*Math.sin(a)\n    dot(...tr([x+x0*Math.cos(ang)-y0*Math.sin(ang),y+x0*Math.sin(ang)+y0*Math.cos(ang)]),6*lens,'mint',.43)\n  }\n  if(wet)path(oval(w+7,h+7),'blue',8*lens,wt*.94)\n}\nfor (let i=0;i<7;i++)cell(-15+i*271,40,121,78,.03,i,false)\nfor(const [i,args] of [[97,288,126,96,-.6],[345,243,108,106,.6],[574,239,130,89,.46],[886,204,122,77,-.28],[1140,324,145,85,-.6],[1433,261,123,98,.81]].entries())cell(...args,i+17,true)\nfor(const dir of [-1,1]){\n for(let i=0;i<2;i++)cell(800+dir*(470+250*i),554,119,74,0,12+i,false)\n // Guard cells bend toward one another.\n const g=sample(a=>{\n   const u=Math.cos(a),v=Math.sin(a)\n   return tr([800+dir*(220+119*u-95*close*(1-u)/2),545+74*v+41*(1-u*u)])\n },0,Math.PI*2,66)\n area(g,'mint',.27);path(g,'mint',5*lens)\n}\nconst o=back?1:1-win(2.11,2.34)\nconst vap=u=>[666+134*win(0,.39,u),338+441*u]\nfor(let i=0;i<32;i++){\n const q=((i*.618034+age*1.83)%1)\n const [x,y]=vap(q)\n const drift=(Math.sin(19*i+16*q)*48+Math.cos(22*q+i)*19)*(.44+Math.abs(q-.47))\n const hide=close*win(.34,.49,q)\n dot(...tr([x+drift,y]),5*lens,'blue',escape*o*(1-hide)*Math.sin(Math.PI*q))\n}\ntext('Air space',799,396,37,'soft',o*(back?0:win(.26,.45)*(1-win(.97,1.36))))\nconst on=back?0:win(.69,.91)\ntext('Stoma',1061,754,45,'mint',on*o)\nline(996,720,825,574,'mint',3,on*o)\nif(!back){\n text('Leaf cells',177,439,40,'mint',o*(1-wt))\n line(254,420,325,310,'mint',3,o*(1-wt))\n text('Wet wall',428,434,40,'blue',wt*o)\n line(535,419,647,339,'blue',3,wt*o)\n text('Drier air',339,770,47,'soft',win(1.56,1.81)*o)\n arrow(790,548,802,759,'blue',5,escape*o)\n ring(...tr([666,327]),48*lens,'gold',5,win(2,2.21))\n text('One tiny gap',802,703,53,'gold',zoom,'center','serif')\n}else{\n text(close>.9?'Closed pore':'Open pore',800,791,50,'ink',1,'center','serif')\n for(let i=0;i<5;i++){\n  const x=250+246*i,y=412\n  arrow(x,y+74,x,y-3-51*(1-abate),'blue',5,.9*(1-.77*abate))\n }\n text('Replacement water',258,758,37,'blue',abate)\n line(230,710,244,508,'blue',3,abate)\n}",
+            "formulas": {}
+          },
+          "beats": [
+            {
+              "say": "Come back to the leak. I’m cutting through a leaf. The green shapes are cells. In between are little pockets of air, with a way out through this opening. It’s called a stoma.",
+              "visual": {
+                "headline": "An opening through the leaf",
+                "kind": "motion",
+                "range": [
+                  0,
+                  1
+                ]
+              }
+            },
+            {
+              "say": "The inside walls facing those air pockets are wet. A few water molecules escape the liquid and become vapor. If the outside air is drier, more vapor drifts out than comes back in.",
+              "visual": {
+                "headline": "A film on the wet wall",
+                "kind": "motion",
+                "range": [
+                  1,
+                  2
+                ]
+              }
+            },
+            {
+              "say": "What’s left behind is the interesting part. Let’s get close enough to see just one tiny water-filled gap in the material of a cell wall.",
+              "visual": {
+                "headline": "Look inside the wall",
+                "kind": "motion",
+                "range": [
+                  2,
+                  3
+                ]
+              }
+            }
+          ],
+          "id": "leaf"
+        },
+        {
+          "title": "How a curved surface pulls",
+          "program": {
+            "source": "// The opening between wet fibers and the two ends of the line have the same anchors.\nconst rope=win(1,1.15)*(1-win(1.95,2.11)), narrow=win(4.31,4.7)\nconst drop=win(.36,.84)*(1-win(1.02,1.21))+.018+1.15*win(1.43,1.83)-.16*win(2,2.5)\nconst split=win(3.82,4.28)\nconst x=800-255*split,y=390+84*split, a=273-90*split, k=mix(drop/2.38,1/(2.3-1.15*narrow),split)\nconst r=a/k, angle=Math.asin(k),top=y-r*Math.cos(angle)\nconst height=u=>top+Math.sqrt(r*r-u*u)\nconst curve=sample(u=>[x+u,height(u)],-a,a)\nconst wet=1-rope\narea([...curve,[x+a,905],[x-a,905]],'blue',.24*wet)\nfor(const d of [-1,1]){\n  const edge=x+d*a\n  rect(edge-(d<0?135:0),y-13,135,564,'mint',.18*wet,9)\n  for(let i=0;i<8;i++){\n    path(sample(q=>[edge+d*(9+i*16+5*Math.sin(q/21+i*2)),y+q],-8,547,23),'mint',2.6,.33*wet)\n  }\n  line(edge,y-12,edge,918,'mint',7,wet)\n  line(edge,y-201,edge,725,'gold',19,rope*.8)\n  for(let i=0;i<5;i++){\n    const v=i/5\n    area([[edge,88+92*v],[edge-87*(.3+v),223+108*v],[edge+87*(.3+v),223+108*v]],'mint',.49*rope)\n  }\n}\nconst label=1-win(.9,1.1), evaporate=win(.31,.45)*(1-win(.75,.89))\nfor(let i=0;i<22;i++){\n  const u=((i*.637+t*1.94)%1)\n  const dx=Math.sin(i*75)*.86*a\n  dot(x+dx+14*Math.sin(7*u+i),height(dx)-u*165,6,'blue',Math.sin(Math.PI*u)*evaporate)\n}\ntext('Air',x,171,52,'ink',label,'center','serif')\ntext('Water',x,687,54,'blue',wet,'center','serif')\ntext('Wet wall',240,577,41,'mint',label)\nline(315,557,425,495,'mint',3,label)\npath(curve,'blue',8,wet);path(curve,'gold',9,rope)\nconst tension=win(1.17,1.35)*(1-.74*split)\nfor(const d of [-1,1]){\n const edge=x+d*a, len=194,dx=len*Math.cos(angle)*d, up=len*k\n arrow(edge,y,edge+dx,y-up,'gold',7,tension)\n const comp=win(1.52,1.67)*tension\n line(edge+dx,y-up,edge,y-up,'gold',3,comp,8)\n arrow(edge,y,edge,y-up,'mint',6,comp)\n point(edge,y,'gold',10)\n}\ntext('Meniscus',1148,253,44,'blue',win(.77,.94)*label)\nline(1067,293,931,height(131)-17,'blue',3,win(.77,.94)*label)\ntext('Upward pull',800,170,56,'mint',win(1.54,1.89)*(1-win(2.79,2.98)),'center','serif')\nconst force=win(2.91,3.19)*(1-split)\ntext('Air pressure',800,139,47,'gold',force)\nfor(let i=-2;i<=2;i++){\n const u=i*76,hy=height(u)\n arrow(x+u,hy-175,x+u,hy-15,'gold',6,force)\n arrow(x+u,hy+106,x+u,hy+15,'blue',6,force)\n}\nconst center=y-r*Math.cos(angle)\nline(x,center,x+a*.73,height(a*.73),'ink',4,split)\ndot(x,center,7,'ink',split)\ntext('R',x+a*.52,center+r*.48,45,'ink',split,'center','serif')\ntext('Radius',1235,177,43,'soft',split)\ntext(Math.round((2-narrow)*100)+' nm',1235,259,58,'mint',split)\ntex('laplace',1235,419,59,split)\ntext('Pressure difference',1235,558,41,'soft',split)\ntext('≈ '+Math.round(1440/(2-narrow))+' kPa',1235,641,63,'gold',split)\ntext('Water at 25 °C   ·   γ ≈ 0.072 N/m',1235,768,29,'soft',split)\nconst need=win(5.06,5.35)\nrect(90,0,860,912,'bg',need)\ntext('A 100 m column',439,189,61,'ink',need,'center','serif')\ntex('column',439,330,58,need)\ntext('≈ 981 kPa',439,459,64,'blue',need)\nconst scale=.4\nfor(const [n,col,side] of [[981,'blue',0],[1440,'gold',1]]){\n  const base=569+side*83\n  rect(158,base,1440*scale,38,'soft',need*.16,7)\n  rect(158,base,scale*n*win(5.13+side*.21,5.36+side*.21),38,col,need,7)\n}\ntext('Gravity alone',438,744,37,'blue',win(5.29,5.45))",
+            "formulas": {
+              "column": [
+                "\\rho g H",
+                "blue"
+              ],
+              "laplace": [
+                "P_{\\rm air}-P_{\\rm water}=\\dfrac{2\\gamma}{R}",
+                "ink"
+              ]
+            }
+          },
+          "beats": [
+            {
+              "say": "Here’s the water, and here’s the air. The edges stay stuck to the wet wall. Let a little water evaporate. The surface sags between those two edges. That curved surface is a meniscus.",
+              "visual": {
+                "headline": "Watch the surface bend",
+                "kind": "motion",
+                "range": [
+                  0,
+                  1
+                ]
+              }
+            },
+            {
+              "say": "Picture a nearly flat rope between two trees. Each tree pulls almost sideways on the rope. Now let the middle dip. See how each end is pulling upward as well?",
+              "visual": {
+                "headline": "Where does the upward force come from?",
+                "kind": "motion",
+                "range": [
+                  1,
+                  2
+                ]
+              }
+            },
+            {
+              "say": "The water surface acts like that line. Surface tension pulls along it. As the surface bows, those two upward components get bigger. Something has to balance them.",
+              "visual": {
+                "headline": "Follow the surface tension",
+                "kind": "motion",
+                "range": [
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "say": "It’s the difference in pressure. The air above pushes down harder than the water below pushes up. We haven’t changed the air pressure. So which pressure has to fall?",
+              "visual": {
+                "headline": "Keep the air pressure fixed",
+                "kind": "motion",
+                "range": [
+                  3,
+                  4
+                ]
+              },
+              "hold": 2.2
+            },
+            {
+              "say": "The water pressure. The tighter the curve, the bigger the drop. For a little spherical cap, the drop is twice the surface tension divided by the radius. Halve the radius and you double the drop.",
+              "visual": {
+                "headline": "A smaller radius creates a larger drop",
+                "kind": "motion",
+                "range": [
+                  4,
+                  5
+                ]
+              }
+            },
+            {
+              "say": "Is that enough? A hundred metres of water needs just under a thousand kilopascals of pressure difference to hold it up. A curve with a radius of a hundred nanometers could give us over fourteen hundred. There’s even some left to overcome resistance as the water flows.",
+              "visual": {
+                "headline": "Enough for a hundred metres?",
+                "kind": "motion",
+                "range": [
+                  5,
+                  6
+                ]
+              }
+            }
+          ],
+          "id": "film"
+        },
+        {
+          "title": "From one leaf to the roots",
+          "program": {
+            "source": "// Successive changes of scale, from the wet wall to the tracheid network.\nconst wide=win(1.56,2.23),bubble=win(3.21,3.59)\nconst x=800, dx=mix(160,183,wide), w=mix(192,72,wide), top=130, bottom=792\nfunction vessel(col,y1,y2){\n const mid=x+col*dx\n const wall=sample(u=>[mid+w*Math.tanh(Math.sin(u)*3),mix(y1,y2,(1-Math.cos(u))/2)],0,Math.PI*2,96)\n area(wall,'blue',.17*wide)\n path(wall,'mint',6,.75*wide)\n path(wall.map(([a,b])=>[mid+(a-mid)*.86,b]),'blue',3,.45*wide)\n}\nconst linked=1-wide\nif(linked>0){\n  const u=win(.02,.42)\n  rect(x-w,top,2*w,bottom-top,'blue',.17*linked)\n  for(const d of [-1,1])line(x+d*w,top,x+d*w,bottom,'mint',8,linked)\n  path(sample(v=>[x+v*w,top+53*(1-v*v)],-1,1),'blue',8,linked)\n  text('Lower pressure',x,64,41,'blue',linked)\n  const group=win(.8,1.16)\n  for(let i=0;i<7;i++){\n    const y=251+i*87-u*42\n    for(let j=-1;j<=1;j++){\n      const cx=x+j*94+11*Math.sin(i*13+j*24+t*12),cy=y+Math.cos(i*14+j*4+t*7)*10\n      const fade=linked*win(.02+i*.016,.29+i*.022)\n      dot(cx,cy,23,'blue',fade*.87)\n      dot(cx-17,cy-16,11,'ink',fade);dot(cx+14,cy-18,11,'ink',fade)\n      if(i<6)line(cx,cy+22,cx,cy+56,'blue',4,group*fade,7)\n      if(j<1)line(cx+27,cy,cx+59,cy,'blue',4,group*fade,7)\n    }\n  }\n  for(let j=0;j<3;j++)arrow(1121,360+185*j,1121,227+185*j,'blue',6,win(.47+j*.17,.77+j*.17)*linked)\n  text('Cohesion',301,391,56,'ink',group*linked,'center','serif')\n  line(431,387,682,402,'soft',3,group*linked)\n  text('A pull at the leaf',1218,137,40,'blue',win(.05,.29)*linked)\n}\nif(wide>0){\n for(const col of [-1,1])for(const [a,b] of [[-290,105],[124,773],[792,1160]])vessel(col,a,b)\n vessel(0,-193,261);vessel(0,281,611);vessel(0,631,1082)\n const junctions=[218,329,537,684]\n for(const y of junctions)for(const d of [-1,1]){\n    const cx=800+dx*d/2\n    line(cx-32,y,cx+32,y,'blue',16,.33*wide)\n    for(let i=0;i<5;i++)dot(cx,y-16+8*i,2.4,'mint',wide)\n }\n rect(0,0,1600,900,'bg',1-wide)\n text('Xylem',245,129,61,'ink',wide,'center','serif')\n text('One tracheid',245,401,43,'mint',win(2.18,2.53))\n line(373,402,714,440,'mint',3,win(2.18,2.53))\n text('Porous wall',1300,200,40,'blue',win(2.58,2.84))\n line(1188,221,909,323,'blue',3,win(2.58,2.84))\n if(bubble>0){\n   const shape=sample(a=>[800+50*bubble*Math.sin(a),451+115*bubble*Math.cos(a)],0,Math.PI*2)\n   area(shape,'bg',.93);path(shape,'coral',6,bubble)\n   text('Gas',800,451,35,'coral',bubble)\n   text('Blocked',333,549,42,'coral',bubble)\n   line(416,541,742,489,'coral',3,bubble)\n }\n  const pathA=[[800,846],[800,684],[617,684],[617,537],[800,537],[800,329],[617,329],[617,218],[800,218],[800,70]]\n  // Adjacent cells must overlap both end regions for a route around a gas-filled cell.\n const bypass=[[800,846],[800,684],[617,684],[617,537],[617,329],[617,218],[800,218],[800,70]]\n function trace(vertices,u,opacity){\n   const lengths=vertices.slice(1).map(([x,y],i)=>Math.hypot(x-vertices[i][0],y-vertices[i][1]))\n   const total=lengths.reduce((a,b)=>a+b,0)\n   function along(f){\n     let len=clamp(f)*total\n     for(let i=0;i<lengths.length;i++){\n       if(len<=lengths[i]){\n         const [x,y]=vertices[i],[a,b]=vertices[i+1]\n         return [mix(x,a,len/lengths[i]),mix(y,b,len/lengths[i])]\n       }\n       len-=lengths[i]\n     }\n     return vertices.at(-1)\n   }\n   const pts=sample(along,0,u,182)\n   path(pts,'gold',6,opacity)\n   if(u>.01)arrow(...along(u-.038),...along(u),'gold',6,opacity)\n   for(let i=0;i<11;i++){\n     const f=((t*1.1+i/11)%1)\n     if(f<u)point(...along(f),'gold',6,opacity)\n   }\n }\n trace(pathA,win(2.35,2.91),wide*(1-win(3.01,3.23)))\n trace(bypass,win(3.99,4.54),win(3.99,4.08))\n text('A second path',298,665,42,'gold',win(4.16,4.49))\n line(466,663,603,650,'gold',3,win(4.16,4.49))\n}",
+            "formulas": {}
+          },
+          "beats": [
+            {
+              "say": "But take that drop away from normal air pressure, and you get a negative number. How can you have less pressure than a vacuum? A gas can’t do that here. A liquid can. It’s under tension. You can pull on it.",
+              "visual": {
+                "headline": "Can you pull on a liquid?",
+                "kind": "motion",
+                "range": [
+                  0,
+                  1
+                ]
+              }
+            },
+            {
+              "say": "Water molecules attract their neighbors. That’s cohesion. As long as the liquid stays connected, the pull at a wet wall draws water from the leaf veins, and it reaches all the way down through the water-conducting wood. We call that wood xylem.",
+              "visual": {
+                "headline": "A connected column under tension",
+                "kind": "motion",
+                "range": [
+                  1,
+                  2
+                ]
+              }
+            },
+            {
+              "say": "There’s no hundred metre drinking straw inside a redwood. Water passes through a network of short, overlapping cells called tracheids. It can cross between neighbors through tiny porous regions in their walls.",
+              "visual": {
+                "headline": "Many short cells make a path",
+                "kind": "motion",
+                "range": [
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "say": "And this is where the rope analogy breaks. A gas bubble can expand and cut the liquid connection in one of these cells. Can you trace a way around it?",
+              "visual": {
+                "headline": "What if a bubble blocks one cell?",
+                "kind": "motion",
+                "range": [
+                  3,
+                  4
+                ]
+              },
+              "hold": 2.5
+            },
+            {
+              "say": "Through the neighbor, then back across above the block. That’s possible if the alternative path is still full of water. Lose enough paths, and the tree can’t keep up.",
+              "visual": {
+                "headline": "A detour through the wood",
+                "kind": "motion",
+                "range": [
+                  4,
+                  5
+                ]
+              }
+            }
+          ],
+          "id": "wood"
+        },
+        {
+          "title": "Plug the leak",
+          "program": {
+            "source": "// A cross section of the lower epidermis. Return to the same pore for the final question.\nconst back=t>=3,age=back?t-3:t, zoom=back?0:win(2.18,2.97)\nconst close=back?win(3.26,3.57):0\nconst abate=back?win(4,4.55):0\nconst wt=back?1:win(.96,1.19),escape=back?1:win(1.25,1.58)\nconst lens=1+zoom*2.15\n// Keep the selected wet edge centered in the magnifier.\nconst tr=([x,y])=>[(x-666)*lens+666+134*zoom,(y-327)*lens+327+110*zoom]\nfunction cell(x,y,w,h,ang,seed,wet){\n const oval=(r,s)=>sample(a=>{\n    const mod=1+.043*Math.sin(3*a+seed*7)+.066*Math.cos(5*a+seed*4)\n    const dx=Math.cos(a)*r*mod,dy=Math.sin(a)*s*mod\n    return tr([x+dx*Math.cos(ang)-dy*Math.sin(ang),y+dx*Math.sin(ang)+dy*Math.cos(ang)])\n  },0,Math.PI*2,84)\n  const wall=oval(w,h)\n  area(wall,'mint',.19)\n  path(wall,'mint',5*lens,.8)\n  path(oval(w*.88,h*.83),'mint',2*lens,.33)\n  for(let i=0;i<7;i++){\n    const a=i*2*Math.PI/7+seed\n    const x0=w*.69*Math.cos(a),y0=h*.61*Math.sin(a)\n    dot(...tr([x+x0*Math.cos(ang)-y0*Math.sin(ang),y+x0*Math.sin(ang)+y0*Math.cos(ang)]),6*lens,'mint',.43)\n  }\n  if(wet)path(oval(w+7,h+7),'blue',8*lens,wt*.94)\n}\nfor (let i=0;i<7;i++)cell(-15+i*271,40,121,78,.03,i,false)\nfor(const [i,args] of [[97,288,126,96,-.6],[345,243,108,106,.6],[574,239,130,89,.46],[886,204,122,77,-.28],[1140,324,145,85,-.6],[1433,261,123,98,.81]].entries())cell(...args,i+17,true)\nfor(const dir of [-1,1]){\n for(let i=0;i<2;i++)cell(800+dir*(470+250*i),554,119,74,0,12+i,false)\n // Guard cells bend toward one another.\n const g=sample(a=>{\n   const u=Math.cos(a),v=Math.sin(a)\n   return tr([800+dir*(220+119*u-95*close*(1-u)/2),545+74*v+41*(1-u*u)])\n },0,Math.PI*2,66)\n area(g,'mint',.27);path(g,'mint',5*lens)\n}\nconst o=back?1:1-win(2.11,2.34)\nconst vap=u=>[666+134*win(0,.39,u),338+441*u]\nfor(let i=0;i<32;i++){\n const q=((i*.618034+age*1.83)%1)\n const [x,y]=vap(q)\n const drift=(Math.sin(19*i+16*q)*48+Math.cos(22*q+i)*19)*(.44+Math.abs(q-.47))\n const hide=close*win(.34,.49,q)\n dot(...tr([x+drift,y]),5*lens,'blue',escape*o*(1-hide)*Math.sin(Math.PI*q))\n}\ntext('Air space',799,396,37,'soft',o*(back?0:win(.26,.45)*(1-win(.97,1.36))))\nconst on=back?0:win(.69,.91)\ntext('Stoma',1061,754,45,'mint',on*o)\nline(996,720,825,574,'mint',3,on*o)\nif(!back){\n text('Leaf cells',177,439,40,'mint',o*(1-wt))\n line(254,420,325,310,'mint',3,o*(1-wt))\n text('Wet wall',428,434,40,'blue',wt*o)\n line(535,419,647,339,'blue',3,wt*o)\n text('Drier air',339,770,47,'soft',win(1.56,1.81)*o)\n arrow(790,548,802,759,'blue',5,escape*o)\n ring(...tr([666,327]),48*lens,'gold',5,win(2,2.21))\n text('One tiny gap',802,703,53,'gold',zoom,'center','serif')\n}else{\n text(close>.9?'Closed pore':'Open pore',800,791,50,'ink',1,'center','serif')\n for(let i=0;i<5;i++){\n  const x=250+246*i,y=412\n  arrow(x,y+74,x,y-3-51*(1-abate),'blue',5,.9*(1-.77*abate))\n }\n text('Replacement water',258,758,37,'blue',abate)\n line(230,710,244,508,'blue',3,abate)\n}",
+            "formulas": {}
+          },
+          "beats": [
+            {
+              "say": "So here’s our original experiment. Leave the roots in wet soil. Let the leaf close its pores. What happens to the water coming up the trunk, once things settle down?",
+              "visual": {
+                "headline": "What if we stopped the leak?",
+                "kind": "motion",
+                "range": [
+                  3,
+                  4
+                ]
+              },
+              "hold": 2.8
+            },
+            {
+              "say": "Far less vapor escapes. The leaf needs far less replacement water. And the pull driving that flow weakens. The remarkable thing about a tree this tall is that losing water at the very top is how it brings more up.",
+              "visual": {
+                "headline": "The leak drives the flow",
+                "kind": "motion",
+                "range": [
+                  4,
+                  5
+                ]
+              }
+            }
+          ],
+          "id": "closer"
+        }
+      ],
+      "check": {
+        "question": "Two identical leaves have equal access to water and equally open stomata. One sits in dry air, the other in very humid air at the same temperature. Which loses water faster, and why?",
+        "answer": "The leaf in dry air loses water faster. The larger vapor gradient favors outward diffusion, so more liquid must evaporate to replace the vapor. Other things equal, that drives a stronger transpiration stream.",
+        "hint": "Think about water vapor on either side of the opening."
+      }
+    }
+  ]
+}

@@ -1,0 +1,277 @@
+{
+  "format": 1,
+  "title": "Why most full moons miss Earth’s shadow",
+  "summary": "A full moon puts the Moon on the far side of Earth from the Sun, but it can still pass above or below Earth’s shadow. You’ll expose what a flat drawing hides, then use two views to predict whether a new full moon produces an eclipse.",
+  "thread": "Follow one flashlight Sun, globe Earth and small Moon through a single tilted orbit. Use yellow for sunlight, blue for the Moon’s path and gray for Earth’s shadow, extending away from the Sun. First show a view from above that seems to put every full moon inside the shadow. Hold that full-moon position and turn to an edge-on view: the Moon can sit above or below the shadow. Label the diagram 'schematic: sizes, distances and tilt exaggerated.' Keep these objects and colors throughout. Finish with a new drawing showing both views and the shadow’s width.",
+  "teaching": {
+    "assumes": [
+      "You can use a globe and flashlight to reason about which side receives light.",
+      "You can compare positions in a drawing; no knowledge of orbits, angle calculations or trigonometry is needed."
+    ],
+    "introduces": [
+      "Full moon: you see the Moon’s sunlit half facing Earth.",
+      "Orbital plane: the flat surface containing an orbit; Earth’s supplies our reference surface.",
+      "Tilt: the Moon’s orbital plane is tipped roughly five degrees relative to Earth’s.",
+      "Nodes: the two places where the Moon’s path crosses Earth’s orbital plane.",
+      "Lunar eclipse: Earth blocks some sunlight from reaching the Moon."
+    ],
+    "approach": "Use plain English and one visual puzzle. Spend about 20 seconds establishing full moon and inviting the prediction that every full moon should eclipse; pause before revealing the edge-on view. Spend 65 seconds on the missing height, introducing plane, tilt and nodes only as the drawing needs them. Keep illumination separate from position in the shadow. Use the remaining 35 seconds to apply the test independently. No formulas or proof are needed.",
+    "destination": "Given a new orbit drawing with enough spatial information, decide whether a full Moon overlaps Earth’s shadow and explain your decision. If a view hides height or the shadow’s width, identify why that drawing alone cannot settle the question."
+  },
+  "brief": {
+    "topic": "Why doesn't every full moon give us a lunar eclipse?",
+    "background": "I'm thirteen. I'm comfortable with a globe, a flashlight and fractions. I haven't studied orbits or trigonometry.",
+    "goal": "Give me a test I can apply to a new orbit drawing. I should be able to predict which full moon gives an eclipse and to explain why.",
+    "preferences": "Let me make a wrong prediction. Show why the usual flat picture fools me. Introduce a real term only after the picture has made me need it. Plain conversational English. Make every spoken word earn its time.",
+    "notes": "Source: NASA, https://science.nasa.gov/moon/eclipses/ . Lunar eclipses happen only near full Moon. Relative to Earth's orbital plane the Moon's path is tilted by roughly five degrees. Most months it passes north or south of Earth's shadow. Distinguish a tilted orbit from a change in illumination. Label any schematic or exaggeration.",
+    "rigor": "intuitive",
+    "lessonCount": 1,
+    "minutes": 2
+  },
+  "voice": {
+    "provider": "kokoro",
+    "id": "af_heart",
+    "speed": 1
+  },
+  "palette": "midnight",
+  "sources": [],
+  "lessons": [
+    {
+      "title": "Full moon is one condition; crossing the shadow is another",
+      "objective": "Predict an eclipse using two checks: the Moon must be at full moon, on Earth’s far side from the Sun, and its tilted path must carry it through Earth’s shadow. Explain why full moons far from the nodes miss the shadow, then independently classify a new full moon near a node by checking whether any part of the Moon overlaps the drawn shadow.",
+      "id": "l1",
+      "sections": [
+        {
+          "title": "The hidden gap",
+          "program": {
+            "source": "'use strict';\nconst PI=Math.PI;\nconst cue=(phrase,fallback)=>words.includes(phrase)?at(phrase):fallback;\nconst timed=(phrase,fallback,duration=.12)=>smooth((p-cue(phrase,fallback))/duration);\nconst E=430,M=900,Y=490,S=70,R=17.5;\nlet camera=0;\nif(t>=1&&t<2) camera=timed('look from the side',.12,.32)*PI/2;\nif(t>=2) camera=PI/2;\nif(t>=3&&t<4) camera=mix(PI/2,1.23,timed('flat sheet',.04,.2));\nif(t>=4&&t<5) camera=1.23;\nif(t>=5&&t<6) camera=mix(1.23,PI/2,smooth(p/.2));\nif(t>=6&&t<7){const overhead=smooth((p-.22)/.16);const turn=timed('turn our viewpoint',.44,.22);camera=PI/2*(1-overhead+overhead*turn);}\nlet height=2.7;\nif(t>=6&&t<7) height=mix(2.7,1.15,smooth(p/.19));\nif(t>=7) height=1.15;\nlet theta=0;\nif(t>=4&&t<5){\nconst first=Math.max(.12,cue('through it',.22));\nconst below=Math.max(first+.09,cue('below it',.34));\nconst second=Math.max(below+.09,cue('then through it again',.44));\nconst named=Math.max(second+.09,cue('called nodes',.62));\nconst finish=Math.min(.98,Math.max(named+.16,cue('Most full moons',.77)+.16));\nif(p<first) theta=mix(0,PI/2,smooth(p/first));\nelse if(p<below) theta=PI/2;\nelse if(p<second) theta=mix(PI/2,3*PI/2,smooth((p-below)/(second-below)));\nelse if(p<named+.1) theta=3*PI/2;\nelse theta=mix(3*PI/2,2*PI,smooth((p-named-.1)/Math.max(.06,finish-named-.1)));\n}\nconst orbitPoint=a=>[E+470*Math.cos(a),Y+145*Math.sin(a)*Math.cos(camera)-height*S*Math.cos(a)*Math.sin(camera)];\nconst moon=orbitPoint(theta),mx=moon[0],my=moon[1];\nconst sheetOpacity=t<3?0:t<4?timed('flat sheet',.04,.18)*.12:t<5?.12:t<6?.12*(1-.6*smooth(p/.3)):.05;\nconst orbitOpacity=t<3?0:t<4?timed('Moon’s path',.4,.2):t<5?1:t<6?1-smooth(p/.22):t<7?mix(.85,.35,smooth((p-.22)/.16)):.35;\nconst dy=145*Math.cos(camera);\nif(sheetOpacity>0){area([[250,Y-dy],[1100,Y-dy],[1190,Y+dy],[340,Y+dy]],'blue',sheetOpacity);line(250,Y,1090,Y,'blue',2,.4);}\nrect(E,Y-S,655,2*S,'soft',.2);\nline(E+70,Y-S,1085,Y-S,'soft',2,.55);\nline(E+70,Y+S,1085,Y+S,'soft',2,.55);\nif(orbitOpacity>0) path(sample(orbitPoint,0,2*PI,160),'blue',4,orbitOpacity);\nif(t>=3&&t<5){const q=t<4?timed('Earth’s path',.08,.15):1;path(sample(a=>[E+110*Math.sin(a),Y+35*Math.cos(camera)*(Math.cos(a)-1)],-.9,.9,40),'soft',3,q);arrow(E+65,Y-5,E+86,Y-10,'soft',3,q);}\nrect(125,454,80,72,'gold',.45,12);\nline(205,468,225,468,'gold',7);\nline(205,512,225,512,'gold',7);\narrow(235,450,E-82,450,'gold',4,.7);\narrow(235,530,E-82,530,'gold',4,.7);\ntext('Sun',165,710,36,'gold');\nif(t>=1&&t<3) ring(M,Y,R,'soft',2,.22);\nif(t>=4&&t<5){path(sample(orbitPoint,0,theta,100),'blue',6,.35);ring(M,Y-height*S*Math.sin(camera),R,'soft',2,.22);}\nif(t>=4&&t<6){let n1=1,n2=1;if(t<5){n1=smooth((theta-PI/2+.12)/.12);n2=smooth((theta-3*PI/2+.12)/.12);}for(let i=0;i<2;i++){const n=orbitPoint(PI/2+i*PI);const op=i===0?n1:n2;ring(n[0],n[1],16,'coral',4,op);if(t<5){const named=timed('called nodes',.62,.08);const lx=600,ly=i===0?630:235;line(n[0]+20,n[1],lx-58,ly,'coral',2,named*op);text('Node',lx,ly+11,35,'coral',named*op);}}}\nif(t>=6&&t<7&&p<.38){const oldY=Y-2.7*S*Math.sin(camera);ring(M,oldY,R,'soft',2,.4*(1-smooth((p-.22)/.16)));}\nconst freeRay=t>=1&&t<4?(t<2?timed('Sunlight reaches',.5,.16):1):0;\nif(freeRay>0) arrow(225,my,mx-R-8,my,'gold',5,freeRay);\nif(t>=2&&t<3){const a=timed('sunlit half',.14,.14)*(1-timed('but not whether',.65,.15));line(E+65,Y-20,mx-R,my,'coral',3,a);text('Sunlit face toward Earth',760,170,39,'gold',a);}\ndot(E,Y,S,'blue',1);\npath(sample(a=>[E+S*Math.cos(a),Y+S*Math.sin(a)],PI/2,3*PI/2,60),'gold',5,.8);\ntext('Earth',E,Y+122,36,'blue');\nconst drawMoon=(x,y,r)=>{dot(x,y,r,'ink',.22);area([[x,y-r],...sample(a=>[x+r*Math.cos(a),y+r*Math.sin(a)],PI/2,3*PI/2,60),[x,y+r]],'gold',.75);ring(x,y,r,'ink',3,1);};\ndrawMoon(mx,my,R);\nif(!(t>=4&&t<5)) text('Moon',mx+70,my-40,36,'ink');\nif(t<3){text(t<1?'From above':camera<1.5?'Turning our viewpoint':'From the side',790,105,36,'soft');text('Earth’s shadow',780,620,36,'soft');}\nif(t>=1&&t<3){const op=t<2?timed('above',.34,.16):1;const top=Y-S,bottom=my+R;if(bottom<top){line(mx+43,bottom,mx+43,top,'coral',4,op);line(mx+33,bottom,mx+53,bottom,'coral',3,op);line(mx+33,top,mx+53,top,'coral',3,op);text('Gap',mx+100,(bottom+top)/2+12,36,'coral',op);}}\nif(t>=3&&t<5){const name=t<4?timed('Earth’s orbital plane',.24,.12):1;text('Earth’s orbital plane',780,690,37,'blue',name);const tilt=t<4?timed('five degrees',.55,.12):1;tex('tilt',790,115,48,tilt);}\nif(t>=5&&t<6){const sw=timed('shadow has width',.23,.15);line(M-60,Y-S,M-60,Y+S,'soft',5,sw);line(M-72,Y-S,M-48,Y-S,'soft',3,sw);line(M-72,Y+S,M-48,Y+S,'soft',3,sw);const mw=timed('So does the Moon',.43,.15);ring(mx,my,R+5,'coral',4,mw);dot(mx,my,3,'coral',mw);line(E+75,Y,1080,Y,'blue',2,.7);text('Sheet through the shadow’s center',770,680,36,'blue');}\nif(t>=6&&t<7){text(p<.22?'Another full moon':camera<.2?'From above':camera>1.5?'From the side':'Turning our viewpoint',800,112,36,'soft');if(p>=cue('Eclipse or miss',.72)) text('Eclipse or miss?',800,690,48,'ink');}\nif(t>=6){\nconst zoom=t<7?smooth((timed('turn our viewpoint',.44,.22)-.72)/.28):1;\nconst zx=1270,zy=340,scale=260,zr=R*scale/S;\nconst ztop=zy+(Y-S-my)*scale/S;\nif(zoom>0){\nline(mx+R,my+R,1150,zy+zr,'soft',2,.5*zoom);\nring(mx,my,R+7,'soft',2,zoom);\nrect(1150,ztop,240,220,'soft',.2*zoom);\nline(1150,ztop,1390,ztop,'soft',3,zoom);\ndot(zx,zy,zr,'ink',.18*zoom);\nring(zx,zy,zr,'ink',3,zoom);\ndot(zx,zy,4,'ink',zoom);\ntext('×'+(scale/S).toFixed(1)+' magnified',1270,210,34,'soft',zoom);\ntext('Shadow edge',1270,ztop+153,33,'soft',zoom);\nif(t>=7){const overlap=timed('lower edge enters',.13,.15);const edge=(Y-S-my)/R;if(edge>-1&&edge<1){const a=Math.asin(edge);const arc=sample(v=>[zx+zr*Math.cos(v),zy+zr*Math.sin(v)],a,PI-a,70);area(arc,'coral',.85*overlap);path(arc,'coral',5,overlap);}}\n}\n}\nif(t>=7){\nconst overlap=timed('lower edge enters',.13,.15);const edge=(Y-S-my)/R;if(edge<1&&edge>-1){const a=Math.asin(edge);const arc=sample(v=>[mx+R*Math.cos(v),my+R*Math.sin(v)],a,PI-a,55);area(arc,'coral',.85*overlap);path(arc,'coral',4,overlap);}\nconst blocked=timed('Earth blocks',.28,.13);const free=timed('light still reaches',.4,.13);const blockedY=Y-S+5;const hitX=E-Math.sqrt(S*S-(blockedY-Y)*(blockedY-Y));line(225,blockedY,hitX,blockedY,'gold',5,blocked);line(hitX,blockedY,mx,blockedY,'soft',3,.65*blocked,10);dot(hitX,blockedY,7,'coral',blocked);arrow(225,my-10,mx-R,my-10,'gold',5,free);\nconst check=timed('I check the Moon',.52,.12);line(1150,Y-S,1390,Y-S,'coral',5,check);const verdict=timed('An eclipse',0,.1);text('Partial lunar eclipse',800,115,48,'coral',verdict);\n}\ntext('Schematic: sizes, distances and tilt exaggerated',800,790,33,'soft');",
+            "formulas": {
+              "tilt": [
+                "\\text{actual tilt}\\approx 5^\\circ",
+                "blue"
+              ]
+            }
+          },
+          "beats": [
+            {
+              "say": "My flashlight shines past Earth toward this Moon. From above, the Moon looks inside Earth’s shadow. If this is a full moon, shouldn’t every full moon be an eclipse?",
+              "staging": "Keep the original overhead construction, colors, dimensions and schematic label. Freeze the objects when the question begins; do not expose height or add a verdict.",
+              "visual": {
+                "headline": "Would every full moon give an eclipse?",
+                "kind": "motion",
+                "range": [
+                  0,
+                  1
+                ]
+              },
+              "hold": 3
+            },
+            {
+              "say": "Keep everything still, but look from the side. The Moon is above the shadow. Sunlight reaches it after all. That first view hid the gap.",
+              "staging": "From the frozen frame, orbit only the camera into a side view; flashlight stays left, Moon right. The Moon’s bottom is 2.45 units above the reference level; the shadow’s top is 1 unit above it. On 'above', expose this gap. On 'Sunlight reaches', emphasize one existing yellow ray reaching the Moon clear of Earth.",
+              "visual": {
+                "headline": "The side view exposes a gap",
+                "kind": "motion",
+                "range": [
+                  1,
+                  2
+                ]
+              },
+              "hold": 0
+            },
+            {
+              "say": "I only moved our viewpoint. The Moon’s sunlit half still faces Earth: we see a full moon. That tells us which side is lit, but not whether Earth blocks the light.",
+              "staging": "Stay in the side view. Keep illumination fixed. Trace a sightline from Earth to the Moon’s sunlit hemisphere, then fade the sightline. Retain the visible gap and unobstructed yellow ray.",
+              "visual": {
+                "headline": "Full moon describes the illuminated face",
+                "kind": "motion",
+                "range": [
+                  2,
+                  3
+                ]
+              },
+              "hold": 0
+            },
+            {
+              "say": "Picture a sheet through Earth’s path around the Sun: Earth’s orbital plane. The Moon’s path tilts about five degrees from that sheet. We’ll hold its orientation still; it barely changes over a few months.",
+              "visual": {
+                "headline": "Keep the sheet visible beneath the tilted path",
+                "kind": "motion",
+                "range": [
+                  0,
+                  1
+                ],
+                "program": {
+                  "source": "const pi=Math.PI;\nconst cue=(phrase,fallback)=>words.includes(phrase)?at(phrase):fallback;\nconst shift=win(2,2.24);\nconst cx=mix(800,1040,shift),cy=365,R=260,H=120;\nconst project=(x,y,z)=>[cx+x,cy-.38*y-z];\nconst orbit=a=>project(R*Math.cos(a),230*Math.sin(a),H*Math.sin(a));\nlet theta=pi/2,alpha=0;\nlet placement=1;\nif(t>=1&&t<2){const end=cue('Both crossing places',.62);theta=pi/2-2*pi*smooth(p/Math.max(.1,end));}\nif(t>=2&&t<3)placement=1-win(2,2.12);\nif(t>=3&&t<4){\n const reveal=cue('full moon',.12);\n const travel=smooth((p-reveal)/.15);\n const change=cue('then the other',.4);\n alpha=pi*smooth((p-change)/.25);\n theta=mix(pi/2,0,travel)+alpha;\n placement=smooth((p-reveal)/.04);\n}\nif(t>=4){\n const change=cue('different parts',.57);\n const first=smooth(p/.23);\n const toNode=smooth((p-change)/.10);\n const onward=smooth((p-change-.22)/Math.max(.08,.98-change-.22));\n alpha=pi+.5*pi*first+.5*pi*toNode+.5*pi*onward;\n theta=alpha;\n}\nconst dx=Math.cos(alpha),dy=Math.sin(alpha);\nconst sun=project(-350*dx,-350*dy,0);\nconst moon=orbit(theta);\nconst sheet=[project(-330,-250,0),project(330,-250,0),project(330,250,0),project(-330,250,0)];\nconst sideOpacity=win(1,1.08);\nconst nodeRight=orbit(0),nodeLeft=orbit(pi);\nconst firstReached=t>=2||(t>=1&&p>=cue('through it',.22));\nconst secondReached=t>=2||(t>=1&&p>=cue('through again',.47));\nconst nodeNames=t>=2||(t>=1&&p>=cue('called nodes',.77));\nif(shift>0){\n const ox=280,oy=350,rr=118;\n ring(ox,oy,rr,'soft',2,shift*.55);\n dot(ox,oy,27,'gold',shift);\n text('Sun',ox,oy+57,33,'gold',shift);\n for(let i=0;i<4;i++){const a=i*pi/2;ring(ox+rr*Math.cos(a),oy-rr*Math.sin(a),12,'blue',3,shift*.65);}\n const ex=ox+rr*dx,ey=oy-rr*dy;\n dot(ex,ey,12,'blue',shift);\n arrow(ex+20*dx,ey-20*dy,ex+62*dx,ey-62*dy,'gold',3,shift);\n line(ex+17,ey,cx-345,cy,'soft',2,shift*.28,8);\n text('Earth around the Sun',280,555,33,'blue',shift);\n if(t>=2&&t<3&&p>=cue('Predict',.65))text('Which positions aim at a crossing?',800,90,40,'ink');\n}\narea(sheet,'blue',.12);\npath([...sheet,sheet[0]],'soft',2,.45);\nline(cx-330,cy,cx+330,cy,'blue',2,.3);\nif(t>=2){\n const far=project(335*dx,335*dy,0);\n line(cx,cy,far[0],far[1],'soft',30,.35);\n arrow(sun[0]+32*dx,sun[1]-.38*32*dy,cx-42*dx,cy+.38*42*dy,'gold',3,.8);\n}\npath(sample(orbit,0,pi,70),'blue',4,.9);\npath(sample(orbit,pi,2*pi,70),'blue',4,.38);\nif(t>=1&&placement>0){\n const ground=project(R*Math.cos(theta),230*Math.sin(theta),0);\n line(ground[0],ground[1],moon[0],moon[1],'soft',2,.6*placement,7);\n dot(ground[0],ground[1],4,'soft',.6*placement);\n}\ndot(cx,cy,32,'blue');\ntext('Earth',cx+75,cy+53,33,'blue');\ndot(sun[0],sun[1],24,'gold');\ntext('Sun',sun[0]-65*dy,sun[1]-50*dx,33,'gold');\nif(t<2)arrow(sun[0]+36,sun[1],cx-57,cy,'gold',3,.8);\nif(firstReached)ring(nodeRight[0],nodeRight[1],17,'gold',3);\nif(secondReached)ring(nodeLeft[0],nodeLeft[1],17,'gold',3);\nif(nodeNames){text('Node',nodeRight[0]+12,nodeRight[1]+49,33,'gold');text('Node',nodeLeft[0]-12,nodeLeft[1]+49,33,'gold');}\nif(t>=3){\n const previous=t<4?0:1.5*pi;\n if((t<4&&alpha>.05)||(t>=4&&alpha>1.5*pi+.05)){const old=orbit(previous);ring(old[0],old[1],11,'soft',2,.22);}\n}\nif(placement>0){dot(moon[0],moon[1],11,'ink',placement);ring(moon[0],moon[1],11,'gold',2,.9*placement);}\nif(t<1){\n if(p>=cue('Earth’s orbital plane',.2))text('Earth’s orbital plane',800,647,36,'blue');\n if(p>=cue('five degrees',.42))text('Actual tilt ≈ 5°',800,92,44,'blue');\n if(p>=cue('hold its orientation still',.62))text('Hold this path still',800,710,36,'ink');\n}\nif(t>=1){\n const sy=650;\n const turn=win(3,3.18);\n const ex=mix(cx,cx-145,turn);\n const sideX=mix(cx+R*Math.cos(theta),ex+R,turn);\n const sideY=sy-H*Math.sin(theta);\n text(t<3?'Side view':'Along sunlight',100,650,33,'soft',sideOpacity,'left');\n text('Same scale',100,700,33,'soft',sideOpacity,'left');\n line(cx-310,sy,cx+310,sy,'blue',2,sideOpacity*.7);\n if(turn<1)path(sample(a=>[cx+R*Math.cos(a),sy-H*Math.sin(a)],0,2*pi,100),'blue',3,sideOpacity*.5*(1-turn));\n if(turn>0)line(ex,sy,ex+330,sy,'soft',30,sideOpacity*.4*turn);\n dot(ex,sy,15,'blue',sideOpacity);\n if(placement>0){dot(sideX,sideY,11,'ink',sideOpacity*placement);ring(sideX,sideY,11,'gold',2,sideOpacity*placement);}\n if(t>=3&&turn===1&&placement===1){\n  const gap=Math.abs(sideY-sy)-26;\n  if(gap>0){\n   const sign=sideY<sy?-1:1;\n   line(sideX,sy+sign*15,sideX,sideY-sign*11,'coral',4);\n   text('Gap',cx+390,(sy+sideY)/2+10,34,'coral');\n  }else text('Overlap',cx,sy+61,36,'gold');\n }\n}\nif(t>=3&&t<4)text('Example dates',280,605,33,'soft');\nif(t>=4){text('Full moon: sunlit face toward Earth',800,82,38,'gold');text('Eclipse: Moon overlaps the shadow',800,130,36,'soft');}\ntext('Schematic · sizes, distances and tilt exaggerated',800,799,33,'soft');",
+                  "formulas": {}
+                }
+              },
+              "hold": 0,
+              "learner": {
+                "background": "I'm thirteen. I'm comfortable with a globe, a flashlight and fractions. I haven't studied orbits or trigonometry.",
+                "rigor": "balanced"
+              }
+            },
+            {
+              "say": "Follow one trip: above the sheet, through it, below it, then through again. Both crossing places sit clear of Earth. Those places are called nodes. Keep track of them.",
+              "visual": {
+                "headline": "Two visible crossings, on opposite sides of Earth",
+                "kind": "motion",
+                "range": [
+                  1,
+                  2
+                ],
+                "program": {
+                  "source": "const pi=Math.PI;\nconst cue=(phrase,fallback)=>words.includes(phrase)?at(phrase):fallback;\nconst shift=win(2,2.24);\nconst cx=mix(800,1040,shift),cy=365,R=260,H=120;\nconst project=(x,y,z)=>[cx+x,cy-.38*y-z];\nconst orbit=a=>project(R*Math.cos(a),230*Math.sin(a),H*Math.sin(a));\nlet theta=pi/2,alpha=0;\nlet placement=1;\nif(t>=1&&t<2){const end=cue('Both crossing places',.62);theta=pi/2-2*pi*smooth(p/Math.max(.1,end));}\nif(t>=2&&t<3)placement=1-win(2,2.12);\nif(t>=3&&t<4){\n const reveal=cue('full moon',.12);\n const travel=smooth((p-reveal)/.15);\n const change=cue('then the other',.4);\n alpha=pi*smooth((p-change)/.25);\n theta=mix(pi/2,0,travel)+alpha;\n placement=smooth((p-reveal)/.04);\n}\nif(t>=4){\n const change=cue('different parts',.57);\n const first=smooth(p/.23);\n const toNode=smooth((p-change)/.10);\n const onward=smooth((p-change-.22)/Math.max(.08,.98-change-.22));\n alpha=pi+.5*pi*first+.5*pi*toNode+.5*pi*onward;\n theta=alpha;\n}\nconst dx=Math.cos(alpha),dy=Math.sin(alpha);\nconst sun=project(-350*dx,-350*dy,0);\nconst moon=orbit(theta);\nconst sheet=[project(-330,-250,0),project(330,-250,0),project(330,250,0),project(-330,250,0)];\nconst sideOpacity=win(1,1.08);\nconst nodeRight=orbit(0),nodeLeft=orbit(pi);\nconst firstReached=t>=2||(t>=1&&p>=cue('through it',.22));\nconst secondReached=t>=2||(t>=1&&p>=cue('through again',.47));\nconst nodeNames=t>=2||(t>=1&&p>=cue('called nodes',.77));\nif(shift>0){\n const ox=280,oy=350,rr=118;\n ring(ox,oy,rr,'soft',2,shift*.55);\n dot(ox,oy,27,'gold',shift);\n text('Sun',ox,oy+57,33,'gold',shift);\n for(let i=0;i<4;i++){const a=i*pi/2;ring(ox+rr*Math.cos(a),oy-rr*Math.sin(a),12,'blue',3,shift*.65);}\n const ex=ox+rr*dx,ey=oy-rr*dy;\n dot(ex,ey,12,'blue',shift);\n arrow(ex+20*dx,ey-20*dy,ex+62*dx,ey-62*dy,'gold',3,shift);\n line(ex+17,ey,cx-345,cy,'soft',2,shift*.28,8);\n text('Earth around the Sun',280,555,33,'blue',shift);\n if(t>=2&&t<3&&p>=cue('Predict',.65))text('Which positions aim at a crossing?',800,90,40,'ink');\n}\narea(sheet,'blue',.12);\npath([...sheet,sheet[0]],'soft',2,.45);\nline(cx-330,cy,cx+330,cy,'blue',2,.3);\nif(t>=2){\n const far=project(335*dx,335*dy,0);\n line(cx,cy,far[0],far[1],'soft',30,.35);\n arrow(sun[0]+32*dx,sun[1]-.38*32*dy,cx-42*dx,cy+.38*42*dy,'gold',3,.8);\n}\npath(sample(orbit,0,pi,70),'blue',4,.9);\npath(sample(orbit,pi,2*pi,70),'blue',4,.38);\nif(t>=1&&placement>0){\n const ground=project(R*Math.cos(theta),230*Math.sin(theta),0);\n line(ground[0],ground[1],moon[0],moon[1],'soft',2,.6*placement,7);\n dot(ground[0],ground[1],4,'soft',.6*placement);\n}\ndot(cx,cy,32,'blue');\ntext('Earth',cx+75,cy+53,33,'blue');\ndot(sun[0],sun[1],24,'gold');\ntext('Sun',sun[0]-65*dy,sun[1]-50*dx,33,'gold');\nif(t<2)arrow(sun[0]+36,sun[1],cx-57,cy,'gold',3,.8);\nif(firstReached)ring(nodeRight[0],nodeRight[1],17,'gold',3);\nif(secondReached)ring(nodeLeft[0],nodeLeft[1],17,'gold',3);\nif(nodeNames){text('Node',nodeRight[0]+12,nodeRight[1]+49,33,'gold');text('Node',nodeLeft[0]-12,nodeLeft[1]+49,33,'gold');}\nif(t>=3){\n const previous=t<4?0:1.5*pi;\n if((t<4&&alpha>.05)||(t>=4&&alpha>1.5*pi+.05)){const old=orbit(previous);ring(old[0],old[1],11,'soft',2,.22);}\n}\nif(placement>0){dot(moon[0],moon[1],11,'ink',placement);ring(moon[0],moon[1],11,'gold',2,.9*placement);}\nif(t<1){\n if(p>=cue('Earth’s orbital plane',.2))text('Earth’s orbital plane',800,647,36,'blue');\n if(p>=cue('five degrees',.42))text('Actual tilt ≈ 5°',800,92,44,'blue');\n if(p>=cue('hold its orientation still',.62))text('Hold this path still',800,710,36,'ink');\n}\nif(t>=1){\n const sy=650;\n const turn=win(3,3.18);\n const ex=mix(cx,cx-145,turn);\n const sideX=mix(cx+R*Math.cos(theta),ex+R,turn);\n const sideY=sy-H*Math.sin(theta);\n text(t<3?'Side view':'Along sunlight',100,650,33,'soft',sideOpacity,'left');\n text('Same scale',100,700,33,'soft',sideOpacity,'left');\n line(cx-310,sy,cx+310,sy,'blue',2,sideOpacity*.7);\n if(turn<1)path(sample(a=>[cx+R*Math.cos(a),sy-H*Math.sin(a)],0,2*pi,100),'blue',3,sideOpacity*.5*(1-turn));\n if(turn>0)line(ex,sy,ex+330,sy,'soft',30,sideOpacity*.4*turn);\n dot(ex,sy,15,'blue',sideOpacity);\n if(placement>0){dot(sideX,sideY,11,'ink',sideOpacity*placement);ring(sideX,sideY,11,'gold',2,sideOpacity*placement);}\n if(t>=3&&turn===1&&placement===1){\n  const gap=Math.abs(sideY-sy)-26;\n  if(gap>0){\n   const sign=sideY<sy?-1:1;\n   line(sideX,sy+sign*15,sideX,sideY-sign*11,'coral',4);\n   text('Gap',cx+390,(sy+sideY)/2+10,34,'coral');\n  }else text('Overlap',cx,sy+61,36,'gold');\n }\n}\nif(t>=3&&t<4)text('Example dates',280,605,33,'soft');\nif(t>=4){text('Full moon: sunlit face toward Earth',800,82,38,'gold');text('Eclipse: Moon overlaps the shadow',800,130,36,'soft');}\ntext('Schematic · sizes, distances and tilt exaggerated',800,799,33,'soft');",
+                  "formulas": {}
+                }
+              },
+              "hold": 2,
+              "learner": {
+                "background": "I'm thirteen. I'm comfortable with a globe, a flashlight and fractions. I haven't studied orbits or trigonometry.",
+                "rigor": "balanced"
+              }
+            },
+            {
+              "say": "Why does the full moon land somewhere different each month? Earth moves around the Sun, changing the direction away from sunlight. Predict which marked Earth positions aim that direction toward a node.",
+              "visual": {
+                "headline": "Follow Earth; keep the tilted path facing the same way",
+                "kind": "motion",
+                "range": [
+                  2,
+                  3
+                ],
+                "program": {
+                  "source": "const pi=Math.PI;\nconst cue=(phrase,fallback)=>words.includes(phrase)?at(phrase):fallback;\nconst shift=win(2,2.24);\nconst cx=mix(800,1040,shift),cy=365,R=260,H=120;\nconst project=(x,y,z)=>[cx+x,cy-.38*y-z];\nconst orbit=a=>project(R*Math.cos(a),230*Math.sin(a),H*Math.sin(a));\nlet theta=pi/2,alpha=0;\nlet placement=1;\nif(t>=1&&t<2){const end=cue('Both crossing places',.62);theta=pi/2-2*pi*smooth(p/Math.max(.1,end));}\nif(t>=2&&t<3)placement=1-win(2,2.12);\nif(t>=3&&t<4){\n const reveal=cue('full moon',.12);\n const travel=smooth((p-reveal)/.15);\n const change=cue('then the other',.4);\n alpha=pi*smooth((p-change)/.25);\n theta=mix(pi/2,0,travel)+alpha;\n placement=smooth((p-reveal)/.04);\n}\nif(t>=4){\n const change=cue('different parts',.57);\n const first=smooth(p/.23);\n const toNode=smooth((p-change)/.10);\n const onward=smooth((p-change-.22)/Math.max(.08,.98-change-.22));\n alpha=pi+.5*pi*first+.5*pi*toNode+.5*pi*onward;\n theta=alpha;\n}\nconst dx=Math.cos(alpha),dy=Math.sin(alpha);\nconst sun=project(-350*dx,-350*dy,0);\nconst moon=orbit(theta);\nconst sheet=[project(-330,-250,0),project(330,-250,0),project(330,250,0),project(-330,250,0)];\nconst sideOpacity=win(1,1.08);\nconst nodeRight=orbit(0),nodeLeft=orbit(pi);\nconst firstReached=t>=2||(t>=1&&p>=cue('through it',.22));\nconst secondReached=t>=2||(t>=1&&p>=cue('through again',.47));\nconst nodeNames=t>=2||(t>=1&&p>=cue('called nodes',.77));\nif(shift>0){\n const ox=280,oy=350,rr=118;\n ring(ox,oy,rr,'soft',2,shift*.55);\n dot(ox,oy,27,'gold',shift);\n text('Sun',ox,oy+57,33,'gold',shift);\n for(let i=0;i<4;i++){const a=i*pi/2;ring(ox+rr*Math.cos(a),oy-rr*Math.sin(a),12,'blue',3,shift*.65);}\n const ex=ox+rr*dx,ey=oy-rr*dy;\n dot(ex,ey,12,'blue',shift);\n arrow(ex+20*dx,ey-20*dy,ex+62*dx,ey-62*dy,'gold',3,shift);\n line(ex+17,ey,cx-345,cy,'soft',2,shift*.28,8);\n text('Earth around the Sun',280,555,33,'blue',shift);\n if(t>=2&&t<3&&p>=cue('Predict',.65))text('Which positions aim at a crossing?',800,90,40,'ink');\n}\narea(sheet,'blue',.12);\npath([...sheet,sheet[0]],'soft',2,.45);\nline(cx-330,cy,cx+330,cy,'blue',2,.3);\nif(t>=2){\n const far=project(335*dx,335*dy,0);\n line(cx,cy,far[0],far[1],'soft',30,.35);\n arrow(sun[0]+32*dx,sun[1]-.38*32*dy,cx-42*dx,cy+.38*42*dy,'gold',3,.8);\n}\npath(sample(orbit,0,pi,70),'blue',4,.9);\npath(sample(orbit,pi,2*pi,70),'blue',4,.38);\nif(t>=1&&placement>0){\n const ground=project(R*Math.cos(theta),230*Math.sin(theta),0);\n line(ground[0],ground[1],moon[0],moon[1],'soft',2,.6*placement,7);\n dot(ground[0],ground[1],4,'soft',.6*placement);\n}\ndot(cx,cy,32,'blue');\ntext('Earth',cx+75,cy+53,33,'blue');\ndot(sun[0],sun[1],24,'gold');\ntext('Sun',sun[0]-65*dy,sun[1]-50*dx,33,'gold');\nif(t<2)arrow(sun[0]+36,sun[1],cx-57,cy,'gold',3,.8);\nif(firstReached)ring(nodeRight[0],nodeRight[1],17,'gold',3);\nif(secondReached)ring(nodeLeft[0],nodeLeft[1],17,'gold',3);\nif(nodeNames){text('Node',nodeRight[0]+12,nodeRight[1]+49,33,'gold');text('Node',nodeLeft[0]-12,nodeLeft[1]+49,33,'gold');}\nif(t>=3){\n const previous=t<4?0:1.5*pi;\n if((t<4&&alpha>.05)||(t>=4&&alpha>1.5*pi+.05)){const old=orbit(previous);ring(old[0],old[1],11,'soft',2,.22);}\n}\nif(placement>0){dot(moon[0],moon[1],11,'ink',placement);ring(moon[0],moon[1],11,'gold',2,.9*placement);}\nif(t<1){\n if(p>=cue('Earth’s orbital plane',.2))text('Earth’s orbital plane',800,647,36,'blue');\n if(p>=cue('five degrees',.42))text('Actual tilt ≈ 5°',800,92,44,'blue');\n if(p>=cue('hold its orientation still',.62))text('Hold this path still',800,710,36,'ink');\n}\nif(t>=1){\n const sy=650;\n const turn=win(3,3.18);\n const ex=mix(cx,cx-145,turn);\n const sideX=mix(cx+R*Math.cos(theta),ex+R,turn);\n const sideY=sy-H*Math.sin(theta);\n text(t<3?'Side view':'Along sunlight',100,650,33,'soft',sideOpacity,'left');\n text('Same scale',100,700,33,'soft',sideOpacity,'left');\n line(cx-310,sy,cx+310,sy,'blue',2,sideOpacity*.7);\n if(turn<1)path(sample(a=>[cx+R*Math.cos(a),sy-H*Math.sin(a)],0,2*pi,100),'blue',3,sideOpacity*.5*(1-turn));\n if(turn>0)line(ex,sy,ex+330,sy,'soft',30,sideOpacity*.4*turn);\n dot(ex,sy,15,'blue',sideOpacity);\n if(placement>0){dot(sideX,sideY,11,'ink',sideOpacity*placement);ring(sideX,sideY,11,'gold',2,sideOpacity*placement);}\n if(t>=3&&turn===1&&placement===1){\n  const gap=Math.abs(sideY-sy)-26;\n  if(gap>0){\n   const sign=sideY<sy?-1:1;\n   line(sideX,sy+sign*15,sideX,sideY-sign*11,'coral',4);\n   text('Gap',cx+390,(sy+sideY)/2+10,34,'coral');\n  }else text('Overlap',cx,sy+61,36,'gold');\n }\n}\nif(t>=3&&t<4)text('Example dates',280,605,33,'soft');\nif(t>=4){text('Full moon: sunlit face toward Earth',800,82,38,'gold');text('Eclipse: Moon overlaps the shadow',800,130,36,'soft');}\ntext('Schematic · sizes, distances and tilt exaggerated',800,799,33,'soft');",
+                  "formulas": {}
+                }
+              },
+              "hold": 3,
+              "learner": {
+                "background": "I'm thirteen. I'm comfortable with a globe, a flashlight and fractions. I haven't studied orbits or trigonometry.",
+                "rigor": "balanced"
+              }
+            },
+            {
+              "say": "At these two Earth positions, the full moon lies near one crossing, then the other. The side views show overlap with the shadow. These are examples, with the same tilted path throughout.",
+              "visual": {
+                "headline": "Near either crossing, the Moon can enter the shadow",
+                "kind": "motion",
+                "range": [
+                  3,
+                  4
+                ],
+                "program": {
+                  "source": "const pi=Math.PI;\nconst cue=(phrase,fallback)=>words.includes(phrase)?at(phrase):fallback;\nconst shift=win(2,2.24);\nconst cx=mix(800,1040,shift),cy=365,R=260,H=120;\nconst project=(x,y,z)=>[cx+x,cy-.38*y-z];\nconst orbit=a=>project(R*Math.cos(a),230*Math.sin(a),H*Math.sin(a));\nlet theta=pi/2,alpha=0;\nlet placement=1;\nif(t>=1&&t<2){const end=cue('Both crossing places',.62);theta=pi/2-2*pi*smooth(p/Math.max(.1,end));}\nif(t>=2&&t<3)placement=1-win(2,2.12);\nif(t>=3&&t<4){\n const reveal=cue('full moon',.12);\n const travel=smooth((p-reveal)/.15);\n const change=cue('then the other',.4);\n alpha=pi*smooth((p-change)/.25);\n theta=mix(pi/2,0,travel)+alpha;\n placement=smooth((p-reveal)/.04);\n}\nif(t>=4){\n const change=cue('different parts',.57);\n const first=smooth(p/.23);\n const toNode=smooth((p-change)/.10);\n const onward=smooth((p-change-.22)/Math.max(.08,.98-change-.22));\n alpha=pi+.5*pi*first+.5*pi*toNode+.5*pi*onward;\n theta=alpha;\n}\nconst dx=Math.cos(alpha),dy=Math.sin(alpha);\nconst sun=project(-350*dx,-350*dy,0);\nconst moon=orbit(theta);\nconst sheet=[project(-330,-250,0),project(330,-250,0),project(330,250,0),project(-330,250,0)];\nconst sideOpacity=win(1,1.08);\nconst nodeRight=orbit(0),nodeLeft=orbit(pi);\nconst firstReached=t>=2||(t>=1&&p>=cue('through it',.22));\nconst secondReached=t>=2||(t>=1&&p>=cue('through again',.47));\nconst nodeNames=t>=2||(t>=1&&p>=cue('called nodes',.77));\nif(shift>0){\n const ox=280,oy=350,rr=118;\n ring(ox,oy,rr,'soft',2,shift*.55);\n dot(ox,oy,27,'gold',shift);\n text('Sun',ox,oy+57,33,'gold',shift);\n for(let i=0;i<4;i++){const a=i*pi/2;ring(ox+rr*Math.cos(a),oy-rr*Math.sin(a),12,'blue',3,shift*.65);}\n const ex=ox+rr*dx,ey=oy-rr*dy;\n dot(ex,ey,12,'blue',shift);\n arrow(ex+20*dx,ey-20*dy,ex+62*dx,ey-62*dy,'gold',3,shift);\n line(ex+17,ey,cx-345,cy,'soft',2,shift*.28,8);\n text('Earth around the Sun',280,555,33,'blue',shift);\n if(t>=2&&t<3&&p>=cue('Predict',.65))text('Which positions aim at a crossing?',800,90,40,'ink');\n}\narea(sheet,'blue',.12);\npath([...sheet,sheet[0]],'soft',2,.45);\nline(cx-330,cy,cx+330,cy,'blue',2,.3);\nif(t>=2){\n const far=project(335*dx,335*dy,0);\n line(cx,cy,far[0],far[1],'soft',30,.35);\n arrow(sun[0]+32*dx,sun[1]-.38*32*dy,cx-42*dx,cy+.38*42*dy,'gold',3,.8);\n}\npath(sample(orbit,0,pi,70),'blue',4,.9);\npath(sample(orbit,pi,2*pi,70),'blue',4,.38);\nif(t>=1&&placement>0){\n const ground=project(R*Math.cos(theta),230*Math.sin(theta),0);\n line(ground[0],ground[1],moon[0],moon[1],'soft',2,.6*placement,7);\n dot(ground[0],ground[1],4,'soft',.6*placement);\n}\ndot(cx,cy,32,'blue');\ntext('Earth',cx+75,cy+53,33,'blue');\ndot(sun[0],sun[1],24,'gold');\ntext('Sun',sun[0]-65*dy,sun[1]-50*dx,33,'gold');\nif(t<2)arrow(sun[0]+36,sun[1],cx-57,cy,'gold',3,.8);\nif(firstReached)ring(nodeRight[0],nodeRight[1],17,'gold',3);\nif(secondReached)ring(nodeLeft[0],nodeLeft[1],17,'gold',3);\nif(nodeNames){text('Node',nodeRight[0]+12,nodeRight[1]+49,33,'gold');text('Node',nodeLeft[0]-12,nodeLeft[1]+49,33,'gold');}\nif(t>=3){\n const previous=t<4?0:1.5*pi;\n if((t<4&&alpha>.05)||(t>=4&&alpha>1.5*pi+.05)){const old=orbit(previous);ring(old[0],old[1],11,'soft',2,.22);}\n}\nif(placement>0){dot(moon[0],moon[1],11,'ink',placement);ring(moon[0],moon[1],11,'gold',2,.9*placement);}\nif(t<1){\n if(p>=cue('Earth’s orbital plane',.2))text('Earth’s orbital plane',800,647,36,'blue');\n if(p>=cue('five degrees',.42))text('Actual tilt ≈ 5°',800,92,44,'blue');\n if(p>=cue('hold its orientation still',.62))text('Hold this path still',800,710,36,'ink');\n}\nif(t>=1){\n const sy=650;\n const turn=win(3,3.18);\n const ex=mix(cx,cx-145,turn);\n const sideX=mix(cx+R*Math.cos(theta),ex+R,turn);\n const sideY=sy-H*Math.sin(theta);\n text(t<3?'Side view':'Along sunlight',100,650,33,'soft',sideOpacity,'left');\n text('Same scale',100,700,33,'soft',sideOpacity,'left');\n line(cx-310,sy,cx+310,sy,'blue',2,sideOpacity*.7);\n if(turn<1)path(sample(a=>[cx+R*Math.cos(a),sy-H*Math.sin(a)],0,2*pi,100),'blue',3,sideOpacity*.5*(1-turn));\n if(turn>0)line(ex,sy,ex+330,sy,'soft',30,sideOpacity*.4*turn);\n dot(ex,sy,15,'blue',sideOpacity);\n if(placement>0){dot(sideX,sideY,11,'ink',sideOpacity*placement);ring(sideX,sideY,11,'gold',2,sideOpacity*placement);}\n if(t>=3&&turn===1&&placement===1){\n  const gap=Math.abs(sideY-sy)-26;\n  if(gap>0){\n   const sign=sideY<sy?-1:1;\n   line(sideX,sy+sign*15,sideX,sideY-sign*11,'coral',4);\n   text('Gap',cx+390,(sy+sideY)/2+10,34,'coral');\n  }else text('Overlap',cx,sy+61,36,'gold');\n }\n}\nif(t>=3&&t<4)text('Example dates',280,605,33,'soft');\nif(t>=4){text('Full moon: sunlit face toward Earth',800,82,38,'gold');text('Eclipse: Moon overlaps the shadow',800,130,36,'soft');}\ntext('Schematic · sizes, distances and tilt exaggerated',800,799,33,'soft');",
+                  "formulas": {}
+                }
+              },
+              "hold": 0,
+              "learner": {
+                "background": "I'm thirteen. I'm comfortable with a globe, a flashlight and fractions. I haven't studied orbits or trigonometry.",
+                "rigor": "balanced"
+              }
+            },
+            {
+              "say": "Full moon is always away from the Sun. As Earth travels around the Sun, that direction meets different parts of this tilted path. Usually, the Moon misses the shadow.",
+              "visual": {
+                "headline": "Away from the crossings, a gap appears",
+                "kind": "motion",
+                "range": [
+                  4,
+                  5
+                ],
+                "program": {
+                  "source": "const pi=Math.PI;\nconst cue=(phrase,fallback)=>words.includes(phrase)?at(phrase):fallback;\nconst shift=win(2,2.24);\nconst cx=mix(800,1040,shift),cy=365,R=260,H=120;\nconst project=(x,y,z)=>[cx+x,cy-.38*y-z];\nconst orbit=a=>project(R*Math.cos(a),230*Math.sin(a),H*Math.sin(a));\nlet theta=pi/2,alpha=0;\nlet placement=1;\nif(t>=1&&t<2){const end=cue('Both crossing places',.62);theta=pi/2-2*pi*smooth(p/Math.max(.1,end));}\nif(t>=2&&t<3)placement=1-win(2,2.12);\nif(t>=3&&t<4){\n const reveal=cue('full moon',.12);\n const travel=smooth((p-reveal)/.15);\n const change=cue('then the other',.4);\n alpha=pi*smooth((p-change)/.25);\n theta=mix(pi/2,0,travel)+alpha;\n placement=smooth((p-reveal)/.04);\n}\nif(t>=4){\n const change=cue('different parts',.57);\n const first=smooth(p/.23);\n const toNode=smooth((p-change)/.10);\n const onward=smooth((p-change-.22)/Math.max(.08,.98-change-.22));\n alpha=pi+.5*pi*first+.5*pi*toNode+.5*pi*onward;\n theta=alpha;\n}\nconst dx=Math.cos(alpha),dy=Math.sin(alpha);\nconst sun=project(-350*dx,-350*dy,0);\nconst moon=orbit(theta);\nconst sheet=[project(-330,-250,0),project(330,-250,0),project(330,250,0),project(-330,250,0)];\nconst sideOpacity=win(1,1.08);\nconst nodeRight=orbit(0),nodeLeft=orbit(pi);\nconst firstReached=t>=2||(t>=1&&p>=cue('through it',.22));\nconst secondReached=t>=2||(t>=1&&p>=cue('through again',.47));\nconst nodeNames=t>=2||(t>=1&&p>=cue('called nodes',.77));\nif(shift>0){\n const ox=280,oy=350,rr=118;\n ring(ox,oy,rr,'soft',2,shift*.55);\n dot(ox,oy,27,'gold',shift);\n text('Sun',ox,oy+57,33,'gold',shift);\n for(let i=0;i<4;i++){const a=i*pi/2;ring(ox+rr*Math.cos(a),oy-rr*Math.sin(a),12,'blue',3,shift*.65);}\n const ex=ox+rr*dx,ey=oy-rr*dy;\n dot(ex,ey,12,'blue',shift);\n arrow(ex+20*dx,ey-20*dy,ex+62*dx,ey-62*dy,'gold',3,shift);\n line(ex+17,ey,cx-345,cy,'soft',2,shift*.28,8);\n text('Earth around the Sun',280,555,33,'blue',shift);\n if(t>=2&&t<3&&p>=cue('Predict',.65))text('Which positions aim at a crossing?',800,90,40,'ink');\n}\narea(sheet,'blue',.12);\npath([...sheet,sheet[0]],'soft',2,.45);\nline(cx-330,cy,cx+330,cy,'blue',2,.3);\nif(t>=2){\n const far=project(335*dx,335*dy,0);\n line(cx,cy,far[0],far[1],'soft',30,.35);\n arrow(sun[0]+32*dx,sun[1]-.38*32*dy,cx-42*dx,cy+.38*42*dy,'gold',3,.8);\n}\npath(sample(orbit,0,pi,70),'blue',4,.9);\npath(sample(orbit,pi,2*pi,70),'blue',4,.38);\nif(t>=1&&placement>0){\n const ground=project(R*Math.cos(theta),230*Math.sin(theta),0);\n line(ground[0],ground[1],moon[0],moon[1],'soft',2,.6*placement,7);\n dot(ground[0],ground[1],4,'soft',.6*placement);\n}\ndot(cx,cy,32,'blue');\ntext('Earth',cx+75,cy+53,33,'blue');\ndot(sun[0],sun[1],24,'gold');\ntext('Sun',sun[0]-65*dy,sun[1]-50*dx,33,'gold');\nif(t<2)arrow(sun[0]+36,sun[1],cx-57,cy,'gold',3,.8);\nif(firstReached)ring(nodeRight[0],nodeRight[1],17,'gold',3);\nif(secondReached)ring(nodeLeft[0],nodeLeft[1],17,'gold',3);\nif(nodeNames){text('Node',nodeRight[0]+12,nodeRight[1]+49,33,'gold');text('Node',nodeLeft[0]-12,nodeLeft[1]+49,33,'gold');}\nif(t>=3){\n const previous=t<4?0:1.5*pi;\n if((t<4&&alpha>.05)||(t>=4&&alpha>1.5*pi+.05)){const old=orbit(previous);ring(old[0],old[1],11,'soft',2,.22);}\n}\nif(placement>0){dot(moon[0],moon[1],11,'ink',placement);ring(moon[0],moon[1],11,'gold',2,.9*placement);}\nif(t<1){\n if(p>=cue('Earth’s orbital plane',.2))text('Earth’s orbital plane',800,647,36,'blue');\n if(p>=cue('five degrees',.42))text('Actual tilt ≈ 5°',800,92,44,'blue');\n if(p>=cue('hold its orientation still',.62))text('Hold this path still',800,710,36,'ink');\n}\nif(t>=1){\n const sy=650;\n const turn=win(3,3.18);\n const ex=mix(cx,cx-145,turn);\n const sideX=mix(cx+R*Math.cos(theta),ex+R,turn);\n const sideY=sy-H*Math.sin(theta);\n text(t<3?'Side view':'Along sunlight',100,650,33,'soft',sideOpacity,'left');\n text('Same scale',100,700,33,'soft',sideOpacity,'left');\n line(cx-310,sy,cx+310,sy,'blue',2,sideOpacity*.7);\n if(turn<1)path(sample(a=>[cx+R*Math.cos(a),sy-H*Math.sin(a)],0,2*pi,100),'blue',3,sideOpacity*.5*(1-turn));\n if(turn>0)line(ex,sy,ex+330,sy,'soft',30,sideOpacity*.4*turn);\n dot(ex,sy,15,'blue',sideOpacity);\n if(placement>0){dot(sideX,sideY,11,'ink',sideOpacity*placement);ring(sideX,sideY,11,'gold',2,sideOpacity*placement);}\n if(t>=3&&turn===1&&placement===1){\n  const gap=Math.abs(sideY-sy)-26;\n  if(gap>0){\n   const sign=sideY<sy?-1:1;\n   line(sideX,sy+sign*15,sideX,sideY-sign*11,'coral',4);\n   text('Gap',cx+390,(sy+sideY)/2+10,34,'coral');\n  }else text('Overlap',cx,sy+61,36,'gold');\n }\n}\nif(t>=3&&t<4)text('Example dates',280,605,33,'soft');\nif(t>=4){text('Full moon: sunlit face toward Earth',800,82,38,'gold');text('Eclipse: Moon overlaps the shadow',800,130,36,'soft');}\ntext('Schematic · sizes, distances and tilt exaggerated',800,799,33,'soft');",
+                  "formulas": {}
+                }
+              },
+              "hold": 0,
+              "learner": {
+                "background": "I'm thirteen. I'm comfortable with a globe, a flashlight and fractions. I haven't studied orbits or trigonometry.",
+                "rigor": "balanced"
+              }
+            },
+            {
+              "say": "So do I need a full moon exactly at a node? The shadow has width. So does the Moon. Let’s test whether the center really has to reach the sheet.",
+              "staging": "Keep the gap visible. Outline the gray shadow’s cross-section and then the Moon’s disk, one at a time. Indicate the sheet through the shadow’s center. Do not show an overlap or announce the answer yet.",
+              "visual": {
+                "headline": "Must the Moon’s center reach the sheet?",
+                "kind": "motion",
+                "range": [
+                  5,
+                  6
+                ]
+              },
+              "hold": 0
+            }
+          ],
+          "id": "s1"
+        },
+        {
+          "title": "Another alignment",
+          "program": {
+            "source": "'use strict';\nconst cue=Math.min(2,Math.floor(t));\nconst E={x:350,y:490,r:70}, M={x:680,y:405,r:25};\nconst boundary=420;\nlet turn=1,grow=1;\nif(cue===0){\n let start=0.2;\n if(words.includes('turn our viewpoint')) start=at('turn our viewpoint');\n const finish=Math.min(start+0.20,0.66);\n turn=smooth((p-start)/Math.max(0.06,finish-start));\n grow=smooth((p-finish-0.11)/0.17);\n}\nconst my=mix(490,M.y,turn);\nconst scale=mix(1,3.7,grow);\nconst ix=mix(M.x,1130,grow),iy=mix(my,330,grow);\nconst X=x=>ix+(x-M.x)*scale;\nconst Y=y=>iy+(y-my)*scale;\nconst ir=M.r*scale,ib=Y(boundary);\nconst detail=grow;\n// A persistent reference plane turns with the viewpoint.\nconst planeDepth=mix(125,0,turn);\npath(sample(a=>[E.x+330*Math.cos(a),E.y+planeDepth*Math.sin(a)],0,2*Math.PI,100),'violet',3,0.65);\nline(110,E.y,760,E.y,'violet',3,0.65,10);\ntext('Earth’s orbital plane',470,680,35,'violet');\nrect(E.x,boundary,410,140,'soft',0.18);\nline(E.x,boundary,760,boundary,'ink',3);\nline(E.x,560,760,560,'soft',2,0.6);\nline(190,490+(490-my)*0.45,M.x,my,'blue',3,0.55);\nrect(125,450,74,80,'gold',0.48,10);\nline(199,463,218,463,'gold',6);\nline(199,517,218,517,'gold',6);\narrow(225,450,267,450,'gold',3,0.8);\narrow(225,530,267,530,'gold',3,0.8);\ndot(E.x,E.y,E.r,'blue');\npath(sample(a=>[E.x+E.r*Math.cos(a),E.y+E.r*Math.sin(a)],Math.PI/2,3*Math.PI/2,60),'gold',3);\ntext('Sun',162,603,35,'gold');\ntext('Earth',E.x,603,35,'blue');\nring(M.x,my,M.r,'ink',3,0.8);\ntext('Moon',M.x,my-56,35,'ink');\nif(cue===0 && grow<0.1) text(turn<0.95?'From above → from the side':'From the side',800,106,36,'soft');\nif(detail>0){\n const sl=642,sr=718,st=my-42,sb=my+52;\n line(sl,st,sr,st,'gold',2,0.65*detail);\n line(sl,st,sl,sb,'gold',2,0.65*detail);\n line(sl,sb,sr,sb,'gold',2,0.65*detail);\n line(sr,st,sr,sb,'gold',2,0.65*detail);\n line(sr,st,X(sr),Y(st),'soft',2,detail*0.4);\n line(sr,sb,X(sr),Y(sb),'soft',2,detail*0.4);\n const left=X(600),right=X(775),bottom=Y(my+87);\n rect(left,ib,right-left,Math.max(0,bottom-ib),'soft',0.18*detail);\n line(left,ib,right,ib,'ink',3,detail);\n ring(ix,iy,ir,'ink',3,detail);\n text('Side-on detail ×3.7',1130,113,39,'ink',detail);\n text('Shadow boundary',1130,635,35,'soft',detail);\n}\nif(cue===0) text('Eclipse or miss—which edge decides?',800,725,43,'ink',smooth((p-0.1)/0.14));\nconst lowerY=423,upperY=390;\nconst blockedX=E.x-Math.sqrt(E.r*E.r-(lowerY-E.y)*(lowerY-E.y));\nconst upperX=M.x-Math.sqrt(M.r*M.r-(upperY-M.y)*(upperY-M.y));\nconst lowerX=M.x-Math.sqrt(M.r*M.r-(lowerY-M.y)*(lowerY-M.y));\nlet blocked=0,clear=0,lowerEmphasis=1,test=0;\nif(cue===1){\n let a=0.24,b=0.71;\n if(words.includes('Follow sunlight')) a=at('Follow sunlight');\n if(words.includes('Earth is in its way')) b=at('Earth is in its way');\n blocked=smooth((p-a)/Math.max(0.08,b-a));\n test=smooth((p-b)/0.09);\n}\nlet shadeAt=0.18,nameAt=0.3,qualifyAt=0.45,centerAt=0.85;\nif(cue===2){\n let upperAt=0;\n if(words.includes('The upper slice receives sunlight')) upperAt=at('The upper slice receives sunlight');\n if(words.includes('lower slice is blocked')) shadeAt=at('lower slice is blocked');\n if(words.includes('partial lunar eclipse')) nameAt=at('partial lunar eclipse');\n if(words.includes('dark inner shadow')) qualifyAt=at('dark inner shadow');\n if(words.includes('Check overlap')) centerAt=at('Check overlap');\n blocked=1;\n clear=smooth((p-upperAt)/0.08);\n const restore=smooth((p-shadeAt)/0.06);\n lowerEmphasis=1-0.78*clear*(1-restore);\n test=lowerEmphasis;\n}\nif(blocked>0){\n arrow(130,lowerY,mix(130,blockedX,blocked),lowerY,'gold',4,lowerEmphasis);\n if(blocked>0.98){\n  point(blockedX,lowerY,'gold',7,lowerEmphasis);\n }\n}\nif(test>0){\n line(blockedX+8,lowerY,mix(blockedX+8,lowerX,test),lowerY,'gold',3,lowerEmphasis,10);\n ring(lowerX,lowerY,5,'gold',3,test);\n ring(X(lowerX),Y(lowerY),5*scale,'gold',3,test);\n}\nif(cue===1){\n text('Blocked path — no sunlight',1110,714,36,'gold',test);\n}\nif(clear>0){\n const upperOpacity=1-0.72*smooth((p-shadeAt)/0.06);\n arrow(130,upperY,mix(130,upperX,clear),upperY,'gold',4,upperOpacity);\n if(clear>0.98){\n  point(upperX,upperY,'gold',6,upperOpacity);\n  point(X(upperX),Y(upperY),'gold',8,upperOpacity);\n }\n}\nif(cue===2){\n const shade=smooth((p-shadeAt)/0.07);\n const angle=Math.asin((boundary-M.y)/M.r);\n const cap=sample(a=>[M.x+M.r*Math.cos(a),M.y+M.r*Math.sin(a)],angle,Math.PI-angle,65);\n area(cap,'coral',0.8*shade);\n area(cap.map(v=>[X(v[0]),Y(v[1])]),'coral',0.8*shade);\n ring(M.x,M.y,M.r,'ink',3);\n ring(ix,iy,ir,'ink',3);\n line(X(600),ib,X(775),ib,'ink',3);\n text('Partial lunar eclipse',1130,548,43,'coral',smooth((p-nameAt)/0.06));\n const q=smooth((p-qualifyAt)/0.06);\n text('Dark inner shadow;',1000,698,33,'soft',q);\n text('faint outer shadow omitted',1000,740,33,'soft',q);\n const c=smooth((p-centerAt)/0.06);\n dot(ix,iy,5,'ink',c);\n line(ix+12,iy,ix+106,iy,'soft',2,c);\n text('Center outside',ix+120,iy-38,33,'ink',c,'left');\n}\ntext('Schematic: sizes, distances and tilt exaggerated',800,799,33,'soft');",
+            "formulas": {}
+          },
+          "beats": [
+            {
+              "say": "Here’s another full moon. From above, it looks lined up. I’ll turn our viewpoint again. Eclipse or miss—and which edge decides?",
+              "visual": {
+                "headline": "Eclipse or miss—which edge decides?",
+                "kind": "motion",
+                "range": [
+                  0,
+                  1
+                ]
+              },
+              "hold": 3,
+              "learner": {
+                "background": "I'm thirteen. I'm comfortable with a globe, a flashlight and fractions. I haven't studied orbits or trigonometry.",
+                "rigor": "balanced"
+              }
+            },
+            {
+              "say": "This enlarges the same gap—or overlap. Follow sunlight toward the Moon’s lower edge: Earth is in its way.",
+              "visual": {
+                "headline": "Follow two parallel paths of sunlight",
+                "kind": "motion",
+                "range": [
+                  1,
+                  2
+                ]
+              },
+              "hold": 0,
+              "learner": {
+                "background": "I'm thirteen. I'm comfortable with a globe, a flashlight and fractions. I haven't studied orbits or trigonometry.",
+                "rigor": "balanced"
+              }
+            },
+            {
+              "say": "The upper slice receives sunlight; the lower slice is blocked: a partial lunar eclipse. We’re drawing only the dark inner shadow, leaving out the real Sun’s faint outer shadow. Check overlap, not the center.",
+              "visual": {
+                "headline": "Partial lunar eclipse",
+                "kind": "motion",
+                "range": [
+                  2,
+                  3
+                ]
+              },
+              "hold": 0,
+              "learner": {
+                "background": "I'm thirteen. I'm comfortable with a globe, a flashlight and fractions. I haven't studied orbits or trigonometry.",
+                "rigor": "balanced"
+              }
+            }
+          ],
+          "id": "s2"
+        }
+      ],
+      "check": {
+        "question": "A friend says, “This overhead drawing shows a full Moon lined up with Earth’s shadow, so an eclipse is certain.” You can add a side view. Describe two possible side views that keep that overhead alignment but give different eclipse predictions. What must the added view show to settle it?",
+        "answer": "One side view puts the entire Moon above the shadow, with a visible gap: no eclipse, because sunlight reaches the Moon without Earth blocking it. Another puts the Moon’s lower edge inside the shadow: a partial lunar eclipse, because Earth blocks sunlight to that part. Both can look aligned from above because that view hides height. The added view must show the Moon’s position and size against the shadow’s boundaries at the Moon’s distance. Showing only the Moon’s center or the reference sheet is insufficient.",
+        "hint": "Looking down hides height. Keep the Moon on Earth’s far side from the Sun. Can you put its whole disk clear of the shadow in one side view, and part of it inside in another?"
+      }
+    }
+  ]
+}

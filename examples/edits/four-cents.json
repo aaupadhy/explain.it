@@ -1,0 +1,20 @@
+{
+  "beats": [
+    {
+      "say": "From ten down to six, the line drops four dollars. Take one percent of that. Four cents. The actual cost could drop even further.",
+      "visual": {
+        "kind": "motion",
+        "headline": "Where the four cents came from",
+        "program": {
+          "source": "const time=(s,d)=>words.includes(s)?at(s):d\nconst start=time('six,',.23),four=time('four dollars',.39),split=time('one percent',.63),finish=time('Four cents',.87)\nconst compare=win(start-.19,start+.07,p)\nconst price=win(four-.16,four+.05,p)\nconst group=win(split-.18,split+.05,p)\nconst focus=win(split-.015,finish-.03,p)\nconst solved=win(finish-.025,finish+.075,p)\nconst big=(s,x,y,z,k,a=1)=>text(s,x,y,z,k,a,'center','serif')\nconst Y=144\nbig('$10',506,Y,89,'coral',win(.06,.19,p))\nbig('−',665,Y,79,'ink',compare)\nbig('$6',817,Y,89,'blue',compare)\nbig('=',956,Y,71,'ink',price)\nbig('$4',1102,Y,89,'gold',price)\n// The gold string from the previous shot is straight. Move the same\n// fraction of the way down as you move across, however short the step.\nconst guide=1-win(four-.2,four-.104,p)\nif(guide>0){\n  const x=300, y=333, dx=990, dy=274\n  const step=win(.02,.17,p)\n  line(x,y,x+dx,y+dy,'gold',4,guide)\n  line(x,y,x+dx,y,'soft',2,guide,8)\n  line(x+dx,y,x+dx,y+dy,'blue',4,guide)\n  point(x,y,'coral',14,guide)\n  point(x+dx,y+dy,'blue',14,guide)\n  dot(x+dx*.01*step,y+dy*.01*step,8,'gold',guide)\n  text('$10',x-22,y-47,54,'coral',guide)\n  text('$6',x+56+dx,y+dy,54,'blue',guide)\n  text('1% along the line = 1% of the drop',800,700,71,'ink',guide,'center','serif')\n}\nconst dots=win(four-.13,four+.025,p)\nfor(let j=0;j<10;j++)for(let i=0;i<10;i++)for(let d=0;d<4;d++){\n  const a=d%2,r=Math.floor(d/2)\n  const marked=i===9&&j===4\n  const u=marked?focus:0\n  const x=mix(352+(i%5*2+a)*21+Math.floor(i/5)*242,248+i*53+a*18,group)\n  const y=mix(309+(j%5*2+r)*21+Math.floor(j/5)*242,299+j*53+r*18,group)\n  const g=win(.08*i+.016*j,.08*i+.016*j+.135,dots)\n  dot(mix(x,1108+(a-.5)*84,u),mix(y,487+(r-.5)*84,u),mix(7.6,28,u),marked?'gold':group>.55?'ink':'gold',g*(marked?1:1-.56*focus))\n}\nconst picked=win(.08,.43,focus)\ntext('400 cents',1108,510,92,'ink',dots*(1-group),'center','serif')\ntext('400¢ ÷ 100',1108,298,72,'ink',group,'center','serif')\nring(1108,487,126,'gold',3,picked)\nline(756,522,974,489,'gold',2.3,picked,8)\nrect(248+9*53-11,299+4*53-11,40,40,'gold',.32*picked,4)\nbig('4 cents',1108,727,107,'gold',solved)\n",
+          "formulas": {}
+        },
+        "range": [
+          0,
+          1
+        ]
+      },
+      "hold": 0.6
+    }
+  ]
+}

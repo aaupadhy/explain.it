@@ -1,0 +1,93 @@
+{
+  "scene": "chambers",
+  "duration": 7,
+  "context": "isolate",
+  "parts": [
+    {
+      "id": "right-ventricle",
+      "color": "#327bb7",
+      "keys": [
+        {
+          "at": 0.16,
+          "position": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "at": 0.79,
+          "position": [
+            -0.82,
+            -0.1,
+            0.02
+          ]
+        }
+      ]
+    },
+    {
+      "id": "left-ventricle",
+      "color": "#d13b2e",
+      "keys": [
+        {
+          "at": 0.16,
+          "position": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "at": 0.79,
+          "position": [
+            0.83,
+            0.03,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "camera": [
+    {
+      "at": 0,
+      "yaw": -2,
+      "pitch": 8,
+      "target": [
+        0.25,
+        -0.16,
+        -0.12
+      ],
+      "width": 5.94
+    },
+    {
+      "at": 1,
+      "yaw": 19,
+      "pitch": 16,
+      "target": [
+        0.23,
+        -0.15,
+        -0.1
+      ],
+      "width": 8.8
+    }
+  ],
+  "labels": [
+    {
+      "text": "Right ventricle",
+      "part": "right-ventricle",
+      "side": "left",
+      "y": 0.26,
+      "color": "#bee5ff",
+      "start": 0.14
+    },
+    {
+      "text": "Left ventricle",
+      "part": "left-ventricle",
+      "side": "right",
+      "y": 0.73,
+      "color": "#ffd3bf",
+      "start": 0.55
+    }
+  ]
+}

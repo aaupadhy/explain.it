@@ -1,0 +1,10 @@
+{
+  "topic": "I get that my heart pumps, but what stops blood from going backwards? Show me one beat.",
+  "background": "I know the heart has chambers, but can't tell which is which.",
+  "goal": "Explain why a valve closes, and predict where a blood cell goes next.",
+  "preferences": "Let me see what's happening. Keep it conversational.",
+  "notes": "In a normal heart blood flows from right atrium to right ventricle across the tricuspid valve and on to the lungs through the pulmonary valve. In filling the right atrial pressure is higher than right ventricular pressure. As the right ventricle contracts the inlet valve closes when the pressure gradient reverses. Outflow begins when ventricular pressure exceeds pulmonary artery pressure. Valve leaflets are passive.",
+  "lessonCount": 1,
+  "minutes": 1,
+  "rigor": "intuitive"
+}

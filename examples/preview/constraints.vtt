@@ -1,0 +1,238 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.043
+There’s our machine, stuck at two litres.
+
+00:00:03.043 --> 00:00:06.606
+The bill is one dollar. And the slope is minus two.
+
+00:00:06.606 --> 00:00:09.909
+If I handed you that slope as evidence that we’d found the minimum,
+
+00:00:09.909 --> 00:00:11.330
+would you believe me?
+
+00:00:14.027 --> 00:00:16.371
+The slope wants to send us to the right.
+
+00:00:16.371 --> 00:00:19.896
+Lovely idea. There’s just one small problem.
+
+00:00:19.896 --> 00:00:23.322
+Every single move we can actually make is to the left.
+
+00:00:23.947 --> 00:00:27.271
+Look what the gold tangent line does when we go left.
+
+00:00:27.271 --> 00:00:30.916
+It climbs. If I could prove that the green curve never ducks
+
+00:00:30.916 --> 00:00:33.299
+underneath that line, we’d be done.
+
+00:00:33.299 --> 00:00:35.722
+Even the line costs at least a dollar.
+
+00:00:36.347 --> 00:00:40.411
+But hang on. What have we actually proved about convex curves?
+
+00:00:40.411 --> 00:00:44.074
+Stretch a string between two points and it sits above the curve.
+
+00:00:44.074 --> 00:00:46.997
+I’ve just asked you for a line that sits below it.
+
+00:00:48.014 --> 00:00:50.738
+Pick a rival setting. I’ll use zero.
+
+00:00:50.738 --> 00:00:52.901
+Keep one end of the string pinned at two.
+
+00:00:52.901 --> 00:00:55.424
+Now mark the setting halfway to our rival.
+
+00:00:55.424 --> 00:00:58.088
+One litre. How high is the string there?
+
+00:01:00.654 --> 00:01:03.397
+Halfway between one dollar and nine dollars.
+
+00:01:03.397 --> 00:01:06.139
+Five. But the actual bill is four.
+
+00:01:06.139 --> 00:01:09.963
+I want to draw a second line, through that cheaper point and our pin.
+
+00:01:10.581 --> 00:01:13.666
+Here’s the trick. Keep going along this second line,
+
+00:01:13.666 --> 00:01:15.450
+all the way out to zero.
+
+00:01:15.450 --> 00:01:18.155
+Does it end above nine dollars or below?
+
+00:01:21.180 --> 00:01:23.083
+Below. Starting from the pin,
+
+00:01:23.083 --> 00:01:26.107
+the first half of the trip takes us up three dollars.
+
+00:01:26.107 --> 00:01:29.872
+A straight line has to rise another three on the second half.
+
+00:01:29.872 --> 00:01:31.755
+One plus six gives seven.
+
+00:01:32.421 --> 00:01:34.724
+It helps to run that thought backwards.
+
+00:01:34.724 --> 00:01:36.767
+Suppose I’d hidden the nine.
+
+00:01:36.767 --> 00:01:39.751
+Knowing the halfway bill is four would already tell you that the
+
+00:01:39.751 --> 00:01:42.155
+final bill must be at least seven.
+
+00:01:42.860 --> 00:01:45.742
+Now I’ll slide the green point closer to the pin.
+
+00:01:45.742 --> 00:01:49.325
+A quarter of the way out. I have to stretch this little rise four
+
+00:01:49.325 --> 00:01:51.547
+times. A tenth of the way?
+
+00:01:51.547 --> 00:01:53.348
+Stretch it ten times.
+
+00:01:53.348 --> 00:01:56.230
+The new line still lands below the rival bill.
+
+00:01:56.867 --> 00:01:58.569
+Call the fraction of the trip we take,
+
+00:01:58.569 --> 00:02:02.154
+t. The little rise is the price at this new setting,
+
+00:02:02.154 --> 00:02:05.920
+z, minus one. To stretch that rise over the whole trip,
+
+00:02:05.920 --> 00:02:07.422
+divide it by t.
+
+00:02:08.047 --> 00:02:09.868
+Here comes the payoff.
+
+00:02:09.868 --> 00:02:12.430
+As I bring the moving point right up to the pin,
+
+00:02:12.430 --> 00:02:14.692
+this line turns into the tangent.
+
+00:02:14.692 --> 00:02:18.115
+And every one of those extended lines gave a lower bound.
+
+00:02:18.115 --> 00:02:20.697
+Their limit has to be a lower bound too.
+
+00:02:21.374 --> 00:02:24.519
+At zero, the tangent says at least five dollars.
+
+00:02:24.519 --> 00:02:26.442
+Our rival could have been any setting.
+
+00:02:26.442 --> 00:02:30.168
+Start at one dollar, multiply the slope by the change in setting,
+
+00:02:30.168 --> 00:02:33.413
+and add it on. That’s the height of the tangent.
+
+00:02:34.447 --> 00:02:36.908
+Try to make that extra term negative.
+
+00:02:36.908 --> 00:02:40.470
+The slope is negative, so you’d have to pick a setting above two.
+
+00:02:40.470 --> 00:02:43.572
+You can’t. The one dollar bill is unbeatable.
+
+00:02:44.294 --> 00:02:46.855
+Nothing here depends on a parabola.
+
+00:02:46.855 --> 00:02:49.716
+For any differentiable convex cost on an interval,
+
+00:02:49.716 --> 00:02:53.378
+put your pin at a, and the very same argument puts this line under
+
+00:02:53.378 --> 00:02:54.538
+every price.
+
+00:02:55.180 --> 00:02:59.044
+With several dials, point from your candidate to a rival.
+
+00:02:59.044 --> 00:03:02.467
+The slope along that trip is the dot product of the gradient with
+
+00:03:02.467 --> 00:03:06.530
+that arrow. It adds up the effects of changing each dial.
+
+00:03:07.167 --> 00:03:09.169
+If that number is never negative,
+
+00:03:09.169 --> 00:03:12.352
+our lower bound rules out every cheaper rival.
+
+00:03:12.352 --> 00:03:16.335
+Now move this wall. We’ve let in a rival with a negative slope along
+
+00:03:16.335 --> 00:03:20.499
+the trip. Even the first tiny step towards it saves money.
+
+00:03:20.499 --> 00:03:23.022
+A convex set makes that step legal.
+
+00:03:24.047 --> 00:03:26.369
+So how would a machine get to that answer?
+
+00:03:26.369 --> 00:03:29.072
+Let’s run our quarter step rule from zero.
+
+00:03:29.072 --> 00:03:31.073
+One and a half litres. So far,
+
+00:03:31.073 --> 00:03:34.697
+so good. The next proposal is two and a quarter.
+
+00:03:35.314 --> 00:03:38.380
+Which allowed number is nearest to that proposal?
+
+00:03:38.380 --> 00:03:41.826
+Two. We’ve just projected onto the allowed interval.
+
+00:03:41.826 --> 00:03:45.613
+The machine never needs to produce that extra quarter of a litre.
+
+00:03:47.747 --> 00:03:51.989
+Try it once more. From two the slope proposes two and a half.
+
+00:03:51.989 --> 00:03:54.510
+Projection brings us straight back to two.
+
+00:03:54.510 --> 00:03:57.431
+That’s how the setting can stop changing while the slope is still
+
+00:03:57.431 --> 00:03:58.872
+begging us to move.
+
+00:03:59.554 --> 00:04:03.100
+Now suppose I offer to move this stop a little to the right.
+
+00:04:03.100 --> 00:04:06.044
+How much is a little extra capacity worth to you?
+
+00:04:06.044 --> 00:04:08.588
+There’s a clue sitting right here on the screen.

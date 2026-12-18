@@ -1,0 +1,118 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.342
+I’ll give you two knobs. The lower score wins.
+
+00:00:03.342 --> 00:00:06.404
+I’ve set them both to two, but the blue knob counts double.
+
+00:00:06.404 --> 00:00:07.705
+What’s my score?
+
+00:00:10.547 --> 00:00:12.330
+Blue gives me four points.
+
+00:00:12.330 --> 00:00:14.634
+Orange gives me two. That makes six.
+
+00:00:14.634 --> 00:00:15.897
+Now it’s your turn.
+
+00:00:16.574 --> 00:00:19.840
+I’ll slide blue up by one and orange down by one.
+
+00:00:19.840 --> 00:00:21.984
+Same size, opposite ways.
+
+00:00:21.984 --> 00:00:23.988
+Do you think those moves cancel?
+
+00:00:27.834 --> 00:00:30.715
+Look at the blue side. It adds two points.
+
+00:00:30.715 --> 00:00:32.596
+Orange only takes away one.
+
+00:00:32.596 --> 00:00:35.198
+The score goes up by one, from six to seven.
+
+00:00:35.198 --> 00:00:36.338
+We did worse!
+
+00:00:37.000 --> 00:00:40.425
+It’s like trading a two-point coin for a one-point coin.
+
+00:00:40.425 --> 00:00:42.427
+We moved the same number of spaces,
+
+00:00:42.427 --> 00:00:44.730
+but each space has a different price.
+
+00:00:45.787 --> 00:00:48.848
+Now, tell a friend how to copy your board over the phone.
+
+00:00:48.848 --> 00:00:52.770
+You need two numbers. Three for blue and one for orange.
+
+00:00:52.770 --> 00:00:55.072
+Either knob can move without the other.
+
+00:00:55.694 --> 00:00:59.180
+We call those two independent choices two dimensions.
+
+00:00:59.180 --> 00:01:02.165
+Finite means we can finish counting the knobs.
+
+00:01:02.165 --> 00:01:04.388
+But can we finish counting the settings?
+
+00:01:06.733 --> 00:01:08.874
+Look between zero and one.
+
+00:01:08.874 --> 00:01:11.816
+Blue can stop halfway. And halfway again.
+
+00:01:11.816 --> 00:01:13.897
+Imagine both lines stretching forever,
+
+00:01:13.897 --> 00:01:15.597
+with every spot allowed.
+
+00:01:15.597 --> 00:01:17.638
+These are real number lines.
+
+00:01:18.340 --> 00:01:20.902
+Now give your friend a move. Blue up one,
+
+00:01:20.902 --> 00:01:24.524
+orange down one. That pair of changes is a direction.
+
+00:01:24.524 --> 00:01:27.305
+You can follow it even if you start somewhere else.
+
+00:01:27.967 --> 00:01:30.872
+You can add moves by doing one after the other.
+
+00:01:30.872 --> 00:01:34.037
+You can also take half a move by halving both steps.
+
+00:01:34.037 --> 00:01:36.522
+That’s how arrows work in a vector space.
+
+00:01:37.147 --> 00:01:41.671
+Put the words together. A finite dimensional real vector space lets
+
+00:01:41.671 --> 00:01:45.295
+us describe the whole position with a fixed number of number lines,
+
+00:01:45.295 --> 00:01:47.397
+and combine moves like these.
+
+00:01:48.034 --> 00:01:50.398
+Your turn. Start again at six.
+
+00:01:50.398 --> 00:01:53.603
+This time blue goes down one and orange goes up one.
+
+00:01:53.603 --> 00:01:56.488
+Try to beat me. Tell me why your move works.

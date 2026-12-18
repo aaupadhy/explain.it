@@ -1,0 +1,242 @@
+[
+  {
+    "say": "Which end pulls water up this towering redwood?",
+    "visual": {
+      "headline": "Which end drives the flow?",
+      "kind": "media",
+      "asset": "febaf9790e9a8218fcb94e19dafd9754b7abe77cb32808f4263152c2fbeb6e02",
+      "fit": "cover",
+      "compositor": "native",
+      "playback": "fit"
+    },
+    "hold": 3,
+    "footage": {
+      "kind": "video",
+      "why": "A four-second forest-floor view gives the opening question a recognizable tree and a felt sense of its immense height.",
+      "prompt": "Four-second silent 16:9 live-action-style shot from the floor of a lush coast redwood forest in late summer. Look steeply upward along the deeply furrowed amber bark of one vast coast redwood, its trunk rising from the lower edge toward a distant canopy of jade evergreen foliage. Clear warm sunlight filters through the branches; the upper foliage moves gently in a breeze while the camera remains steady. Preserve a convincing sense of immense height and natural scale. Cinematic, immersive, physically plausible light and motion. Keep the lower fifth visually quiet for a title. No text, captions, arrows, graphics, inset panels or invented evidence.",
+      "route": "treg-veo",
+      "result": {
+        "asset": "febaf9790e9a8218fcb94e19dafd9754b7abe77cb32808f4263152c2fbeb6e02",
+        "model": "replicate.video-gen.veo-3.1-fast",
+        "applied": true,
+        "original": {
+          "headline": "Which end drives the flow?",
+          "kind": "drawing",
+          "parts": [
+            {
+              "size": 28,
+              "color": "ink",
+              "still": true,
+              "kind": "line",
+              "at": [
+                500,
+                485
+              ],
+              "to": [
+                500,
+                80
+              ]
+            },
+            {
+              "size": 12,
+              "color": "ink",
+              "still": true,
+              "kind": "path",
+              "points": [
+                [
+                  500,
+                  180
+                ],
+                [
+                  390,
+                  120
+                ],
+                [
+                  350,
+                  95
+                ]
+              ]
+            },
+            {
+              "size": 12,
+              "color": "ink",
+              "still": true,
+              "kind": "path",
+              "points": [
+                [
+                  500,
+                  150
+                ],
+                [
+                  610,
+                  100
+                ],
+                [
+                  650,
+                  80
+                ]
+              ]
+            },
+            {
+              "size": 5,
+              "color": "soft",
+              "still": true,
+              "kind": "line",
+              "at": [
+                120,
+                490
+              ],
+              "to": [
+                880,
+                490
+              ]
+            },
+            {
+              "size": 36,
+              "kind": "label",
+              "at": [
+                700,
+                190
+              ],
+              "text": "Leaf end"
+            },
+            {
+              "size": 36,
+              "kind": "label",
+              "at": [
+                700,
+                500
+              ],
+              "text": "Root end"
+            }
+          ]
+        },
+        "review": "The massive, deeply furrowed trunk rises from the foreground toward a distant canopy, while surrounding tall trees reinforce the forest-floor perspective and immense height. This makes the opening question palpable without implying a mechanism for water flow.",
+        "compositor": "native"
+      }
+    }
+  },
+  {
+    "say": "On a dry, sunny day with wet soil, the leaf end drives it. Follow the water upward, then look inside a leaf.",
+    "visual": {
+      "headline": "From wet soil to leaf",
+      "kind": "media",
+      "asset": "3b4d083c234567a2594c74f28c01be9b07961e01dd9087ed66b253b5b3083ed5",
+      "fit": "cover",
+      "compositor": "native",
+      "playback": "fit"
+    },
+    "hold": 0,
+    "footage": {
+      "kind": "image",
+      "why": "An intact redwood shoot makes the leaf end recognizable before the film moves inside it.",
+      "prompt": "Create a high-resolution 16:9 scientific museum illustration of an intact coast redwood lateral shoot in a lush late-summer forest, viewed close enough to recognize its short, flat, evergreen needle-like leaflets arranged along the twig. Place the shoot off centre, extending upward from the lower left toward warm sunlight, with the immense softly focused redwood trunk and jade canopy behind it. Show natural amber bark and fresh green foliage; do not depict a broad deciduous leaf. Masterful hand-painted light, crisp pen detail, elegant dimensional depth and cinematic composition. Keep the lower fifth quiet for a title. No text, captions, arrows, writing, inset panels or invented evidence.",
+      "route": "treg-image",
+      "result": {
+        "asset": "3b4d083c234567a2594c74f28c01be9b07961e01dd9087ed66b253b5b3083ed5",
+        "model": "replicate.image-gen.gpt-image-2",
+        "applied": true,
+        "original": {
+          "headline": "From wet soil to leaf",
+          "kind": "drawing",
+          "parts": [
+            {
+              "size": 28,
+              "color": "ink",
+              "still": true,
+              "kind": "line",
+              "at": [
+                500,
+                485
+              ],
+              "to": [
+                500,
+                80
+              ]
+            },
+            {
+              "size": 12,
+              "color": "ink",
+              "still": true,
+              "kind": "path",
+              "points": [
+                [
+                  500,
+                  150
+                ],
+                [
+                  610,
+                  100
+                ],
+                [
+                  650,
+                  80
+                ]
+              ]
+            },
+            {
+              "size": 5,
+              "color": "soft",
+              "still": true,
+              "kind": "line",
+              "at": [
+                120,
+                490
+              ],
+              "to": [
+                880,
+                490
+              ]
+            },
+            {
+              "size": 9,
+              "color": "blue",
+              "kind": "arrow",
+              "at": [
+                500,
+                455
+              ],
+              "to": [
+                500,
+                120
+              ]
+            },
+            {
+              "color": "mint",
+              "fill": 0.3,
+              "kind": "oval",
+              "at": [
+                630,
+                55
+              ],
+              "to": [
+                790,
+                125
+              ]
+            },
+            {
+              "size": 36,
+              "kind": "label",
+              "at": [
+                690,
+                190
+              ],
+              "text": "Leaf"
+            },
+            {
+              "size": 36,
+              "kind": "label",
+              "at": [
+                675,
+                500
+              ],
+              "text": "Wet soil"
+            }
+          ]
+        },
+        "review": "The foreground shoot clearly shows short, flat green needles arranged along intact branching twigs, making the redwood leaf end recognizable. The large trunk and sunlit canopy establish forest context without implying an unseen water-transport mechanism.",
+        "compositor": "native"
+      }
+    }
+  }
+]

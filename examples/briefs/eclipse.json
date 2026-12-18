@@ -1,0 +1,10 @@
+{
+  "topic": "Why doesn't every full moon give us a lunar eclipse?",
+  "background": "I'm thirteen. I'm comfortable with a globe, a flashlight and fractions. I haven't studied orbits or trigonometry.",
+  "goal": "Give me a test I can apply to a new orbit drawing. I should be able to predict which full moon gives an eclipse and to explain why.",
+  "preferences": "Let me make a wrong prediction. Show why the usual flat picture fools me. Introduce a real term only after the picture has made me need it. Plain conversational English. Make every spoken word earn its time.",
+  "notes": "Source: NASA, https://science.nasa.gov/moon/eclipses/ . Lunar eclipses happen only near full Moon. Relative to Earth's orbital plane the Moon's path is tilted by roughly five degrees. Most months it passes north or south of Earth's shadow. Distinguish a tilted orbit from a change in illumination. Label any schematic or exaggeration.",
+  "minutes": 2,
+  "rigor": "intuitive",
+  "lessonCount": 1
+}

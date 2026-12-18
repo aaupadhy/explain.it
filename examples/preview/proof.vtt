@@ -1,0 +1,325 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:02.923
+I’m going to hide most of a graph from you.
+
+00:00:02.923 --> 00:00:04.685
+You can see the cost of your plan,
+
+00:00:04.685 --> 00:00:08.169
+ten dollars, and you can try any change you like inside this little
+
+00:00:08.169 --> 00:00:08.930
+strip.
+
+00:00:09.567 --> 00:00:12.328
+Try a little to the left. Now to the right.
+
+00:00:12.328 --> 00:00:14.229
+Here the price goes up either way.
+
+00:00:14.229 --> 00:00:16.650
+But all I need you to remember is this.
+
+00:00:16.650 --> 00:00:18.951
+Inside the strip you can’t beat ten.
+
+00:00:18.951 --> 00:00:21.672
+Ties are fine. Would you take the deal?
+
+00:00:24.435 --> 00:00:26.482
+Well, if I finish drawing the graph like this,
+
+00:00:26.482 --> 00:00:29.413
+you should. You’ve found the best price there is.
+
+00:00:30.027 --> 00:00:32.591
+But I could just as well finish it like this.
+
+00:00:32.591 --> 00:00:36.376
+Same little dip, same prices everywhere you were allowed to look.
+
+00:00:36.376 --> 00:00:40.622
+And over here, I can offer you the very same job for six dollars.
+
+00:00:42.047 --> 00:00:43.768
+So when somebody tells me,
+
+00:00:43.768 --> 00:00:48.130
+“I checked every nearby plan,” that’s what a local minimum means.
+
+00:00:48.130 --> 00:00:50.972
+I’d still like to know what’s hiding outside the strip.
+
+00:00:51.614 --> 00:00:53.597
+Here’s one extra promise.
+
+00:00:53.597 --> 00:00:55.419
+The cost is convex.
+
+00:00:55.419 --> 00:00:58.965
+Pick any two points on the graph and stretch a string between them.
+
+00:00:58.965 --> 00:01:00.807
+The graph can touch that string,
+
+00:01:00.807 --> 00:01:02.550
+but it can never poke above it.
+
+00:01:02.550 --> 00:01:04.913
+Try that from ten dollars to six.
+
+00:01:05.547 --> 00:01:07.612
+You can spot my cheat right away.
+
+00:01:07.612 --> 00:01:09.676
+This hill sticks up through the string.
+
+00:01:09.676 --> 00:01:12.322
+A convex graph has to fit underneath it.
+
+00:01:12.947 --> 00:01:16.771
+But hold on. All we’ve done is catch one bad drawing.
+
+00:01:16.771 --> 00:01:19.453
+Maybe I can sneak down to six some other way.
+
+00:01:19.453 --> 00:01:23.397
+Let me erase the entire curve and keep just those two prices.
+
+00:01:25.614 --> 00:01:27.996
+Here’s what I love about this picture.
+
+00:01:27.996 --> 00:01:31.800
+A straight line can’t save all of its downhill travel for the end.
+
+00:01:31.800 --> 00:01:33.502
+The instant it leaves ten,
+
+00:01:33.502 --> 00:01:35.163
+it’s already below ten.
+
+00:01:35.840 --> 00:01:39.666
+In this drawing, your strip reaches a fifth of the way across.
+
+00:01:39.666 --> 00:01:41.668
+I’ll stop halfway to that edge.
+
+00:01:41.668 --> 00:01:45.293
+That’s a tenth of the trip. How much of the four dollar discount has
+
+00:01:45.293 --> 00:01:46.655
+the string given me?
+
+00:01:49.820 --> 00:01:54.323
+Forty cents. So the string is at nine dollars and sixty cents.
+
+00:01:54.323 --> 00:01:56.604
+What we don’t know is the actual price.
+
+00:01:56.604 --> 00:01:59.105
+I want you to try to put a dot where it could go.
+
+00:02:01.367 --> 00:02:03.691
+If I put it down here, under the string,
+
+00:02:03.691 --> 00:02:05.634
+I’ve broken your local test.
+
+00:02:05.634 --> 00:02:09.220
+You checked this whole strip. The dot has to be at least as high as
+
+00:02:09.220 --> 00:02:10.022
+ten.
+
+00:02:10.687 --> 00:02:12.510
+All right, move it up to ten.
+
+00:02:12.510 --> 00:02:14.253
+Now it’s poking through the string.
+
+00:02:14.253 --> 00:02:16.197
+There’s literally nowhere to put it.
+
+00:02:18.074 --> 00:02:20.095
+Now, if you’re thinking, “Wait.
+
+00:02:20.095 --> 00:02:23.497
+Who said I could look a tenth of the way over?” That’s exactly the
+
+00:02:23.497 --> 00:02:26.838
+question. Let’s make your strip ten times narrower.
+
+00:02:27.500 --> 00:02:29.542
+I’ll go one hundredth of the way.
+
+00:02:29.542 --> 00:02:33.645
+Let’s magnify both directions by ten so we can see the gap.
+
+00:02:33.645 --> 00:02:35.927
+This time it’s just four cents.
+
+00:02:35.927 --> 00:02:39.149
+But the price still has to be at least ten and at most nine
+
+00:02:39.149 --> 00:02:40.330
+ninety-six.
+
+00:02:40.987 --> 00:02:43.169
+Make the strip as narrow as you like.
+
+00:02:43.169 --> 00:02:44.870
+I’ll pick a positive fraction,
+
+00:02:44.870 --> 00:02:47.432
+t, small enough to land inside.
+
+00:02:47.432 --> 00:02:49.854
+The discount is four times t.
+
+00:02:49.854 --> 00:02:52.897
+It can be too small to see, but it can’t be zero.
+
+00:02:54.854 --> 00:02:57.075
+We did quietly assume one thing.
+
+00:02:57.075 --> 00:02:59.656
+I kept offering you a fraction of a trip.
+
+00:02:59.656 --> 00:03:02.357
+What if you have to book all the work with one supplier,
+
+00:03:02.357 --> 00:03:04.038
+or all of it with the other?
+
+00:03:04.701 --> 00:03:07.906
+Then this spot in between isn’t a plan you can buy.
+
+00:03:07.906 --> 00:03:11.131
+I can charge you ten, my rival can charge six,
+
+00:03:11.131 --> 00:03:13.755
+and there’s no nearby deal to expose me.
+
+00:03:14.460 --> 00:03:16.683
+Now suppose you can split the order.
+
+00:03:16.683 --> 00:03:20.687
+The first plan takes two hours on one machine and one on the other.
+
+00:03:20.687 --> 00:03:22.649
+The second takes eight and three.
+
+00:03:22.649 --> 00:03:25.432
+To do half the job each way, halve both schedules,
+
+00:03:25.432 --> 00:03:28.555
+then add. You get five hours and two.
+
+00:03:29.200 --> 00:03:32.763
+That midpoint is a real option if you can scale those schedules
+
+00:03:32.763 --> 00:03:36.726
+freely. When every pair of allowed plans comes with the whole segment
+
+00:03:36.726 --> 00:03:39.528
+between them, the set is convex.
+
+00:03:39.528 --> 00:03:42.130
+That’s the promise that our little step exists.
+
+00:03:42.747 --> 00:03:45.208
+Call your plan x, the cheaper one y,
+
+00:03:45.208 --> 00:03:49.129
+and the mix z. Walk a fraction t of the full distance.
+
+00:03:49.129 --> 00:03:51.770
+To stay inside a circle of radius r,
+
+00:03:51.770 --> 00:03:55.251
+just choose t smaller than the radius divided by the length of the
+
+00:03:55.251 --> 00:03:55.972
+trip.
+
+00:03:56.634 --> 00:03:58.675
+Here are the two pictures together.
+
+00:03:58.675 --> 00:04:01.298
+A plan on the left, a price on the right.
+
+00:04:01.298 --> 00:04:03.079
+Start with your local test.
+
+00:04:03.079 --> 00:04:05.982
+The price at x can’t exceed the price at z.
+
+00:04:05.982 --> 00:04:07.863
+That was our ten dollar floor.
+
+00:04:08.560 --> 00:04:10.382
+Now use the second promise,
+
+00:04:10.382 --> 00:04:14.647
+the one about prices. The cost at z can’t exceed the height of the
+
+00:04:14.647 --> 00:04:18.571
+string. And the string averages the two prices using exactly the
+
+00:04:18.571 --> 00:04:22.155
+fraction we walked. That was our nine sixty ceiling.
+
+00:04:22.780 --> 00:04:24.522
+So how much do we save?
+
+00:04:24.522 --> 00:04:26.764
+Take the difference between the two prices,
+
+00:04:26.764 --> 00:04:31.267
+multiply by t, and subtract that discount from the starting price.
+
+00:04:31.267 --> 00:04:34.630
+That’s our forty cents, written for any pair of prices.
+
+00:04:35.227 --> 00:04:37.052
+The discount is positive.
+
+00:04:37.052 --> 00:04:39.339
+So read this from one end to the other.
+
+00:04:39.339 --> 00:04:42.247
+Your starting price is strictly less than itself.
+
+00:04:44.200 --> 00:04:47.043
+The only thing I made up was the cheaper rival.
+
+00:04:47.043 --> 00:04:51.126
+It can’t exist. On a convex set with a convex cost,
+
+00:04:51.126 --> 00:04:53.168
+every local minimum is global.
+
+00:04:53.168 --> 00:04:55.330
+And we never had to take a derivative.
+
+00:04:55.927 --> 00:04:59.631
+Here’s something to try. Suppose two different plans tie for the best
+
+00:04:59.631 --> 00:05:02.293
+price. Stretch your string between them.
+
+00:05:02.293 --> 00:05:05.497
+Could the curve dip below it? Could it rise above it?
+
+00:05:09.134 --> 00:05:11.795
+It can’t dip. You’d have found a better price.
+
+00:05:11.795 --> 00:05:14.778
+And it can’t rise. You’d break convexity.
+
+00:05:14.778 --> 00:05:19.121
+So every plan along that entire segment ties for the best price.
+
+00:05:19.121 --> 00:05:22.763
+A whole line of answers, all certified by the same string.

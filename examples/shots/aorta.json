@@ -1,0 +1,23 @@
+{
+  "scene": "cardiac",
+  "context": "dim",
+  "parts": [
+    {
+      "id": "aorta",
+      "color": "#ff7949"
+    }
+  ],
+  "camera": [
+    {
+      "at": 0,
+      "yaw": 28,
+      "pitch": 10,
+      "width": 8.05,
+      "target": [
+        0.04,
+        -0.15,
+        0.08
+      ]
+    }
+  ]
+}

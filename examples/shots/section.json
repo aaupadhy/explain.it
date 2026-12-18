@@ -1,0 +1,59 @@
+{
+  "scene": "cardiac",
+  "duration": 10,
+  "camera": [
+    {
+      "at": 0,
+      "yaw": 6,
+      "pitch": 8,
+      "width": 7.72,
+      "target": [
+        0.025,
+        -0.2,
+        0.045
+      ]
+    },
+    {
+      "at": 1,
+      "yaw": 22,
+      "pitch": 10,
+      "width": 5.9,
+      "target": [
+        0.02,
+        -0.18,
+        -0.365
+      ]
+    }
+  ],
+  "cut": {
+    "axis": "y",
+    "keep": "above",
+    "from": -1.22,
+    "to": -0.475,
+    "start": 0.12,
+    "end": 0.72
+  },
+  "labels": [
+    {
+      "text": "Pulmonary valve",
+      "part": "pulmonary-valve",
+      "side": "right",
+      "y": 0.27,
+      "color": "#ffdfa1",
+      "start": 0.65
+    },
+    {
+      "text": "Tendinous cords",
+      "part": "tricuspid",
+      "side": "left",
+      "y": 0.67,
+      "color": "#ffdfa1",
+      "start": 0.75,
+      "point": [
+        -0.07,
+        0.1,
+        0.24
+      ]
+    }
+  ]
+}

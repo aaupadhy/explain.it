@@ -1,0 +1,40 @@
+{
+  "scene": "thorax",
+  "camera": [
+    {
+      "at": 0,
+      "yaw": -8,
+      "pitch": 5,
+      "width": 12.8,
+      "target": [
+        -0.45,
+        0.5,
+        0.15
+      ]
+    },
+    {
+      "at": 1,
+      "yaw": 14,
+      "pitch": 7,
+      "width": 12.7,
+      "target": [
+        -0.45,
+        0.42,
+        0.1
+      ]
+    }
+  ],
+  "cut": {
+    "parts": [
+      "left-lung",
+      "right-lung"
+    ],
+    "axis": "y",
+    "keep": "above",
+    "from": -1.66,
+    "to": 2.15,
+    "start": 0.16,
+    "end": 0.9
+  },
+  "duration": 8.8
+}

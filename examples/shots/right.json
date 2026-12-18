@@ -1,0 +1,119 @@
+{
+  "scene": "chambers",
+  "duration": 8,
+  "context": "isolate",
+  "parts": [
+    {
+      "id": "right-atrium",
+      "color": "#73adc5",
+      "keys": [
+        {
+          "at": 0.16,
+          "position": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "at": 0.79,
+          "position": [
+            -0.88,
+            0,
+            0.37
+          ]
+        }
+      ]
+    },
+    {
+      "id": "right-ventricle",
+      "color": "#2d669a",
+      "keys": [
+        {
+          "at": 0.16,
+          "position": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "at": 0.79,
+          "position": [
+            0.7,
+            0,
+            -0.05
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tricuspid",
+      "color": "#ebbd5d",
+      "keys": [
+        {
+          "at": 0.16,
+          "position": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "at": 0.79,
+          "position": [
+            0,
+            -0.14,
+            0.06
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pulmonary",
+      "color": "#a7ddbd",
+      "keys": [
+        {
+          "at": 0.16,
+          "position": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "at": 0.79,
+          "position": [
+            0.48,
+            0,
+            0.49
+          ]
+        }
+      ]
+    }
+  ],
+  "camera": [
+    {
+      "at": 0,
+      "yaw": -16,
+      "pitch": 11,
+      "target": [
+        -0.22,
+        -0.2,
+        0.08
+      ],
+      "width": 6.2
+    },
+    {
+      "at": 1,
+      "yaw": 3,
+      "pitch": 6,
+      "target": [
+        -0.405,
+        -0.14,
+        0.07
+      ],
+      "width": 8.7
+    }
+  ]
+}
