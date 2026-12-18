@@ -102,7 +102,8 @@ const outputs = [
     payoff: 'Count',
   },
   { paragraphs, check },
-  { paragraphs, check },
+  // An overlong alternate and both retries must leave the valid script intact.
+  ...Array(3).fill({ paragraphs: Array(7).fill(paragraphs[0]), check }),
   { choice: 'A', listener: 'Three each', repairs: [] },
   {
     crux: 'Equal groups',
@@ -240,19 +241,21 @@ test('an unattended run repairs a delivered picture, screens again and commits o
   assert.ok(!calls[2].prompt.includes(design.transfer))
   assert.ok(!calls[2].prompt.includes(design.question))
   assert.ok(calls[3].prompt.includes(design.experiment))
-  assert.ok(calls.slice(3, 27).every((c) => !c.prompt.includes('Hidden exam')))
+  assert.ok(calls.slice(3, 29).every((c) => !c.prompt.includes('Hidden exam')))
   assert.ok(calls.every((c) => !c.prompt.includes('Sealed reference')))
   assert.deepEqual(
     receipt.unseenTest.items.map((i) => i.status),
     ['non-diagnostic-pretest', 'evidence'],
   )
-  assert.ok(!calls[9].prompt.includes(check.answer))
-  assert.equal(calls[17].images, 3)
-  assert.equal(calls[19].images, 1)
-  assert.equal(calls[20].images, 1)
-  assert.equal(calls[23].images, 3)
+  assert.ok(!calls[11].prompt.includes(check.answer))
+  assert.equal(calls[19].images, 3)
+  assert.equal(calls[21].images, 1)
+  assert.equal(calls[22].images, 1)
+  assert.equal(calls[25].images, 3)
   assert.equal(receipt.status, 'limited-review')
-  assert.equal(receipt.reviewLimits.length, 3)
+  assert.equal(receipt.reviewLimits.length, 4)
+  assert.ok(receipt.reviewLimits.some((limit) => limit.includes('one valid script')))
+  assert.ok(!JSON.parse(calls[8].prompt).B)
   assert.ok(receipt.reviewLimits.includes('The writer and reviewer used the same model.'))
   assert.ok(receipt.reviewLimits.includes('No calibration is available for this reviewer.'))
   assert.ok(receipt.reviewLimits.includes('The spoken audio was not checked in every lesson.'))
@@ -289,6 +292,7 @@ test('an unattended run repairs a delivered picture, screens again and commits o
   assert.match(page, /Limited review/)
   const report = await readFile(join(folder, 'review.html'), 'utf8')
   assert.match(report, /Limited review/)
+  assert.match(report, /one valid script/)
   assert.ok(
     report.includes('Kept the revision') && report.includes('Soundtrack not independently transcribed'),
   )

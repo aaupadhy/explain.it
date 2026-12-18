@@ -49,7 +49,9 @@ const comparison = {
   background:
     'I can divide whole numbers. I am trying to separate changing the total from changing the number of people.',
 }
-const protocol = 7
+// The cold judge now scopes related lines and checks the exercise explicitly.
+// Keep the probes blind and unchanged, invalidate scores from the earlier prompt.
+const protocol = 8
 const pathExample = {
   target: {
     title: 'Distance from a second origin',

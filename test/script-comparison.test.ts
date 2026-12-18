@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { Brief } from '../shared/schema.ts'
 import { recordScript } from '../server/spoken.ts'
-import type { Writer } from '../server/writer.ts'
+import { DraftValidationError, type Writer } from '../server/writer.ts'
 
 const paragraph = Array(30).fill('pear').join(' ')
 const first = {
@@ -79,4 +79,92 @@ test('identical answers need one decision even when the reader votes for the sec
   const result = await recordScript(writer, context, {}, true)
   assert.deepEqual(result, first)
   assert.equal(outputs.length, 0)
+})
+
+const context = {
+  brief: Brief.parse({ topic: 'Sharing', lessonCount: 1, minutes: 1 }),
+  syllabus: {
+    title: 'Sharing',
+    summary: 'Share pears',
+    thread: 'Giving',
+    lessons: [{ title: 'Pears', objective: 'Share fairly' }],
+  },
+  lesson: 1,
+  previous: null,
+  readingTitles: [],
+} satisfies Parameters<typeof recordScript>[1]
+const tooLong = { ...first, paragraphs: Array(5).fill(Array(35).fill('pear').join(' ')) }
+
+function fake(outputs: unknown[]) {
+  const calls: { system: string; prompt: string }[] = []
+  const reports: string[] = []
+  const writer: Writer = {
+    model: { provider: 'compatible' },
+    report: (message) => {
+      reports.push(message)
+    },
+    request: async (request) => {
+      calls.push(request)
+      const output = outputs.shift()
+      if (output instanceof Error) throw output
+      assert.notEqual(output, undefined, 'unexpected provider request')
+      return JSON.stringify(output)
+    },
+  }
+  return { writer, calls, reports }
+}
+
+for (const validFirst of [true, false]) {
+  test(`reviews the surviving ${validFirst ? 'first' : 'second'} take independently`, async () => {
+    const outputs = validFirst
+      ? [first, tooLong, tooLong, tooLong, vote('A')]
+      : [tooLong, tooLong, tooLong, second, vote('A')]
+    const { writer, calls, reports } = fake(outputs)
+    const result = await recordScript(writer, context, {}, true)
+    assert.deepEqual(result, validFirst ? first : second)
+    assert.equal(outputs.length, 0)
+    assert.equal(calls.length, 5)
+    const review = calls[4].prompt
+    assert.ok(review.includes(validFirst ? 'First question?' : 'Second question?'))
+    assert.ok(!review.includes('SECRET'))
+    assert.ok(!review.includes(validFirst ? 'Second question?' : 'First question?'))
+    const payload = JSON.parse(review)
+    assert.ok(payload.A)
+    assert.equal(payload.B, undefined)
+    assert.ok(reports.some((message) => message.includes('one valid script')))
+    const retry = calls[validFirst ? 2 : 1].prompt
+    for (const count of ['87', '172', '175']) assert.ok(retry.includes(count), retry)
+  })
+}
+
+test('fails when neither take validates', async () => {
+  const { writer, calls } = fake(Array(6).fill(tooLong))
+  await assert.rejects(recordScript(writer, context, {}, true), DraftValidationError)
+  assert.equal(calls.length, 6)
+})
+
+test('propagates provider errors instead of treating them as an invalid take', async () => {
+  const failure = new Error('provider unavailable')
+  const { writer } = fake([first, failure])
+  await assert.rejects(recordScript(writer, context, {}, true), (error) => error === failure)
+})
+
+test('propagates an abort during the alternate request', async () => {
+  const abort = new DOMException('cancelled', 'AbortError')
+  const { writer } = fake([first, abort])
+  await assert.rejects(recordScript(writer, context, {}, true), (error) => error === abort)
+})
+
+test('skips the alternative when second read is disabled', async () => {
+  const { writer, calls } = fake([first])
+  assert.deepEqual(await recordScript(writer, context, {}, false), first)
+  assert.equal(calls.length, 1)
+})
+
+test('fails if a requested revision exhausts validation', async () => {
+  const repair = { passage: 'pear', problem: 'unclear', needed: 'explain' }
+  const { writer, calls } = fake([first, first, vote('A', [repair]), tooLong, tooLong, tooLong])
+  await assert.rejects(recordScript(writer, context, {}, true), DraftValidationError)
+  assert.equal(calls.length, 6)
+  assert.ok(calls[3].prompt.includes('unclear'))
 })

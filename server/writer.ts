@@ -23,6 +23,7 @@ export type Writer = {
   signal?: AbortSignal
   request?: typeof complete
   report?: Reporter
+  reviewLimit?: (message: string) => void
   images?: Buffer[]
   functions?: FunctionTool[]
 }

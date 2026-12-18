@@ -106,7 +106,7 @@ test('calibration independently evaluates transcript and actual frame reviewer',
   assert.equal(result.readiness.transcript, 'passed')
   assert.equal(result.readiness.vision, 'passed')
   assert.equal(result.probes.length, 10)
-  assert.equal(result.protocol, 7)
+  assert.equal(result.protocol, 8)
   assert.equal(result.probes.find((p) => p.id === 'earlier-origin-correct')?.status, 'passed')
   assert.equal(
     result.probes.find((p) => p.id === 'earlier-origin-swapped')?.diagnosis?.observed,

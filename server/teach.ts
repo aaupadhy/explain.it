@@ -247,7 +247,20 @@ export async function teach(prod: Production, writer: Writer, opt: Options) {
       const bankFile = join(folder, 'unseen-test.json')
       await save(bankFile, bank)
       const bankSha256 = await hash(bankFile)
-      const story = await writeStory(prod, outline, w, true, designs.lessons)
+      const reviewLimits: string[] = []
+      const story = await writeStory(
+        prod,
+        outline,
+        {
+          ...w,
+          reviewLimit(message) {
+            reviewLimits.push(message)
+            w.reviewLimit?.(message)
+          },
+        },
+        true,
+        designs.lessons,
+      )
       const draft = await directCourse(story, w, direction)
       await save(join(folder, 'first-cut.json'), draft)
       const quote = speechQuote(draft)
@@ -306,7 +319,6 @@ export async function teach(prod: Production, writer: Writer, opt: Options) {
       const sameModel =
         reviewer.provider === writer.model.provider &&
         selectedModel(reviewer) === selectedModel(writer.model)
-      const reviewLimits: string[] = []
       if (sameModel) reviewLimits.push('The writer and reviewer used the same model.')
       if (!calibration) reviewLimits.push('No calibration is available for this reviewer.')
       if (calibrationFailed) reviewLimits.push('The reviewer failed one or more controls.')
