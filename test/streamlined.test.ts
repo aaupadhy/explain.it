@@ -1,6 +1,6 @@
 import { test, type TestContext } from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdtemp, readFile, rm, writeFile, stat } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, rm, writeFile, stat } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { Brief, defaultVoice } from '../shared/schema.ts'
@@ -40,7 +40,7 @@ const critic = {
   unresolved: [],
 }
 
-async function environment(t: TestContext) {
+async function environment(t: TestContext, voice = defaultVoice) {
   const original = { ...process.env }
   const home = await mkdtemp(join(tmpdir(), 'small-course-'))
   t.after(async () => {
@@ -69,7 +69,7 @@ async function environment(t: TestContext) {
     teachSimple(
       {
         brief: Brief.parse({ topic: 'Measure a table', lessonCount: 2, minutes: 4 }),
-        voice: defaultVoice,
+        voice,
         palette: 'midnight',
         engine: 'native',
         sources: [],
@@ -162,4 +162,92 @@ test('missing and unresolved critiques remain explicit even when all movies rend
   assert.equal(result.playlist.length, 2)
   assert.ok(result.reviewLimits.some((line) => line.includes('unit choice')))
   assert.ok(result.reviewLimits.some((line) => line.includes('No valid critique')))
+})
+
+const complete: NonNullable<Writer['request']> = async (r) => {
+  const { lesson, cues } = JSON.parse(r.prompt.split('\n').at(-1)!)
+  if (!lesson) return JSON.stringify(plan)
+  return JSON.stringify(
+    !cues
+      ? draft(lesson)
+      : lesson === 1
+        ? critic
+        : { explanation: 'Checked', edits: [], unresolved: [] },
+  )
+}
+
+test('a reporting failure preserves finished movies without adding a duplicate to the library', async (t) => {
+  const { folder, run } = await environment(t)
+  await assert.rejects(
+    run(async (r) => {
+      if (!JSON.parse(r.prompt.split('\n').at(-1)!).lesson) await mkdir(join(folder, 'review.html'))
+      return complete(r)
+    }),
+    /EISDIR|ENOTDIR|EEXIST|EPERM/,
+  )
+  assert.ok((await stat(join(folder, 'lesson-02.mp4'))).size > 0)
+  assert.equal((await cards()).length, 0)
+})
+
+test('cloud narration checks the entire revised script before reserving any speech', async (t) => {
+  const { folder, run } = await environment(t, { ...defaultVoice, provider: 'elevenlabs' })
+  await assert.rejects(run(complete), /script exceeds the approved speech allowance/)
+  const quote = await json<{ cloudCharacters: number }>(join(folder, 'speech-quote.json'))
+  assert.equal(quote.cloudCharacters, first.say.length + second.say.length)
+  assert.equal((await cards()).length, 0)
+})
+test('the voice gets spoken words while the board retains leading zeros', async () => {
+  const { writeScript } = await import('../server/lesson-script.ts')
+  const prompts: string[] = []
+  const script = await writeScript(
+    {
+      model: { provider: 'compatible' },
+      request: async ({ prompt }) => {
+        prompts.push(prompt)
+        const say =
+          prompts.length === 1
+            ? 'The locker code is 0047.'
+            : 'The locker code is zero, zero, four, seven.'
+        return JSON.stringify({
+          sections: [
+            {
+              title: 'Lockers',
+              cues: [
+                {
+                  say,
+                  board: { headline: 'Code', rows: [{ label: 'Locker', cells: ['0', '0', '4', '7'] }] },
+                },
+              ],
+            },
+          ],
+          check: draft(1).check,
+        })
+      },
+    },
+    Brief.parse({ topic: 'Lockers' }),
+    plan,
+    0,
+  )
+  assert.equal(prompts.length, 2)
+  assert.ok(prompts[1].includes('Write every digit in say as spoken words'))
+  assert.equal(script.sections[0].cues[0].say, 'The locker code is zero, zero, four, seven.')
+  assert.deepEqual(script.sections[0].cues[0].board?.rows[0].cells, ['0', '0', '4', '7'])
+})
+test('a failed receipt write identifies the saved course so an agent can recover it', async (t) => {
+  const { folder, run } = await environment(t)
+  let message = ''
+  await assert.rejects(
+    run(async (r) => {
+      if (!JSON.parse(r.prompt.split('\n').at(-1)!).lesson) await mkdir(join(folder, 'manifest.json'))
+      return complete(r)
+    }),
+    (e: Error) => {
+      message = e.message
+      return message.includes('Could not write manifest.json')
+    },
+  )
+  const saved = await cards()
+  assert.equal(saved.length, 1)
+  assert.ok(message.includes('#/watch/' + saved[0].id))
+  assert.ok((await stat(join(folder, 'index.html'))).size > 0)
 })

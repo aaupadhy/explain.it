@@ -2,12 +2,13 @@ import { mkdir } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { randomUUID } from 'node:crypto'
 import { audit } from '../engine/audit.ts'
+import { speechQuote } from '../engine/passage.ts'
 import { ready } from '../engine/ffmpeg.ts'
 import { atomic, save } from '../engine/files.ts'
 import { Course, type Lesson } from '../shared/schema.ts'
 import type { Edition } from '../shared/contracts.ts'
 import { productionRun } from './checkpoints.ts'
-import { page, escapeHtml, seq, type ReviewStatus } from './export.ts'
+import { page, escapeHtml, seq, reviewHeading, type ReviewStatus } from './export.ts'
 import { finishRevision, prepareRevision } from './library.ts'
 import { outlineCourse, writeScript, critiqueScript, applyCritique, toLesson } from './lesson-script.ts'
 import { exportEvidence } from './screening-evidence.ts'
@@ -48,7 +49,7 @@ export async function teachSimple(prod: Production, writer: Writer, opt: Options
           lessons,
         })
       let tail = Promise.resolve()
-      const make = async (index: number) => {
+      const write = async (index: number) => {
         const stem = seq(index)
         const file = (suffix: string) => join(folder, stem + '-' + suffix + '.json')
         w.report?.('Writing ' + stem, index, plan.lessons.length)
@@ -60,7 +61,7 @@ export async function teachSimple(prod: Production, writer: Writer, opt: Options
         try {
           review = await critiqueScript(w, brief, plan, index, draft)
           script = applyCritique(draft, review)
-        } catch (error) {
+        } catch {
           w.signal?.throwIfAborted()
           w.report?.(stem + ' critic unavailable. Saving a flagged draft.', index, plan.lessons.length)
         }
@@ -69,33 +70,52 @@ export async function teachSimple(prod: Production, writer: Writer, opt: Options
         ]
         await save(file('critique'), review ?? { unresolved })
         await save(file('script'), script)
-        const lesson = toLesson(plan, index, script)
+        return { lesson: toLesson(plan, index, script), unresolved, edits: review?.edits.length ?? 0 }
+      }
+      type Reviewed = Awaited<ReturnType<typeof write>>
+      const enqueue = (checked: Reviewed, index: number) => {
         const task = tail.then(async () => {
           w.signal?.throwIfAborted()
-          const { candidate } = await prepareRevision(courseFor([lesson]), render)
+          const { candidate } = await prepareRevision(courseFor([checked.lesson]), render)
           const item = await deliverLesson(candidate, 0, folder, false, w.signal, index)
-          w.report?.('Saved ' + stem + '.mp4', index + 1, plan.lessons.length)
+          w.report?.('Saved ' + seq(index) + '.mp4', index + 1, plan.lessons.length)
           return {
+            ...checked,
             lesson: candidate.course.lessons[0],
-            media: candidate.media[lesson.id],
+            media: candidate.media[checked.lesson.id],
             item,
-            unresolved,
-            edits: review?.edits.length ?? 0,
           }
         })
+        // A failed render must not cancel another completed lesson.
         tail = task.then(
           () => {},
           () => {},
         )
         return task
       }
-      const films: Awaited<ReturnType<typeof make>>[] = []
+      const scripts: Reviewed[] = []
+      const films: Awaited<ReturnType<typeof enqueue>>[] = []
       for (let i = 0; i < plan.lessons.length; i += 3) {
-        const batch = await Promise.allSettled(plan.lessons.slice(i, i + 3).map((_, j) => make(i + j)))
-        for (const entry of batch) {
-          if (entry.status === 'rejected') throw entry.reason
-          films.push(entry.value)
-        }
+        const batch = await Promise.allSettled(
+          plan.lessons.slice(i, i + 3).map(async (_, j) => {
+            const index = i + j
+            const checked = await write(index)
+            scripts[index] = checked
+            if (voice.provider === 'kokoro') films[index] = await enqueue(checked, index)
+          }),
+        )
+        for (const entry of batch) if (entry.status === 'rejected') throw entry.reason
+      }
+      // Paid voices must fit the total approved allowance before the first
+      // request. The speech adapter also enforces the limit on each call.
+      if (voice.provider !== 'kokoro') {
+        const quote = speechQuote(courseFor(scripts.map((s) => s.lesson)))
+        await save(join(folder, 'speech-quote.json'), quote)
+        if (quote.cloudCharacters > allowance)
+          throw Error(
+            'The script exceeds the approved speech allowance. Review speech-quote.json. No narration was purchased.',
+          )
+        for (const [i, checked] of scripts.entries()) films[i] = await enqueue(checked, i)
       }
       const course = courseFor(films.map((f) => f.lesson))
       const candidate: Edition = {
@@ -125,31 +145,6 @@ export async function teachSimple(prod: Production, writer: Writer, opt: Options
       if (layout.findings.length) problems.push('Inspect layout.json for possible overlaps.')
       reviewLimits.push(...problems)
       const status: ReviewStatus = problems.length ? 'needs-review' : 'limited-review'
-      w.signal?.throwIfAborted()
-      const result = await finishRevision({ candidate, changed: course.lessons.map((l) => l.id) })
-      const receipt = {
-        status,
-        reviewLimits,
-        courseId: result.id,
-        edition: result.active.id,
-        watch: studioAddress().url + '#/watch/' + result.id,
-        started,
-        completed: new Date().toISOString(),
-        author: modelInfo(writer.model),
-        reviewer: modelInfo(writer.reviewer ?? writer.model),
-        quality: render.quality,
-        voice,
-        cloudCharactersReserved: allowance - (render.speech?.remaining ?? 0),
-        sourceSha256: await hash(join(folder, 'course.json')),
-        playlist,
-        layoutFindings: layout.findings.length,
-        corrections: films.map((f) => ({
-          lesson: f.lesson.id,
-          edits: f.edits,
-          unresolved: f.unresolved,
-        })),
-      }
-      await save(join(folder, 'manifest.json'), receipt)
       await atomic(
         join(folder, 'review.html'),
         '<!doctype html><meta charset="utf-8"><title>Script review</title><h1>' +
@@ -169,7 +164,44 @@ export async function teachSimple(prod: Production, writer: Writer, opt: Options
             )
             .join(''),
       )
-      await atomic(join(folder, 'index.html'), page(result.active, status))
+      await atomic(join(folder, 'index.html'), page(candidate, status))
+      const sourceSha256 = await hash(join(folder, 'course.json'))
+      const watchBase = studioAddress().url + '#/watch/'
+      candidate.label = reviewHeading[status]
+      w.signal?.throwIfAborted()
+      const result = await finishRevision({ candidate, changed: course.lessons.map((l) => l.id) })
+      const receipt = {
+        status,
+        reviewLimits,
+        courseId: result.id,
+        edition: result.active.id,
+        watch: watchBase + result.id,
+        started,
+        completed: new Date().toISOString(),
+        author: modelInfo(writer.model),
+        reviewer: modelInfo(writer.reviewer ?? writer.model),
+        quality: render.quality,
+        voice,
+        cloudCharactersReserved: allowance - (render.speech?.remaining ?? 0),
+        sourceSha256,
+        playlist,
+        layoutFindings: layout.findings.length,
+        corrections: films.map((f) => ({
+          lesson: f.lesson.id,
+          edits: f.edits,
+          unresolved: f.unresolved,
+        })),
+      }
+      try {
+        await save(join(folder, 'manifest.json'), receipt)
+      } catch (cause) {
+        throw new Error(
+          'Course saved at ' +
+            receipt.watch +
+            '. Could not write manifest.json. Open the saved course instead of running it again.',
+          { cause },
+        )
+      }
       return receipt
     },
   )

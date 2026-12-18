@@ -25,7 +25,17 @@ const plan = Outline.extend({
 type Plan = z.infer<typeof plan>
 const cue = z
   .strictObject({
-    say: z.string().trim().min(1).max(360),
+    // The narrator only receives spoken words. Let the author decide how each
+    // quantity, identifier or symbol sequence is read in the learner's language.
+    say: z
+      .string()
+      .trim()
+      .min(1)
+      .max(360)
+      .refine(
+        (line) => !/\p{Decimal_Number}/u.test(line),
+        'Write every digit in say as spoken words, including labels. Preserve digits in the visual.',
+      ),
     board: Board.optional(),
     visual: Visual.refine(
       (v) =>
@@ -85,6 +95,8 @@ export async function outlineCourse(w: Writer, brief: Brief, sources: Reference[
 }
 
 const format = [
+  'A voice will read say verbatim. In EVERY say field, use only spoken words. ZERO numeric digits, even in labels and ordinals. Write quantities in words. For a short sequence, say each symbol separately in words with commas, preserving leading zeros and order. Read subscripts and labels as separate words. Keep numerals and symbolic notation on screen, where they belong. Match every spoken value to the visible one.',
+  'All content on the board appears immediately. Every time you ask the viewer a question, let them try it with only the inputs visible. A neutral headline must hide the answer too. Reveal the result in the NEXT cue. Do not pose rhetorical questions while showing the answer. Highlight exactly the items being discussed. Avoid showing later conclusions as footnotes.',
   'A cue is {"say":"one conversational paragraph, maximum 360 characters","board":{"headline":"short curiosity or observation ≤62 characters","indexed":true,"rows":[{"label":"short label ≤24 characters","cells":["a","b","c"],"focus":[2],"color":"gold"}],"note":"optional takeaway ≤90 characters"},"hold":0}. Each board is a complete snapshot. It appears as you start speaking. The compiler animates changes and highlights.',
   'Use 1–4 rows. Each row has 1–12 string cells, each 1–10 characters. For sequences use one cell per symbol, including leading zeros, with aligned positions across rows. indexed:true draws column numbers 1 through N from the LEFT. Set false for non-indexed comparisons. Optional focus lists one-based indices within that row to illuminate. Keep explicit selected positions aligned to the words. Optional colors are mint, gold, coral, blue or violet. Keep labels and colors stable. A board should show the actual objects and their changing values. Never put a sentence in the cells. Use plain text, no TeX, in boards.',
   'When a different image makes the argument clearer, replace the board key with a visual key. Allowed alternatives include {"kind":"bars","headline":"...","items":[{"label":"A","value":3},{"label":"B","value":5}]}, {"kind":"flow","headline":"...","items":["...","..."]} or {"kind":"equation","headline":"...","lines":["short TeX"]}. Choose one representation per cue. Use the same visual system across an experiment.',
