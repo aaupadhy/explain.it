@@ -10,7 +10,7 @@ const costs = await scene(
   0,
   [
     [
-      'You and I each run a little machine. Over six days, we both deliver eighteen litres. And somehow I’ve paid a penalty every single day, while you haven’t paid a cent.',
+      'How can you make as much as I do and pay a smaller bill? You and I run identical machines. Over six days, we each deliver eighteen litres. Yet I pay four dollars a day and you pay nothing. Finding the cheapest way to fill that order is an optimization problem. What did you do differently?',
       'Same amount. Different bill.',
     ],
     [
@@ -78,7 +78,7 @@ const shots = await scene('chord', 'What the line is measuring', 'bills', graph,
     'Let the mix change',
   ],
   [
-    'Give me any two settings, a and b, and any fraction you like. If your bill down on the curve never comes out higher than my average bill on the straight line, we call the cost function convex.',
+    'Call the two settings a and b. Here they’re one and four. Our fraction t is one third. So the average setting is two thirds of one, plus one third of four. That’s two. The straight line averages the bills with those same weights. When the curve never rises above the line, for any two settings and any mix, we call the cost convex.',
     'A visual definition of convexity',
   ],
   [
@@ -97,6 +97,7 @@ const why = await scene(
     right: ['g(b)=0', 'soft'],
     product: ['g(x)=(x-a)(b-x)', 'gold'],
     negative: ['g(x)=-(x-a)(x-b)', 'gold'],
+    roots: ['g(x)=c(x-a)(x-b)', 'ink'],
   },
   0,
   [
@@ -114,20 +115,20 @@ const why = await scene(
       'The two zeros are free',
     ],
     [
-      'The saving is a line minus our squared error. A straight line has no squared term, so the highest power that survives is negative x squared.',
+      'Call the setting x. The saving is the chord height minus the squared error. A line has no squared term. So the saving is a quadratic whose leading term is negative x squared.',
       'What kind of curve can this be?',
     ],
     [
-      'That tells us the entire formula. A quadratic with those two zeros has to have these two factors. And the minus sign out front gives us the negative x squared.',
+      'We already know the saving is zero at a and b. So its factors are x minus a and x minus b. Their product begins with positive x squared; put a minus in front to match our negative x squared.',
       'Rebuild the quadratic from its zeros',
     ],
     [
-      'Tuck that minus into the second factor. Look what’s happened. One factor is the distance from the left end. The other is the distance to the right end. Multiply two distances and what do you get?',
+      'Tuck the minus sign into the second factor. Between a and b, the first factor is the distance from the left end. The second is the distance to the right end. What can you say about the sign of their product?',
       'The gap is a product of lengths',
       1.7,
     ],
     [
-      'Something that can’t be negative. It even tells us the saving halfway across. One and a half times one and a half. There’s our two dollars and twenty-five cents.',
+      'It can’t be negative. Go back to settings one and four. Halfway across, we’re one and a half from each end. One and a half times one and a half. There’s our two dollars and twenty-five cents.',
       'The saving cannot go below zero',
     ],
   ],

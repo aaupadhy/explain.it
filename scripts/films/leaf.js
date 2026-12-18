@@ -54,7 +54,15 @@ if(!back){
  line(535,419,647,339,'blue',3,wt*o)
  text('Drier air',339,770,47,'soft',win(1.56,1.81)*o)
  arrow(790,548,802,759,'blue',5,escape*o)
- ring(...tr([666,327]),48*lens,'gold',5,win(2,2.21))
+ // The highlighted water-filled gap is distinct from the stoma below.
+ const gap=win(2,2.21)
+ const [gx,gy]=tr([666,327])
+ const surface=sample(u=>[gx+30*lens*u,gy+5*lens*(1-u*u)],-1,1)
+ area([...surface,[gx+30*lens,gy+30*lens],[gx-30*lens,gy+30*lens]],'blue',.55*gap)
+ path(surface,'blue',5*lens,gap)
+ line(gx-30*lens,gy-18*lens,gx-30*lens,gy+30*lens,'mint',5*lens,gap)
+ line(gx+30*lens,gy-18*lens,gx+30*lens,gy+30*lens,'mint',5*lens,gap)
+ ring(gx,gy,48*lens,'gold',5,gap)
  text('One tiny gap',802,703,53,'gold',zoom,'center','serif')
 }else{
  text(close>.9?'Closed pore':'Open pore',800,791,50,'ink',1,'center','serif')
@@ -62,6 +70,12 @@ if(!back){
   const x=250+246*i,y=412
   arrow(x,y+74,x,y-3-51*(1-abate),'blue',5,.9*(1-.77*abate))
  }
+ // As closure settles, less evaporation allows the wet surface to relax.
+ const inset=win(4.08,4.32), sag=40*(1-abate)+8
+ rect(1100,610,360,170,'bg',.93*inset,10)
+ for(const d of [-1,1]) line(1280+d*105,640,1280+d*105,752,'mint',6,inset)
+ path(sample(u=>[1280+105*u,665+sag*(1-u*u)],-1,1),'blue',6,inset)
+ text('Wet surface relaxes',1280,750,29,'blue',inset,'center')
  text('Replacement water',258,758,37,'blue',abate)
  line(230,710,244,508,'blue',3,abate)
 }

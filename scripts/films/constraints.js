@@ -58,12 +58,14 @@ if(b<4){
  return
 }
 if(b<13){
- const u=b<9?.5:b===9?.5-.25*win(.1,.32,p)-.15*win(.47,.64,p):b===10?.1:b===11?.1*(1-win(.05,.53,p)):0
+ // Give each named fraction time to settle before moving to the next.
+ const quarter=word('A quarter',.18),tenth=word('A tenth',.63)
+ const u=b<9?.5:b===9?.5-.25*win(quarter,quarter+.05,p)-.15*win(tenth,tenth+.05,p):b===10?.1:b===11?.1*(1-win(.05,.53,p)):0
  const z=2-2*u,priceZ=price(z),extended=5+4*u
  const a=b===4?win(.22,.59,p):1
  const actual=b<5?0:b===5?win(.24,.5,p):1
  const gold=b<5?0:b===5?win(.56,.93,p):1
- const reach=b<6?0:b===6?win(.12,.5,p):1
+ const reach=b<7?0:b===7?win(.01,.18,p):1
  const chord=b<11?1:b===11?1-win(.28,.57,p):0
  const xEnd=z*(1-reach)
  const yEnd=mix(priceZ,extended,reach)
@@ -80,8 +82,8 @@ if(b<13){
  path(sample(n=>[x(n),y(price(n))],hidden*.33,2.02),'mint',5)
  line(x(0),y(9),x(2),y(1),'blue',5,chord*(1-hidden))
  point(x(0),y(9),'blue',11,1-hidden)
- line(x(z),y(0),x(z),y(1+8*u),'ink',2.5,a*chord,7)
- point(x(z),y(1+8*u),'blue',11,a*chord)
+ line(x(z),y(0),x(z),y(1+8*u),'ink',2.5,(b===4?0:a)*chord,7)
+ point(x(z),y(1+8*u),'blue',11,(b===4?0:a)*chord)
  line(x(2),y(1),x(xEnd),y(yEnd),'gold',6,gold)
  point(x(2),y(1),'ink',13)
  point(x(z),y(priceZ),'mint',12,actual*chord)
@@ -96,8 +98,8 @@ if(b<13){
  if(b===6||b===7||b===8){
    title(b===6?'Extend the new line':b===7?'Two equal rises':'Hide the rival’s bill',518,99,54)
    if(b===6){
-      text('Above $9?',1251,355,49,'blue',reach)
-      text('Below $9?',1251,470,49,'gold',reach)
+      text('Above $9?',1251,355,49,'blue',win(.33,.6,p))
+      text('Below $9?',1251,470,49,'gold',win(.54,.8,p))
    }else{
      for(let i=0;i<2;i++){
        const x1=x(2-i),x2=x(1-i),start=y(1+3*i),end=y(4+3*i)
@@ -109,7 +111,7 @@ if(b<13){
      }
      if(b===7)text('$1  +  $3  +  $3',1246,336,51,'ink',win(.35,.67,p))
      else title('The bill must be',1246,338,47)
-     title(b===7?'$7':'at least $7',1246,455,67,'gold',b===7?win(.63,.85,p):hidden)
+     title(b===7?'$7':'at least $7',1246,455,67,'gold',b===7?win(.63,.85,p):win(word('at least seven',.72),.94,p))
    }
  }
  if(b===9||b===10){
@@ -118,13 +120,17 @@ if(b<13){
    text('t  =  '+num(u),1248,352,48,'blue')
    text('Stretch   × '+num(1/u),1248,457,41,'gold')
    text('Bound   $'+extended.toFixed(2),1248,570,42,'gold')
-   if(b===10)tex('extended',800,802,50,win(.4,.72,p))
+   if(b===10){
+     const subtract=word('Subtract one dollar',.50), divide=word('Now divide',.59), add=word('Add the dollar',.79)
+     const formula=p<subtract?'compare':p<divide?'difference':p<add?'stretch':'extended'
+     tex(formula,800,802,49,win(.02,.13,p))
+   }
  }
  if(b===11||b===12){
-   title('The tangent remains below.',530,99,51)
+   title(b===11?'The secant approaches the tangent.':'The tangent remains below.',530,99,51)
    text('Rival’s bill',1242,235,42,'blue')
    title('$9',1242,318,65,'blue')
-   text('Tangent',1242,475,42,'gold')
+   text(b===11?'Secant bound':'Tangent',1242,475,42,'gold')
    title('$'+num(extended),1242,555,68,'gold')
    tex(b===11?'extended':'limit',800,802,51)
  }
@@ -179,8 +185,9 @@ if(b===15||b===16){
  if(b===16)text(bad<.5?'No cheaper plan':'A cheaper step',1316,495,40,bad<.5?'mint':'coral')
  return
 }
-const raw=b===17?1.5*win(.21,.41,p)+.75*win(.63,.88,p):b===18?2.25:b===19?2+.5*win(.09,.37,p):2.5
-const accepted=b===17?1.5*win(.21,.41,p):b===18?1.5+.5*win(.17,.57,p):2
+const shift=word('one and a half',.46),second=word('two and a quarter',.78)
+const raw=b===17?1.5*win(shift-.08,shift,p)+.75*win(second-.08,second,p):b===18?2.25:b===19?2+.5*win(.09,.37,p):2.5
+const accepted=b===17?1.5*win(shift-.08,shift,p):b===18?1.5+.5*win(.17,.57,p):2
 const snap=b===18?win(.17,.57,p):b===19?win(.4,.73,p):b===20?1:0
 const proposal=mix(raw,2,snap),x=n=>273+343*n,y=445
 title(b===20?'What is another litre worth?':'A proposal and a setting',800,111,59)
@@ -201,7 +208,8 @@ if(b!==20){
  }
  text('Proposal   '+num(raw),468,665,42,'gold')
  text('Setting   '+num(accepted),1139,665,42,'mint')
- tex('project',800,790,52,win(17.2,18.1))
+ if(b===17)tex(p<word('The slope there',.55)?'proposalA':'proposalB',800,790,51,win(.15,.3,p))
+ else tex('project',800,790,52,win(18.24,18.56))
 }else {
  tex('slope',800,686,64)
  arrow(x(2)+30,387,x(2)+30+134*win(.21,.58,p),387,'gold',5,win(.21,.58,p))

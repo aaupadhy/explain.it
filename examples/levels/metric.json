@@ -254,11 +254,13 @@
                 "items": [
                   {
                     "label": "Before: (2, 1)",
-                    "value": 5
+                    "value": 5,
+                    "from": 5
                   },
                   {
                     "label": "After: (1, 2)",
-                    "value": 4
+                    "value": 4,
+                    "from": 4
                   }
                 ]
               },
@@ -295,7 +297,7 @@
               }
             },
             {
-              "say": "For a differentiable nonlinear cost, this is a first order approximation. If the linear term is strictly negative, it dominates the smaller order remainder for all sufficiently small positive steps.",
+              "say": "For a differentiable nonlinear cost, fix a direction and let the step size tend to zero from above. The differential gives the first order change. If it’s strictly negative along that direction, the linear term dominates the remainder for small enough steps.",
               "visual": {
                 "headline": "A negative score gives local descent",
                 "kind": "equation",
@@ -376,8 +378,11 @@
               "say": "Watch the horizontal radius shrink to a half. The lines keep their slope because the differential hasn’t changed. But the tangent point swings toward the vertical.",
               "visual": {
                 "headline": "Same cost, new unit ball",
-                "motion": [0, 0.45],
                 "note": "The former circle is dashed. The arrow still has unit length in the current metric.",
+                "motion": [
+                  0,
+                  0.45
+                ],
                 "kind": "levelSet",
                 "gradient": [
                   2,
@@ -391,17 +396,29 @@
                   1,
                   1
                 ],
-                "math": "4v_1^2+v_2^2=1"
+                "math": "v^\\top Bv=1"
               }
             },
             {
-              "say": "To derive that point, represent the differential using a symmetric positive definite form, B. We want a gradient, g, whose inner product with every direction reproduces the differential.",
+              "say": "Write the inner product as a symmetric, positive definite bilinear form B. Here its matrix is diagonal, with entries four and one. Its flat map takes a vector g to the functional that pairs g with any direction. We want that functional to be exactly the differential.",
               "visual": {
-                "headline": "The metric maps vectors to covectors",
+                "headline": "B = diag(4, 1): find its gradient",
                 "kind": "equation",
                 "lines": [
                   "B^{\\flat}(u)=B(u,\\cdot)",
                   "df_x=B^{\\flat}(\\operatorname{grad}_B f)"
+                ]
+              }
+            },
+            {
+              "say": "Why does exactly one vector work? Suppose the flat map sends a vector to zero. It pairs to zero even with itself. Positive definiteness forces that vector to be zero. So the map is injective. In finite dimensions, the space and its dual have equal dimension, so it’s onto, too.",
+              "visual": {
+                "headline": "Why exactly one vector works",
+                "kind": "equation",
+                "lines": [
+                  "B^{\\flat}(u)=0\\implies B(u,u)=0\\implies u=0",
+                  "\\ker B^{\\flat}=\\{0\\},\\quad \\dim V=\\dim V^*",
+                  "B^{\\flat}\\colon V\\xrightarrow{\\sim} V^*"
                 ]
               }
             },

@@ -5,7 +5,7 @@ const number=x=>String(quantize(x,2)).replace('-','−')
 const cash=x=>'$'+Math.abs(x).toFixed(2)
 const bill=x=>(x-3)**2
 const gold=(x,r)=>bill(x)+r*(x-2)
-const baseOpt=r=>3-r/2
+const baseOpt=r=>Math.max(0,3-r/2)
 const floor=r=>gold(baseOpt(r),r)
 const X=x=>165+196*(x-.5),Y=h=>615-86*h
 if(b<4){
@@ -46,7 +46,8 @@ function curves(r,draw=1,pin=1){
    line(X(i),Y(0)-9,X(i),Y(0)+11,'soft',3)
    text(i,X(i),Y(0)+49,32,'soft')
  }
- rect(X(.77),Y(4.4),X(2)-X(.77),Y(0)-Y(4.4),'blue',.1)
+ const unrestricted=b===5?win(word('On paper',.2),word('try every',.34),p):b>5?1:0
+ rect(X(.77),Y(4.4),X(2)-X(.77),Y(0)-Y(4.4),'blue',.1*(1-unrestricted))
  line(X(2),Y(4.4),X(2),Y(0),'blue',3,.85,9)
  path(sample(x=>[X(x),Y(bill(x))],.94,4.5),'mint',5)
  const h=baseOpt(r)
@@ -73,8 +74,10 @@ if(b<=8){
   text('With the deal',1258,480,38,'gold')
   title(cash(gold(x,r)),1258,547,59,'gold')
   if(b===5){
-    const a=win(.48,.82,p)
+    const a=win(word('Call the lowest',.37),word('Call the lowest',.37)+.08,p)
     line(X(.77),Y(.75),X(4.5),Y(.75),'gold',3,a,8)
+    point(X(2.5),Y(.75),'gold',13,a)
+    text('g = lowest deal bill over x ≥ 0',1230,677,33,'gold',a)
     tex('cmp',800,794,52,a)
   }
  }else{
@@ -106,7 +109,7 @@ if(b<=8){
  return
 }
 if(b<=12){
- const r=b===9?1:b===10?1-win(.1,.32,p)+2.92*win(.34,.68,p)-1.92*win(.7,.98,p):b===11?1:1+win(.02,.37,p)
+ const r=b===9?1:b===10?1-win(.1,.32,p)+2.92*win(.34,.68,p)-1.92*win(.7,.98,p):b===11?1:2
  const opt=baseOpt(r),g=floor(r)
  curves(r)
  title(b===9?'How low could the real bill go?':b===10?'Which price raises the floor?':b===11?'The pin stays put.':'The floor meets the bill.',800,100,56)
@@ -138,7 +141,7 @@ if(b===13||b===14){
  text(b===13?'Setting   2 litres':'Choose the setting',443,287,44,'mint',a)
  text(b===13?'Price   $2 per litre':'Choose the price',1157,287,44,'gold',d)
  tex('f',443,393,54,a)
- const open=b===13?1-win(.63,.72,p):0
+ const open=b===13?(p<word('completes a square',.61)?1:0):0
  tex('expand',1157,393,52,open*d)
  tex('match',1157,393,52,(1-open)*d)
  tex('right',443,499,55,a)
@@ -151,7 +154,7 @@ if(b===13||b===14){
 const V=x=>x<3?bill(x):0
 const x=c=>238+(c-1.5)*367
 const y=v=>624-170*v
-const h=b===15?.1*win(.19,.55,p):b===16||b===17?.1:b===18?.1-.08*win(.23,.85,p):b===19?.02+1.68*win(.12,.8,p):1.7
+const h=b===15?.1*win(.19,.55,p):b===16||b===17?.1:b===18?.1-.08*win(.23,.85,p):b===19?.02+1.68*win(.01,.18,p):b===20?1.7-1.7*win(.3,.45,p)+1.7*win(.7,.85,p):1.7
 const c=2+h
 for(let i=0;i<=4;i++){
  const q=1.5+i*.5
@@ -168,7 +171,7 @@ const label=b===15?'Would you pay twenty cents?':b===16?'A penny short':b===17?'
 title(label,800,96,56)
 line(x(c),y(0),x(c),y(V(c)),'blue',3,1,7)
 point(x(c),y(V(c)),'mint',14)
-text('Capacity in litres',617,744,36,'soft')
+if(b!==20)text('Capacity in litres',617,744,36,'soft')
 if(b===15||b===16){
  text('New limit',1312,274,39,'blue')
  title(number(c)+' L',1312,351,65,'ink')
@@ -197,5 +200,8 @@ if(b>=19){
  text('Price per litre',1314,509,36,'soft')
  text(cash(price),1314,582,49,'gold')
  if(spare>.04)line(x(3),y(0)-65,x(c),y(0)-65,'blue',5)
- if(b===20)tex('slack',800,818,51,win(.26,.55,p))
+ if(b===20){
+  text('λ   price per litre       c   capacity (L)       x   output (L)',800,733,33,'soft')
+  tex('slack',800,818,51,win(.26,.55,p))
+ }
 }

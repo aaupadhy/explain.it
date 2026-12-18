@@ -66,128 +66,155 @@ Nothing in that evaluation asks how long the move was.
 00:01:04.970 --> 00:01:06.713
 We haven’t chosen a norm.
 
-00:01:07.367 --> 00:01:09.549
+00:01:07.367 --> 00:01:09.567
 For a differentiable nonlinear cost,
 
-00:01:09.549 --> 00:01:12.451
-this is a first order approximation.
+00:01:09.567 --> 00:01:13.949
+fix a direction and let the step size tend to zero from above.
 
-00:01:12.451 --> 00:01:14.873
-If the linear term is strictly negative,
+00:01:13.949 --> 00:01:16.690
+The differential gives the first order change.
 
-00:01:14.873 --> 00:01:18.676
-it dominates the smaller order remainder for all sufficiently small
+00:01:16.690 --> 00:01:19.250
+If it’s strictly negative along that direction,
 
-00:01:18.676 --> 00:01:20.097
-positive steps.
+00:01:19.250 --> 00:01:22.972
+the linear term dominates the remainder for small enough steps.
 
-00:01:21.114 --> 00:01:22.997
+00:01:24.014 --> 00:01:25.897
 To make “steepest” meaningful,
 
-00:01:22.997 --> 00:01:25.502
+00:01:25.897 --> 00:01:28.402
 give every candidate the same budget.
 
-00:01:25.502 --> 00:01:27.645
+00:01:28.402 --> 00:01:30.545
 Here that’s Euclidean length one.
 
-00:01:27.645 --> 00:01:31.332
+00:01:30.545 --> 00:01:34.232
 Each parallel line collects directions with equal first order cost
 
-00:01:31.332 --> 00:01:32.213
+00:01:34.232 --> 00:01:35.113
 change.
 
-00:01:32.827 --> 00:01:35.348
+00:01:35.727 --> 00:01:38.248
 The last contact is a tangency.
 
-00:01:35.348 --> 00:01:37.409
+00:01:38.248 --> 00:01:40.309
 The radius is normal to that line,
 
-00:01:37.409 --> 00:01:40.430
+00:01:40.309 --> 00:01:43.330
 pointing downhill. Normalize minus two,
 
-00:01:40.430 --> 00:01:43.472
+00:01:43.330 --> 00:01:46.372
 minus one, and you’ve found the steepest unit move.
 
-00:01:44.134 --> 00:01:48.819
+00:01:47.034 --> 00:01:51.719
 What if horizontal motion costs four times as much in squared length?
 
-00:01:48.819 --> 00:01:50.520
+00:01:51.719 --> 00:01:53.420
 Before I change the picture,
 
-00:01:50.520 --> 00:01:53.363
+00:01:53.420 --> 00:01:56.263
 which coordinate would you expect to use less of?
 
-00:01:56.420 --> 00:01:59.562
+00:01:59.320 --> 00:02:02.462
 Watch the horizontal radius shrink to a half.
 
-00:01:59.562 --> 00:02:03.384
+00:02:02.462 --> 00:02:06.284
 The lines keep their slope because the differential hasn’t changed.
 
-00:02:03.384 --> 00:02:06.405
+00:02:06.284 --> 00:02:09.305
 But the tangent point swings toward the vertical.
 
-00:02:07.047 --> 00:02:10.708
-To derive that point, represent the differential using a symmetric
+00:02:09.987 --> 00:02:12.148
+Write the inner product as a symmetric,
 
-00:02:10.708 --> 00:02:13.189
-positive definite form, B.
+00:02:12.148 --> 00:02:14.810
+positive definite bilinear form B.
 
-00:02:13.189 --> 00:02:15.050
-We want a gradient, g,
+00:02:14.810 --> 00:02:16.851
+Here its matrix is diagonal,
 
-00:02:15.050 --> 00:02:18.872
-whose inner product with every direction reproduces the differential.
+00:02:16.851 --> 00:02:18.812
+with entries four and one.
 
-00:02:19.534 --> 00:02:23.458
+00:02:18.812 --> 00:02:22.854
+Its flat map takes a vector g to the functional that pairs g with any
+
+00:02:22.854 --> 00:02:27.097
+direction. We want that functional to be exactly the differential.
+
+00:02:27.734 --> 00:02:29.835
+Why does exactly one vector work?
+
+00:02:29.835 --> 00:02:32.718
+Suppose the flat map sends a vector to zero.
+
+00:02:32.718 --> 00:02:35.380
+It pairs to zero even with itself.
+
+00:02:35.380 --> 00:02:38.722
+Positive definiteness forces that vector to be zero.
+
+00:02:38.722 --> 00:02:40.744
+So the map is injective.
+
+00:02:40.744 --> 00:02:44.847
+In finite dimensions, the space and its dual have equal dimension,
+
+00:02:44.847 --> 00:02:46.288
+so it’s onto, too.
+
+00:02:46.934 --> 00:02:50.858
 Here the inner product multiplies the first component by four.
 
-00:02:23.458 --> 00:02:27.303
+00:02:50.858 --> 00:02:54.703
 Matching coefficients forces four times the first gradient component
 
-00:02:27.303 --> 00:02:30.546
+00:02:54.703 --> 00:02:57.946
 to equal two. That component is a half.
 
-00:02:30.546 --> 00:02:32.188
+00:02:57.946 --> 00:02:59.588
 The second stays one.
 
-00:02:32.874 --> 00:02:35.516
+00:03:00.274 --> 00:03:02.916
 Why normalize the negative of that vector?
 
-00:02:35.516 --> 00:02:38.459
+00:03:02.916 --> 00:03:05.859
 Apply Cauchy Schwarz in this very metric.
 
-00:02:38.459 --> 00:02:42.322
+00:03:05.859 --> 00:03:09.722
 For any unit direction, the differential is bounded below by minus
 
-00:02:42.322 --> 00:02:43.763
+00:03:09.722 --> 00:03:11.163
 the norm of g.
 
-00:02:44.440 --> 00:02:46.142
+00:03:11.840 --> 00:03:13.542
 If g is nonzero,
 
-00:02:46.142 --> 00:02:49.785
+00:03:13.542 --> 00:03:17.185
 taking the opposite direction attains that lower bound.
 
-00:02:49.785 --> 00:02:53.488
+00:03:17.185 --> 00:03:20.888
 At zero, every unit direction ties to first order.
 
-00:02:53.488 --> 00:02:56.230
+00:03:20.888 --> 00:03:23.630
 The derivative alone cannot distinguish them.
 
-00:02:56.887 --> 00:02:59.332
+00:03:24.287 --> 00:03:26.732
 Four times a quarter plus one is two.
 
-00:02:59.332 --> 00:03:02.298
+00:03:26.732 --> 00:03:29.698
 So the new norm of g is the square root of two.
 
-00:03:02.298 --> 00:03:06.547
+00:03:29.698 --> 00:03:33.947
 Divide by it. That’s exactly the contact point on the ellipse.
 
-00:03:07.220 --> 00:03:09.703
+00:03:34.620 --> 00:03:37.103
 I’ll slide back to Euclidean length.
 
-00:03:09.703 --> 00:03:13.468
+00:03:37.103 --> 00:03:40.868
 As you watch, separate what belongs to the function from what belongs
 
-00:03:13.468 --> 00:03:15.430
+00:03:40.868 --> 00:03:42.830
 to the geometry you chose.

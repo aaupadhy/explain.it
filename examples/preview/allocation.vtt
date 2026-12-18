@@ -1,322 +1,334 @@
 WEBVTT
 
-00:00:00.501 --> 00:00:02.964
-Here’s the last order I’d like you to fill.
+00:00:00.500 --> 00:00:03.541
+Here’s your last order. Four litres by tonight.
 
-00:00:02.964 --> 00:00:04.927
-Four litres by tonight.
+00:00:03.541 --> 00:00:06.182
+You can split the work between two machines.
 
-00:00:04.927 --> 00:00:08.433
-I’ve brought you two machines, and one of them costs twice as much to
+00:00:06.182 --> 00:00:09.924
+For the same output, the gold one costs twice as much as the green
 
-00:00:08.433 --> 00:00:09.755
-run as the other.
+00:00:09.924 --> 00:00:12.805
+one. Should you just do everything on green?
 
-00:00:10.400 --> 00:00:12.744
+00:00:13.467 --> 00:00:15.811
 Forget the penalty for missing a target.
 
-00:00:12.744 --> 00:00:15.248
+00:00:15.811 --> 00:00:18.314
 This time you’re paying for electricity.
 
-00:00:15.248 --> 00:00:19.113
+00:00:18.314 --> 00:00:22.180
 Ask the green machine for three litres and you pay three times three.
 
-00:00:19.113 --> 00:00:20.355
+00:00:22.180 --> 00:00:23.422
 Nine dollars.
 
-00:00:21.061 --> 00:00:24.727
+00:00:24.127 --> 00:00:27.794
 On the gold one, those same three litres cost eighteen.
 
-00:00:24.727 --> 00:00:26.791
+00:00:27.794 --> 00:00:29.858
 Two copies of the same square.
 
-00:00:26.791 --> 00:00:29.776
+00:00:29.858 --> 00:00:32.843
 You can set either machine to any nonnegative amount,
 
-00:00:29.776 --> 00:00:31.780
+00:00:32.843 --> 00:00:34.847
 including fractions of a litre.
 
-00:00:32.474 --> 00:00:35.139
+00:00:35.541 --> 00:00:38.206
 I want exactly four litres between them.
 
-00:00:35.139 --> 00:00:38.606
+00:00:38.206 --> 00:00:41.673
 Does it ever make sense to turn on the expensive machine?
 
-00:00:38.606 --> 00:00:42.013
+00:00:41.673 --> 00:00:45.080
 Try giving it one litre, and guess what happens to the bill.
 
-00:00:45.587 --> 00:00:47.813
+00:00:48.634 --> 00:00:51.177
+Green goes from four litres to three.
+
+00:00:51.177 --> 00:00:53.400
 Watch what comes off the green square.
 
-00:00:47.813 --> 00:00:49.698
+00:00:53.400 --> 00:00:55.243
 I get a strip of four dollars back,
 
-00:00:49.698 --> 00:00:51.462
+00:00:55.243 --> 00:00:56.945
 and another strip of three.
 
-00:00:51.462 --> 00:00:53.447
+00:00:56.945 --> 00:00:58.988
 That’s seven dollars to spend.
 
-00:00:54.120 --> 00:00:56.924
+00:00:59.654 --> 00:01:02.457
 And how much does the first litre on gold cost?
 
-00:00:56.924 --> 00:01:01.169
+00:01:02.457 --> 00:01:06.702
 Just two dollars. So the bill falls from sixteen to eleven.
 
-00:01:01.169 --> 00:01:04.213
+00:01:06.702 --> 00:01:09.746
 I’d been comparing the two machines at the same output.
 
-00:01:04.213 --> 00:01:06.055
+00:01:09.746 --> 00:01:11.588
 That’s the wrong comparison.
 
-00:01:06.660 --> 00:01:10.184
+00:01:12.194 --> 00:01:15.717
 The question is what the next little bit costs on one machine,
 
-00:01:10.184 --> 00:01:13.587
+00:01:15.717 --> 00:01:19.120
 compared with what the last little bit cost on the other.
 
-00:01:13.587 --> 00:01:16.630
+00:01:19.120 --> 00:01:22.163
 I want you to find the point where the trade stops working.
 
-00:01:17.647 --> 00:01:20.111
+00:01:23.180 --> 00:01:25.644
 Call these two amounts x and y.
 
-00:01:20.111 --> 00:01:23.516
+00:01:25.644 --> 00:01:29.050
 I’ll keep the order filled by sliding this dividing line.
 
-00:01:23.516 --> 00:01:26.822
+00:01:29.050 --> 00:01:32.355
 An extra amount on green always comes out of gold.
 
-00:01:27.487 --> 00:01:29.532
+00:01:33.021 --> 00:01:35.065
 Let’s start at an even split.
 
-00:01:29.532 --> 00:01:33.221
+00:01:35.065 --> 00:01:38.754
 Two and two. Push a third of a litre from gold to green.
 
-00:01:33.221 --> 00:01:35.847
+00:01:38.754 --> 00:01:41.380
 Can you see which machine’s bill changes more?
 
-00:01:38.521 --> 00:01:40.504
-Green goes up by a dollar forty four,
+00:01:44.074 --> 00:01:46.676
+At two and two we started at twelve dollars.
 
-00:01:40.504 --> 00:01:44.249
-roughly. Gold comes down by a dollar more than that.
+00:01:46.676 --> 00:01:49.459
+Green goes up by about a dollar forty-four.
 
-00:01:44.249 --> 00:01:47.114
-Add the bills and we’re back at eleven dollars.
+00:01:49.459 --> 00:01:52.682
+Gold comes down by about two dollars forty-four.
 
-00:01:47.114 --> 00:01:50.980
-Interesting. We’ve paid eleven dollars for two different splits.
+00:01:52.682 --> 00:01:54.844
+The combined bill drops by one dollar,
 
-00:01:51.594 --> 00:01:55.344
+00:01:54.844 --> 00:01:57.906
+to eleven. That’s what we paid at three and one.
+
+00:01:57.906 --> 00:01:59.988
+Two different splits, same bill.
+
+00:02:00.594 --> 00:02:04.344
 There’s a clue here. Between any two plans with the same bill,
 
-00:01:55.344 --> 00:01:58.813
+00:02:04.344 --> 00:02:07.813
 what does convexity tell you about the bill halfway between them?
 
-00:02:01.887 --> 00:02:05.591
+00:02:10.887 --> 00:02:14.591
 At most eleven dollars. And the curve here actually dips below the
 
-00:02:05.591 --> 00:02:09.255
+00:02:14.591 --> 00:02:18.255
 chord. Let’s find out whether that midpoint is the bottom,
 
-00:02:09.255 --> 00:02:11.297
+00:02:18.255 --> 00:02:20.297
 or whether we can do even better.
 
-00:02:11.934 --> 00:02:14.377
+00:02:20.934 --> 00:02:23.377
 I’ll call the amount we transfer h.
 
-00:02:14.377 --> 00:02:18.241
+00:02:23.377 --> 00:02:27.241
 Green grows by a thin strip along each of two edges of its square,
 
-00:02:18.241 --> 00:02:22.367
+00:02:27.241 --> 00:02:31.367
 and a little corner. Together those cost twice x times h,
 
-00:02:22.367 --> 00:02:23.788
+00:02:31.367 --> 00:02:32.788
 plus h squared.
 
-00:02:24.494 --> 00:02:26.917
+00:02:33.494 --> 00:02:35.917
 On gold each of these squares shrinks.
 
-00:02:26.917 --> 00:02:28.740
+00:02:35.917 --> 00:02:37.740
 If I subtract two full strips,
 
-00:02:28.740 --> 00:02:31.323
+00:02:37.740 --> 00:02:40.323
 I’ve subtracted their shared corner twice.
 
-00:02:31.323 --> 00:02:33.286
+00:02:40.323 --> 00:02:42.286
 Put it back once. And remember,
 
-00:02:33.286 --> 00:02:35.088
+00:02:42.286 --> 00:02:44.088
 there are two gold squares.
 
-00:02:35.794 --> 00:02:39.817
+00:02:44.794 --> 00:02:48.817
 Add the changes. The strips give us twice x minus four y,
 
-00:02:39.817 --> 00:02:43.640
+00:02:48.817 --> 00:02:52.640
 times h. The three corners give us three h squared.
 
-00:02:43.640 --> 00:02:46.362
+00:02:52.640 --> 00:02:55.362
 This is exact. It even works going backwards,
 
-00:02:46.362 --> 00:02:47.863
+00:02:55.362 --> 00:02:56.863
 with a negative h.
 
-00:02:48.920 --> 00:02:51.341
+00:02:57.920 --> 00:03:00.341
 Suppose green has the smaller rate.
 
-00:02:51.341 --> 00:02:53.922
+00:03:00.341 --> 00:03:02.922
 On a small move to the right, the strips win.
 
-00:02:53.922 --> 00:02:57.783
+00:03:02.922 --> 00:03:06.783
 Why? At our even split the saving is four times h.
 
-00:02:57.783 --> 00:03:01.104
+00:03:06.783 --> 00:03:10.104
 To beat three h squared, divide both by h.
 
-00:03:01.104 --> 00:03:05.005
+00:03:10.104 --> 00:03:14.005
 We win whenever h is positive and less than four thirds.
 
-00:03:05.687 --> 00:03:07.568
+00:03:14.687 --> 00:03:16.568
 If gold has the smaller rate,
 
-00:03:07.568 --> 00:03:09.529
+00:03:16.568 --> 00:03:18.529
 slide to the left instead.
 
-00:03:09.529 --> 00:03:12.671
+00:03:18.529 --> 00:03:21.671
 So if we’re somewhere in the middle, what has to be true before I can
 
-00:03:12.671 --> 00:03:14.472
+00:03:21.671 --> 00:03:23.472
 stop improving the plan?
 
-00:03:17.594 --> 00:03:19.377
+00:03:26.594 --> 00:03:28.377
 The two rates have to match.
 
-00:03:19.377 --> 00:03:21.440
+00:03:28.377 --> 00:03:30.440
 Twice x equals four y.
 
-00:03:21.440 --> 00:03:24.285
+00:03:30.440 --> 00:03:33.285
 Green should be doing twice as much work as gold.
 
-00:03:24.285 --> 00:03:26.288
+00:03:33.285 --> 00:03:35.288
 And we need four litres in all.
 
-00:03:26.933 --> 00:03:30.195
+00:03:35.933 --> 00:03:39.195
 So split the four litres into three equal shares.
 
-00:03:30.195 --> 00:03:32.896
+00:03:39.195 --> 00:03:41.896
 One goes to gold. Two go to green.
 
-00:03:32.896 --> 00:03:35.037
+00:03:41.896 --> 00:03:44.037
 That’s four thirds and eight thirds.
 
-00:03:35.037 --> 00:03:38.658
+00:03:44.037 --> 00:03:47.658
 And look where we landed. Exactly between our two eleven dollar
 
-00:03:38.658 --> 00:03:39.638
+00:03:47.658 --> 00:03:48.638
 plans.
 
-00:03:40.360 --> 00:03:42.421
+00:03:49.360 --> 00:03:51.421
 Now imagine I’m skeptical.
 
-00:03:42.421 --> 00:03:45.943
+00:03:51.421 --> 00:03:54.943
 You matched some rates. How do I know a completely different split
 
-00:03:45.943 --> 00:03:50.005
+00:03:54.943 --> 00:03:59.005
 wouldn’t save me money? This is the part I’d put on the receipt.
 
-00:03:52.467 --> 00:03:56.171
+00:04:01.467 --> 00:04:05.171
 Start with our split. Pick any other way of filling the order.
 
-00:03:56.171 --> 00:03:59.035
+00:04:05.171 --> 00:04:08.035
 The difference in green output is some h.
 
-00:03:59.035 --> 00:04:01.758
+00:04:08.035 --> 00:04:10.758
 Gold has to change by the opposite amount.
 
-00:04:01.758 --> 00:04:05.022
+00:04:10.758 --> 00:04:14.022
 So our formula compares us to every possible rival.
 
-00:04:05.687 --> 00:04:09.173
+00:04:14.687 --> 00:04:18.173
 And the rates match. The whole first term vanishes.
 
-00:04:09.173 --> 00:04:11.798
+00:04:18.173 --> 00:04:20.798
 All that’s left is three times a square.
 
-00:04:11.798 --> 00:04:13.921
+00:04:20.798 --> 00:04:22.921
 Move a third of a litre in either direction,
 
-00:04:13.921 --> 00:04:16.947
+00:04:22.921 --> 00:04:25.947
 for instance, and you pay a third of a dollar more.
 
-00:04:17.600 --> 00:04:20.823
+00:04:26.600 --> 00:04:29.823
 That proves two things. We’ve found the cheapest bill,
 
-00:04:20.823 --> 00:04:23.025
+00:04:29.823 --> 00:04:32.025
 ten dollars and two thirds.
 
-00:04:23.025 --> 00:04:25.147
+00:04:32.025 --> 00:04:34.147
 And there’s exactly one way to get it,
 
-00:04:25.147 --> 00:04:28.030
+00:04:34.147 --> 00:04:37.030
 because the only square that vanishes is zero.
 
-00:04:29.167 --> 00:04:33.072
+00:04:38.167 --> 00:04:42.072
 One last wrinkle. I put the old two litre stop on green.
 
-00:04:33.072 --> 00:04:35.314
+00:04:42.072 --> 00:04:44.314
 Your beautiful solution is illegal.
 
-00:04:35.314 --> 00:04:37.197
+00:04:44.314 --> 00:04:46.197
 Where would you put the divider now?
 
-00:04:40.514 --> 00:04:42.637
+00:04:49.514 --> 00:04:51.637
 Two and two. But hang on.
 
-00:04:42.637 --> 00:04:45.081
+00:04:51.637 --> 00:04:54.081
 There’s an eight dollar marginal rate on gold,
 
-00:04:45.081 --> 00:04:47.045
+00:04:54.081 --> 00:04:56.045
 and only four on green.
 
-00:04:47.045 --> 00:04:49.188
+00:04:56.045 --> 00:04:58.188
 Didn’t I tell you those rates should match?
 
-00:04:52.214 --> 00:04:54.317
+00:05:01.214 --> 00:05:03.317
 Only if we can move both ways.
 
-00:04:54.317 --> 00:04:58.082
+00:05:03.317 --> 00:05:07.082
 Here every legal change from the stop sends h to the left.
 
-00:04:58.082 --> 00:05:01.326
+00:05:07.082 --> 00:05:10.326
 So minus four times h is already nonnegative.
 
-00:05:01.326 --> 00:05:03.088
+00:05:10.326 --> 00:05:12.088
 And then we add a square.
 
-00:05:03.733 --> 00:05:07.215
-What would an extra tenth of a litre of capacity be worth?
+00:05:12.734 --> 00:05:16.017
+What would an extra tenth of a litre on green be worth?
 
-00:05:07.215 --> 00:05:09.916
-The rate difference suggests forty cents.
+00:05:16.017 --> 00:05:19.100
+The rate difference predicts a saving of forty cents.
 
-00:05:09.916 --> 00:05:11.837
-The corners eat three of them.
+00:05:19.100 --> 00:05:21.142
+But this is a finite move.
 
-00:05:11.837 --> 00:05:15.238
-You should recognize that missing piece from the last lesson.
+00:05:21.142 --> 00:05:24.906
+Three times the square of a tenth adds three cents back to our bill.
 
-00:05:15.880 --> 00:05:19.446
+00:05:24.906 --> 00:05:26.988
+So we save thirty-seven cents.
+
+00:05:27.614 --> 00:05:31.180
 The useful habit is to ask somebody for a better plan.
 
-00:05:19.446 --> 00:05:21.369
+00:05:31.180 --> 00:05:33.103
 Let them choose any one they like.
 
-00:05:21.369 --> 00:05:24.495
+00:05:33.103 --> 00:05:36.228
 If you can show why even their choice can’t save a cent,
 
-00:05:24.495 --> 00:05:26.558
+00:05:36.228 --> 00:05:38.291
 you’ve done more than find a minimum.
 
-00:05:26.558 --> 00:05:27.780
+00:05:38.291 --> 00:05:39.513
 You can defend it.

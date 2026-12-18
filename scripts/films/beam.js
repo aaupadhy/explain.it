@@ -54,6 +54,18 @@ if(beat===3 || beat===4 || beat===11 || beat===12){
    ring(toX(-1),mid,33,'gold',5,h)
    line(toX(-1),mid+36,toX(-1),553,'gold',3,h)
    text('Group center',toX(-1),593,40,'gold',h)
+   // An inset compares the three rises for the same illustrative turn.
+   const v=win(.11,.21,p)*(1-win(.68,.76,p))
+   rect(509,621,582,269,'bg',.95*v,17)
+   text('For the same turn',800,660,34,'ink',v)
+   line(605,815,995,815,'soft',2,v)
+   line(605,755,995,755,'gold',2,v,8)
+   for(const [x,height] of [[675,82],[800,60],[925,38]]){
+     rect(x-16,815-height,32,height,'blue',v,3)
+   }
+   text('more',675,855,30,'blue',v)
+   text('middle',800,855,30,'gold',v)
+   text('less',925,855,30,'blue',v)
    title('3  ×  1  =  3',465,125,59,'blue',win(.39,.6,p))
    title('1  ×  3  =  3',1135,125,59,'coral',win(.62,.8,p))
  }
@@ -106,7 +118,8 @@ if(beat===5||beat===6||beat===7||beat===10){
    text('Drop',x2+122,mid-79,43,'coral',a)
  }
  if(beat===6||beat===10){
-   title(beat===6?'How many copies fit?':'The same energy',800,108,58)
+   const oldTitle=beat===6?1:1-win(spoken('That three',.46)-.065,spoken('That three',.46),p)
+   title(beat===6?'How many copies fit?':'The same energy',800,108,58,'ink',oldTitle)
    for(let i=0;i<3;i++){
      const f=beat===6?win(.13+.104*i,.38+.104*i,p):1
      const x=mix(x1-162,x2+81,f),y=mix(y1,mid+drop*i,f)
@@ -115,6 +128,31 @@ if(beat===5||beat===6||beat===7||beat===10){
    const yes=beat===6?win(.67,.83,p):1
    text(beat===6?'Up 1':'3 blocks  ×  1 step',450,206,39,'blue',yes)
    text(beat===6?'Down 3':'1 block  ×  3 steps',1170,206,39,'coral',yes)
+ }
+ if(beat===10){
+   const start=spoken('That three',.46),end=spoken('but if I',.82)
+   const alpha=win(start-.03,start+.055,p)
+   // Follow the three real screw positions through the same rigid turn.
+   // Heights on the left sum to the descent on the right at every angle.
+   const sweep=win(start+.04,end-.08,p),settle=win(end-.08,end+.04,p)
+   const phi=Math.PI/12*(1-1.68*sweep+.68*settle)
+   const dx=unit*Math.cos(phi),dy=unit*Math.sin(phi)
+   rect(0,0,1600,900,'bg',alpha)
+   title('The same energy at every angle',800,107,56,'ink',alpha)
+   line(86,mid,1514,mid,'soft',3,.6*alpha,11)
+   line(center-1.62*dx,mid-1.62*dy,center+3.39*dx,mid+3.39*dy,'soft',16,alpha)
+   for(const d of [-1.365,-1,-.635,3]){
+     const x=center+d*dx,y=mid+d*dy,color=d<0?'blue':'coral'
+     line(x,mid,x,y,color,7,alpha)
+     ring(x,mid,10,color,3,alpha)
+     point(x,y,color,33,alpha)
+     point(x,y,'bg',8,alpha)
+   }
+   area([[center,mid],[center-48,mid+89],[center+48,mid+89]],'gold',alpha)
+   point(center,mid,'gold',15,alpha)
+   text('3 blocks  ×  1 space',403,750,41,'blue',alpha)
+   text('1 block  ×  3 spaces',1197,750,41,'coral',alpha)
+   text('=',800,750,50,'gold',alpha)
  }
  return
 }
@@ -133,11 +171,11 @@ if(beat===8||beat===9){
    dot(x,y-35,7,'gold')
  }
  for(let i=0;i<3;i++)brick(300+91*i,674-ready*103,'blue')
- brick(1180,674-other*309,'coral')
+ brick(1180,674-other*309,'blue')
  arrow(588,666,588,584,'blue',4,ready)
- arrow(1335,666,1335,377,'coral',4,other)
+ arrow(1335,666,1335,377,'blue',4,other)
  text('3 blocks up 1 step',410,769,42,'blue',ready)
- text('1 block up 3 steps',1180,769,42,'coral',other)
+ text('1 block up 3 steps',1180,769,42,'blue',other)
  if(beat===9){
   for(let i=0;i<3;i++){
    const a=win(.16+.19*i,.36+.19*i,p)

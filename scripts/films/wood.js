@@ -84,3 +84,4 @@ if(wide>0){
  text('A second path',298,665,42,'gold',win(4.16,4.49))
  line(466,663,603,650,'gold',3,win(4.16,4.49))
 }
+if(t<1){const a=win(.015,.09,p),s=words.includes('subtract')?at('subtract'):.24,answer=words.includes('We get')?at('We get'):.48;rect(442,770,716,91,'bg',.93*a,8);text(p<s?'101 kPa':p<answer?'101 − 1,440 kPa':'101 − 1,440 = −1,339 kPa',800,816,40,'gold',a)}

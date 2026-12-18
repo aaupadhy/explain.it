@@ -17,7 +17,7 @@ header('Is ten dollars the best you can do?',A(.06,.3,2.02,2.25))
 header('One possible curve',A(2.31,2.6,3.07,3.25))
 header('Same neighborhood. A very different answer.',A(3.32,3.61,4.15,4.42))
 header('A local minimum',A(4.44,4.60,5.02,5.26))
-header('What if the cost is convex?',A(5.33,5.54,6.12,6.36))
+header('Could this curve be convex?',A(5.08,5.25,6.12,6.36))
 header('This curve breaks the promise',A(6.38,6.58,7.04,7.25))
 header('Can any curve fit?',A(7.28,7.51,8.07,8.23))
 header('How much of the discount have we earned?',A(9.28,9.52,10.08,10.29))
@@ -52,7 +52,7 @@ if(sceneAlpha>.001){
     if(run>0)point(X(move),Y(F(move)),col,11,run)
   }
   const b=W(3.52,3.8)*a
-  const through=W(5.6,5.96)
+  const through=W(5.28,5.55)
   const spoiler=A(6.05,6.34,7.1,7.5)
   if(spoiler>0){
     const top=sample(u=>[X(u),Y(F(u))],.001,.512,100).filter((p,i)=>p[1]<=Y(H(.001+.511*i/100)))

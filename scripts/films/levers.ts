@@ -18,7 +18,7 @@ const opening: Cue[] = [
     'An even start?',
   ],
   [
-    'Let me level it again. I’ll slide yours out. Watch it pass the second mark. Now I’ll stop at the third. What do you think will happen when I let go?',
+    'I’ve leveled it again. I’ll slide yours out. Watch it pass the second mark. Now I’ll stop at the third. What do you think will happen when I let go?',
     'Try the third mark',
     3,
   ],
@@ -50,13 +50,13 @@ const measure: Cue[] = [
     'The same cost',
   ],
   [
-    'Run the orange trip downhill. It gives back exactly what it costs to lift the blue group. The bare beam balances by itself. So I can turn it with a push, but gravity has no reason to turn it either way. Let go from rest, and it stays put.',
+    'The bare beam balances on its own. Let’s ignore friction. Orange gives back exactly the energy we need to lift the blue blocks. That three to one trade holds all the way through the turn. I can turn the beam with a push, but if I let go from rest, it stays put.',
     'Where the energy goes',
   ],
 ]
 const payoff: Cue[] = [
   [
-    'With identical blocks on a level beam, here’s a shortcut. Look at the middle screw. That’s the center of the whole blue group. Three blocks, times one space to that center. On your side, one block times three spaces. A tie.',
+    'Look at the three blue screws. The far one rises a bit more than the middle one. The near one rises just as much less. The blocks weigh the same, so those differences cancel. Three blocks at one space balance one block at three spaces.',
     'Compare the two sides',
   ],
   [
@@ -78,7 +78,7 @@ const payoff: Cue[] = [
     2.5,
   ],
   [
-    'Close to the crate. That gives your hand the long end. You can push less hard. And where do you pay for that? Watch how far your hand travels to lift the crate just a little.',
+    'Close to the crate. Watch your hand. It has to move much farther than the crate rises. That extra distance lets a smaller push supply the same energy.',
     'The price of a longer arm',
   ],
 ]

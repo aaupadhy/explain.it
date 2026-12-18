@@ -35,7 +35,7 @@ const segments = [
       'What a local minimum tells you',
     ],
     [
-      'Here’s one extra promise. The cost is convex. Pick any two points on the graph and stretch a string between them. The graph can touch that string, but it can never poke above it. Try that from ten dollars to six.',
+      'Suppose I claim this cost is convex. Test my claim. Stretch a string from ten dollars to six. A convex graph can touch that string, but it can’t rise above it.',
       'What does convexity rule out?',
     ],
     [
@@ -118,7 +118,7 @@ const segments = [
         'A gap in the choices',
       ],
       [
-        'Now suppose you can split the order. The first plan takes two hours on one machine and one on the other. The second takes eight and three. To do half the job each way, halve both schedules, then add. You get five hours and two.',
+        'Let’s see what splitting an order really means. Forget prices for a moment. Each dot now gives the hours on two machines. Either schedule fills the whole order. One takes two hours and one hour. The other takes eight and three. If we do half the job each way, we need half of each schedule. Add those halves and we get five hours and two.',
         'Mix both coordinates together',
       ],
       [
@@ -126,7 +126,7 @@ const segments = [
         'The first promise is about choices',
       ],
       [
-        'Call your plan x, the cheaper one y, and the mix z. Walk a fraction t of the full distance. To stay inside a circle of radius r, just choose t smaller than the radius divided by the length of the trip.',
+        'Call your plan x, the cheaper plan y, and our mix z. Choose t between zero and one to stay on the segment. The distance from x to z is t times the distance to y. To stay inside the local radius r, also take t smaller than r divided by that distance.',
         'A short enough step',
       ],
       [

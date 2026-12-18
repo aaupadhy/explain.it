@@ -1619,7 +1619,7 @@
               }
             },
             {
-              "say": "It’s like trading a two-point coin for a one-point coin. We moved the same number of spaces, but each space has a different price.",
+              "say": "It’s like adding a two-point coin to your pile and taking away a one-point coin. You still have one extra point.",
               "visual": {
                 "headline": "Count what each step is worth",
                 "kind": "drawing",
@@ -2894,8 +2894,8 @@
                   {
                     "size": 21,
                     "color": "blue",
-                    "start": 0.35,
-                    "end": 0.8,
+                    "start": 0.274,
+                    "end": 0.36,
                     "move": [
                       -36.5,
                       0
@@ -2920,7 +2920,8 @@
                   {
                     "size": 5,
                     "color": "blue",
-                    "end": 0.72,
+                    "start": 0.269,
+                    "end": 0.364,
                     "kind": "arrow",
                     "at": [
                       331,
@@ -3119,6 +3120,7 @@
                   {
                     "size": 45,
                     "color": "gold",
+                    "start": 0.32,
                     "still": true,
                     "kind": "label",
                     "at": [
@@ -3126,14 +3128,83 @@
                       481
                     ],
                     "text": "½, then ¼"
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "arrow",
+                    "at": [
+                      250,
+                      97
+                    ],
+                    "to": [
+                      228,
+                      97
+                    ]
+                  },
+                  {
+                    "size": 4,
+                    "color": "blue",
+                    "still": true,
+                    "kind": "arrow",
+                    "at": [
+                      854,
+                      97
+                    ],
+                    "to": [
+                      876,
+                      97
+                    ]
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "arrow",
+                    "at": [
+                      250,
+                      293
+                    ],
+                    "to": [
+                      228,
+                      293
+                    ]
+                  },
+                  {
+                    "size": 4,
+                    "color": "coral",
+                    "still": true,
+                    "kind": "arrow",
+                    "at": [
+                      854,
+                      293
+                    ],
+                    "to": [
+                      876,
+                      293
+                    ]
+                  },
+                  {
+                    "size": 38,
+                    "color": "gold",
+                    "end": 0.32,
+                    "still": true,
+                    "hideAfter": true,
+                    "kind": "label",
+                    "at": [
+                      500,
+                      481
+                    ],
+                    "text": "Halfway to 1 is ½"
                   }
                 ]
               }
             },
             {
-              "say": "Now give your friend a move. Blue up one, orange down one. That pair of changes is a direction. You can follow it even if you start somewhere else.",
+              "say": "A setting tells your friend where to put the knobs. A move tells them what to change. Try blue up one, orange down one. You can make that move from lots of different places.",
               "visual": {
-                "headline": "A move has two parts",
+                "headline": "A setting is a place; a move is a change",
                 "kind": "drawing",
                 "engine": "manim",
                 "parts": [
@@ -3568,444 +3639,136 @@
               }
             },
             {
-              "say": "You can add moves by doing one after the other. You can also take half a move by halving both steps. That’s how arrows work in a vector space.",
+              "say": "Try two moves. Blue up one. Then up one more. Together, that’s blue up two. We’ve just added two moves. We can also take half a move by halving every step. A list of steps like this is called a vector.",
               "visual": {
-                "headline": "Half a move",
+                "headline": "Two moves add to one bigger move",
                 "kind": "drawing",
                 "engine": "manim",
                 "parts": [
                   {
-                    "size": 41,
+                    "size": 43,
                     "color": "blue",
                     "still": true,
                     "kind": "label",
                     "at": [
-                      108,
-                      97
+                      500,
+                      70
                     ],
-                    "text": "Blue"
+                    "text": "Blue: two moves"
                   },
                   {
                     "size": 6,
                     "color": "blue",
-                    "still": true,
-                    "kind": "line",
-                    "at": [
-                      228,
-                      97
-                    ],
-                    "to": [
-                      876,
-                      97
-                    ]
-                  },
-                  {
-                    "size": 4,
-                    "color": "blue",
-                    "still": true,
-                    "kind": "line",
-                    "at": [
-                      258,
-                      84
-                    ],
-                    "to": [
-                      258,
-                      110
-                    ]
-                  },
-                  {
-                    "size": 32,
-                    "color": "soft",
-                    "still": true,
-                    "kind": "label",
-                    "at": [
-                      258,
-                      150
-                    ],
-                    "text": "0"
-                  },
-                  {
-                    "size": 4,
-                    "color": "blue",
-                    "still": true,
-                    "kind": "line",
-                    "at": [
-                      404,
-                      84
-                    ],
-                    "to": [
-                      404,
-                      110
-                    ]
-                  },
-                  {
-                    "size": 32,
-                    "color": "soft",
-                    "still": true,
-                    "kind": "label",
-                    "at": [
-                      404,
-                      150
-                    ],
-                    "text": "1"
-                  },
-                  {
-                    "size": 4,
-                    "color": "blue",
-                    "still": true,
-                    "kind": "line",
-                    "at": [
-                      550,
-                      84
-                    ],
-                    "to": [
-                      550,
-                      110
-                    ]
-                  },
-                  {
-                    "size": 32,
-                    "color": "soft",
-                    "still": true,
-                    "kind": "label",
-                    "at": [
-                      550,
-                      150
-                    ],
-                    "text": "2"
-                  },
-                  {
-                    "size": 4,
-                    "color": "blue",
-                    "still": true,
-                    "kind": "line",
-                    "at": [
-                      696,
-                      84
-                    ],
-                    "to": [
-                      696,
-                      110
-                    ]
-                  },
-                  {
-                    "size": 32,
-                    "color": "soft",
-                    "still": true,
-                    "kind": "label",
-                    "at": [
-                      696,
-                      150
-                    ],
-                    "text": "3"
-                  },
-                  {
-                    "size": 4,
-                    "color": "blue",
-                    "still": true,
-                    "kind": "line",
-                    "at": [
-                      842,
-                      84
-                    ],
-                    "to": [
-                      842,
-                      110
-                    ]
-                  },
-                  {
-                    "size": 32,
-                    "color": "soft",
-                    "still": true,
-                    "kind": "label",
-                    "at": [
-                      842,
-                      150
-                    ],
-                    "text": "4"
-                  },
-                  {
-                    "size": 21,
-                    "color": "blue",
-                    "start": 0.03,
-                    "end": 0.68,
-                    "move": [
-                      73,
-                      0
-                    ],
-                    "still": true,
-                    "kind": "dot",
-                    "at": [
-                      550,
-                      97
-                    ]
-                  },
-                  {
-                    "size": 22,
-                    "color": "blue",
-                    "still": true,
-                    "kind": "ring",
-                    "at": [
-                      550,
-                      97
-                    ]
-                  },
-                  {
-                    "size": 5,
-                    "color": "blue",
-                    "end": 0.72,
+                    "start": 0.064,
+                    "end": 0.16,
                     "kind": "arrow",
                     "at": [
-                      550,
-                      56
+                      140,
+                      190
                     ],
                     "to": [
-                      623,
-                      56
+                      430,
+                      190
                     ]
                   },
                   {
-                    "size": 41,
-                    "color": "coral",
-                    "still": true,
+                    "size": 36,
+                    "color": "blue",
+                    "start": 0.064,
+                    "end": 0.16,
                     "kind": "label",
                     "at": [
-                      108,
-                      293
+                      285,
+                      145
                     ],
-                    "text": "Orange"
+                    "text": "+1"
                   },
                   {
                     "size": 6,
-                    "color": "coral",
-                    "still": true,
-                    "kind": "line",
-                    "at": [
-                      228,
-                      293
-                    ],
-                    "to": [
-                      876,
-                      293
-                    ]
-                  },
-                  {
-                    "size": 4,
-                    "color": "coral",
-                    "still": true,
-                    "kind": "line",
-                    "at": [
-                      258,
-                      280
-                    ],
-                    "to": [
-                      258,
-                      306
-                    ]
-                  },
-                  {
-                    "size": 32,
-                    "color": "soft",
-                    "still": true,
-                    "kind": "label",
-                    "at": [
-                      258,
-                      346
-                    ],
-                    "text": "0"
-                  },
-                  {
-                    "size": 4,
-                    "color": "coral",
-                    "still": true,
-                    "kind": "line",
-                    "at": [
-                      404,
-                      280
-                    ],
-                    "to": [
-                      404,
-                      306
-                    ]
-                  },
-                  {
-                    "size": 32,
-                    "color": "soft",
-                    "still": true,
-                    "kind": "label",
-                    "at": [
-                      404,
-                      346
-                    ],
-                    "text": "1"
-                  },
-                  {
-                    "size": 4,
-                    "color": "coral",
-                    "still": true,
-                    "kind": "line",
-                    "at": [
-                      550,
-                      280
-                    ],
-                    "to": [
-                      550,
-                      306
-                    ]
-                  },
-                  {
-                    "size": 32,
-                    "color": "soft",
-                    "still": true,
-                    "kind": "label",
-                    "at": [
-                      550,
-                      346
-                    ],
-                    "text": "2"
-                  },
-                  {
-                    "size": 4,
-                    "color": "coral",
-                    "still": true,
-                    "kind": "line",
-                    "at": [
-                      696,
-                      280
-                    ],
-                    "to": [
-                      696,
-                      306
-                    ]
-                  },
-                  {
-                    "size": 32,
-                    "color": "soft",
-                    "still": true,
-                    "kind": "label",
-                    "at": [
-                      696,
-                      346
-                    ],
-                    "text": "3"
-                  },
-                  {
-                    "size": 4,
-                    "color": "coral",
-                    "still": true,
-                    "kind": "line",
-                    "at": [
-                      842,
-                      280
-                    ],
-                    "to": [
-                      842,
-                      306
-                    ]
-                  },
-                  {
-                    "size": 32,
-                    "color": "soft",
-                    "still": true,
-                    "kind": "label",
-                    "at": [
-                      842,
-                      346
-                    ],
-                    "text": "4"
-                  },
-                  {
-                    "size": 21,
-                    "color": "coral",
-                    "start": 0.03,
-                    "end": 0.68,
-                    "move": [
-                      -73,
-                      0
-                    ],
-                    "still": true,
-                    "kind": "dot",
-                    "at": [
-                      550,
-                      293
-                    ]
-                  },
-                  {
-                    "size": 22,
-                    "color": "coral",
-                    "still": true,
-                    "kind": "ring",
-                    "at": [
-                      550,
-                      293
-                    ]
-                  },
-                  {
-                    "size": 5,
-                    "color": "coral",
-                    "end": 0.72,
+                    "color": "blue",
+                    "start": 0.18,
+                    "end": 0.29,
                     "kind": "arrow",
                     "at": [
-                      550,
-                      252
+                      430,
+                      190
                     ],
                     "to": [
-                      477,
-                      252
+                      720,
+                      190
                     ]
                   },
                   {
-                    "size": 1.5,
-                    "color": "soft",
-                    "still": true,
-                    "kind": "line",
-                    "at": [
-                      39,
-                      397
-                    ],
-                    "to": [
-                      948,
-                      397
-                    ]
-                  },
-                  {
-                    "size": 37,
+                    "size": 36,
                     "color": "blue",
-                    "still": true,
+                    "start": 0.18,
+                    "end": 0.29,
                     "kind": "label",
                     "at": [
-                      177,
-                      475
+                      575,
+                      145
                     ],
-                    "text": "Up ½"
+                    "text": "+1"
                   },
                   {
-                    "size": 37,
-                    "color": "coral",
-                    "still": true,
-                    "kind": "label",
-                    "at": [
-                      496,
-                      475
-                    ],
-                    "text": "Down ½"
-                  },
-                  {
-                    "size": 37,
+                    "size": 6,
                     "color": "gold",
-                    "still": true,
+                    "start": 0.3,
+                    "end": 0.45,
+                    "kind": "arrow",
+                    "at": [
+                      140,
+                      325
+                    ],
+                    "to": [
+                      720,
+                      325
+                    ]
+                  },
+                  {
+                    "size": 40,
+                    "color": "gold",
+                    "start": 0.3,
+                    "end": 0.45,
                     "kind": "label",
                     "at": [
-                      815,
-                      475
+                      430,
+                      383
                     ],
-                    "text": "Adds ½"
+                    "text": "Together: +2"
+                  },
+                  {
+                    "size": 6,
+                    "color": "gold",
+                    "start": 0.68,
+                    "end": 0.77,
+                    "kind": "arrow",
+                    "at": [
+                      140,
+                      472
+                    ],
+                    "to": [
+                      430,
+                      472
+                    ]
+                  },
+                  {
+                    "size": 33,
+                    "color": "ink",
+                    "start": 0.74,
+                    "end": 0.82,
+                    "kind": "label",
+                    "at": [
+                      674,
+                      472
+                    ],
+                    "text": "Half of +2 gives +1"
                   }
                 ]
               }
             },
             {
-              "say": "Put the words together. A finite dimensional real vector space lets us describe the whole position with a fixed number of number lines, and combine moves like these.",
+              "say": "Here’s our long name. A finite-dimensional real vector space. Finite because we need just two numbers, one for each knob. Real because each knob can slide anywhere on its number line. And our moves form a vector space. We can add them, or stretch them, shrink them, and even reverse them.",
               "visual": {
                 "headline": "A finite-dimensional real vector space",
                 "kind": "drawing",
@@ -4348,13 +4111,423 @@
                   {
                     "size": 45,
                     "color": "gold",
+                    "end": 0.62,
                     "still": true,
+                    "hideAfter": true,
                     "kind": "label",
                     "at": [
                       500,
                       481
                     ],
                     "text": "Two numbers pin down a position"
+                  },
+                  {
+                    "size": 5,
+                    "color": "blue",
+                    "start": 0.62,
+                    "end": 0.8,
+                    "still": true,
+                    "hideAfter": true,
+                    "kind": "arrow",
+                    "at": [
+                      623,
+                      48
+                    ],
+                    "to": [
+                      769,
+                      48
+                    ]
+                  },
+                  {
+                    "size": 19,
+                    "color": "blue",
+                    "start": 0.62,
+                    "end": 0.8,
+                    "still": true,
+                    "hideAfter": true,
+                    "kind": "ring",
+                    "at": [
+                      769,
+                      97
+                    ]
+                  },
+                  {
+                    "size": 5,
+                    "color": "coral",
+                    "start": 0.62,
+                    "end": 0.8,
+                    "still": true,
+                    "hideAfter": true,
+                    "kind": "arrow",
+                    "at": [
+                      477,
+                      244
+                    ],
+                    "to": [
+                      331,
+                      244
+                    ]
+                  },
+                  {
+                    "size": 19,
+                    "color": "coral",
+                    "start": 0.62,
+                    "end": 0.8,
+                    "still": true,
+                    "hideAfter": true,
+                    "kind": "ring",
+                    "at": [
+                      331,
+                      293
+                    ]
+                  },
+                  {
+                    "size": 38,
+                    "color": "gold",
+                    "start": 0.62,
+                    "end": 0.8,
+                    "still": true,
+                    "hideAfter": true,
+                    "kind": "label",
+                    "at": [
+                      188,
+                      475
+                    ],
+                    "text": "Move"
+                  },
+                  {
+                    "size": 38,
+                    "color": "blue",
+                    "start": 0.62,
+                    "end": 0.8,
+                    "still": true,
+                    "hideAfter": true,
+                    "kind": "label",
+                    "at": [
+                      497,
+                      475
+                    ],
+                    "text": "Blue   +1"
+                  },
+                  {
+                    "size": 38,
+                    "color": "coral",
+                    "start": 0.62,
+                    "end": 0.8,
+                    "still": true,
+                    "hideAfter": true,
+                    "kind": "label",
+                    "at": [
+                      808,
+                      475
+                    ],
+                    "text": "Orange   −1"
+                  },
+                  {
+                    "size": 5,
+                    "color": "blue",
+                    "start": 0.8,
+                    "end": 0.855,
+                    "still": true,
+                    "hideAfter": true,
+                    "kind": "arrow",
+                    "at": [
+                      623,
+                      48
+                    ],
+                    "to": [
+                      842,
+                      48
+                    ]
+                  },
+                  {
+                    "size": 19,
+                    "color": "blue",
+                    "start": 0.8,
+                    "end": 0.855,
+                    "still": true,
+                    "hideAfter": true,
+                    "kind": "ring",
+                    "at": [
+                      842,
+                      97
+                    ]
+                  },
+                  {
+                    "size": 5,
+                    "color": "coral",
+                    "start": 0.8,
+                    "end": 0.855,
+                    "still": true,
+                    "hideAfter": true,
+                    "kind": "arrow",
+                    "at": [
+                      477,
+                      244
+                    ],
+                    "to": [
+                      258,
+                      244
+                    ]
+                  },
+                  {
+                    "size": 19,
+                    "color": "coral",
+                    "start": 0.8,
+                    "end": 0.855,
+                    "still": true,
+                    "hideAfter": true,
+                    "kind": "ring",
+                    "at": [
+                      258,
+                      293
+                    ]
+                  },
+                  {
+                    "size": 38,
+                    "color": "gold",
+                    "start": 0.8,
+                    "end": 0.855,
+                    "still": true,
+                    "hideAfter": true,
+                    "kind": "label",
+                    "at": [
+                      188,
+                      475
+                    ],
+                    "text": "Stretch"
+                  },
+                  {
+                    "size": 38,
+                    "color": "blue",
+                    "start": 0.8,
+                    "end": 0.855,
+                    "still": true,
+                    "hideAfter": true,
+                    "kind": "label",
+                    "at": [
+                      497,
+                      475
+                    ],
+                    "text": "Blue   +1.5"
+                  },
+                  {
+                    "size": 38,
+                    "color": "coral",
+                    "start": 0.8,
+                    "end": 0.855,
+                    "still": true,
+                    "hideAfter": true,
+                    "kind": "label",
+                    "at": [
+                      808,
+                      475
+                    ],
+                    "text": "Orange   −1.5"
+                  },
+                  {
+                    "size": 5,
+                    "color": "blue",
+                    "start": 0.855,
+                    "end": 0.92,
+                    "still": true,
+                    "hideAfter": true,
+                    "kind": "arrow",
+                    "at": [
+                      623,
+                      48
+                    ],
+                    "to": [
+                      696,
+                      48
+                    ]
+                  },
+                  {
+                    "size": 19,
+                    "color": "blue",
+                    "start": 0.855,
+                    "end": 0.92,
+                    "still": true,
+                    "hideAfter": true,
+                    "kind": "ring",
+                    "at": [
+                      696,
+                      97
+                    ]
+                  },
+                  {
+                    "size": 5,
+                    "color": "coral",
+                    "start": 0.855,
+                    "end": 0.92,
+                    "still": true,
+                    "hideAfter": true,
+                    "kind": "arrow",
+                    "at": [
+                      477,
+                      244
+                    ],
+                    "to": [
+                      404,
+                      244
+                    ]
+                  },
+                  {
+                    "size": 19,
+                    "color": "coral",
+                    "start": 0.855,
+                    "end": 0.92,
+                    "still": true,
+                    "hideAfter": true,
+                    "kind": "ring",
+                    "at": [
+                      404,
+                      293
+                    ]
+                  },
+                  {
+                    "size": 38,
+                    "color": "gold",
+                    "start": 0.855,
+                    "end": 0.92,
+                    "still": true,
+                    "hideAfter": true,
+                    "kind": "label",
+                    "at": [
+                      188,
+                      475
+                    ],
+                    "text": "Half the move"
+                  },
+                  {
+                    "size": 38,
+                    "color": "blue",
+                    "start": 0.855,
+                    "end": 0.92,
+                    "still": true,
+                    "hideAfter": true,
+                    "kind": "label",
+                    "at": [
+                      497,
+                      475
+                    ],
+                    "text": "Blue   +0.5"
+                  },
+                  {
+                    "size": 38,
+                    "color": "coral",
+                    "start": 0.855,
+                    "end": 0.92,
+                    "still": true,
+                    "hideAfter": true,
+                    "kind": "label",
+                    "at": [
+                      808,
+                      475
+                    ],
+                    "text": "Orange   −0.5"
+                  },
+                  {
+                    "size": 5,
+                    "color": "blue",
+                    "start": 0.92,
+                    "end": 1,
+                    "still": true,
+                    "hideAfter": false,
+                    "kind": "arrow",
+                    "at": [
+                      623,
+                      48
+                    ],
+                    "to": [
+                      477,
+                      48
+                    ]
+                  },
+                  {
+                    "size": 19,
+                    "color": "blue",
+                    "start": 0.92,
+                    "end": 1,
+                    "still": true,
+                    "hideAfter": false,
+                    "kind": "ring",
+                    "at": [
+                      477,
+                      97
+                    ]
+                  },
+                  {
+                    "size": 5,
+                    "color": "coral",
+                    "start": 0.92,
+                    "end": 1,
+                    "still": true,
+                    "hideAfter": false,
+                    "kind": "arrow",
+                    "at": [
+                      477,
+                      244
+                    ],
+                    "to": [
+                      623,
+                      244
+                    ]
+                  },
+                  {
+                    "size": 19,
+                    "color": "coral",
+                    "start": 0.92,
+                    "end": 1,
+                    "still": true,
+                    "hideAfter": false,
+                    "kind": "ring",
+                    "at": [
+                      623,
+                      293
+                    ]
+                  },
+                  {
+                    "size": 38,
+                    "color": "gold",
+                    "start": 0.92,
+                    "end": 1,
+                    "still": true,
+                    "hideAfter": false,
+                    "kind": "label",
+                    "at": [
+                      188,
+                      475
+                    ],
+                    "text": "Reverse"
+                  },
+                  {
+                    "size": 38,
+                    "color": "blue",
+                    "start": 0.92,
+                    "end": 1,
+                    "still": true,
+                    "hideAfter": false,
+                    "kind": "label",
+                    "at": [
+                      497,
+                      475
+                    ],
+                    "text": "Blue   −1"
+                  },
+                  {
+                    "size": 38,
+                    "color": "coral",
+                    "start": 0.92,
+                    "end": 1,
+                    "still": true,
+                    "hideAfter": false,
+                    "kind": "label",
+                    "at": [
+                      808,
+                      475
+                    ],
+                    "text": "Orange   +1"
                   }
                 ]
               }
@@ -4769,7 +4942,7 @@
                       177,
                       475
                     ],
-                    "text": "Down 1"
+                    "text": "2 per step"
                   },
                   {
                     "size": 37,
@@ -4780,7 +4953,7 @@
                       496,
                       475
                     ],
-                    "text": "Up 1"
+                    "text": "1 per step"
                   },
                   {
                     "size": 37,
@@ -4791,7 +4964,7 @@
                       815,
                       475
                     ],
-                    "text": "Score ?"
+                    "text": "6 → ?"
                   }
                 ]
               },

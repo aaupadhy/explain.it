@@ -1,289 +1,316 @@
 WEBVTT
 
-00:00:00.541 --> 00:00:02.865
-You and I each run a little machine.
+00:00:00.520 --> 00:00:03.724
+How can you make as much as I do and pay a smaller bill?
 
-00:00:02.865 --> 00:00:06.171
-Over six days, we both deliver eighteen litres.
+00:00:03.724 --> 00:00:06.407
+You and I run identical machines.
 
-00:00:06.171 --> 00:00:08.977
-And somehow I’ve paid a penalty every single day,
+00:00:06.407 --> 00:00:09.670
+Over six days, we each deliver eighteen litres.
 
-00:00:08.977 --> 00:00:10.680
-while you haven’t paid a cent.
+00:00:09.670 --> 00:00:12.994
+Yet I pay four dollars a day and you pay nothing.
 
-00:00:11.334 --> 00:00:14.878
+00:00:12.994 --> 00:00:16.177
+Finding the cheapest way to fill that order is an optimization
+
+00:00:16.177 --> 00:00:18.480
+problem. What did you do differently?
+
+00:00:19.134 --> 00:00:22.678
 Here’s the deal. We’re supposed to deliver three litres a day.
 
-00:00:14.878 --> 00:00:17.261
+00:00:22.678 --> 00:00:25.061
 My machine has two favorite settings.
 
-00:00:17.261 --> 00:00:18.963
+00:00:25.061 --> 00:00:26.763
 One litre, or five.
 
-00:00:19.621 --> 00:00:22.044
+00:00:27.421 --> 00:00:29.844
 On a one litre day, I’m short by two.
 
-00:00:22.044 --> 00:00:25.610
+00:00:29.844 --> 00:00:33.410
 For the penalty, take that distance and make a square out of it.
 
-00:00:25.610 --> 00:00:28.955
+00:00:33.410 --> 00:00:36.755
 Two by two. Each little square costs me a dollar.
 
-00:00:29.581 --> 00:00:32.671
+00:00:37.381 --> 00:00:40.471
 What about the day I make five? This time there’s too much.
 
-00:00:32.671 --> 00:00:35.480
+00:00:40.471 --> 00:00:43.280
 But look at the square. Same four dollars.
 
-00:00:36.114 --> 00:00:37.996
+00:00:43.914 --> 00:00:45.796
 So I alternate. One,
 
-00:00:37.996 --> 00:00:40.699
+00:00:45.796 --> 00:00:48.499
 five, one, five. Three litres a day,
 
-00:00:40.699 --> 00:00:43.822
+00:00:48.499 --> 00:00:51.622
 on average. What would you have to do to get that same average,
 
-00:00:43.822 --> 00:00:45.063
+00:00:51.622 --> 00:00:52.863
 and pay nothing?
 
-00:00:48.021 --> 00:00:51.455
+00:00:55.821 --> 00:00:59.255
 Of course. Set the machine to three and just leave it there.
 
-00:00:52.081 --> 00:00:54.767
+00:00:59.881 --> 00:01:02.567
 We’ve got two different meanings of average here.
 
-00:00:54.767 --> 00:00:57.613
+00:01:02.567 --> 00:01:05.413
 I ran both settings and averaged the bills.
 
-00:00:57.613 --> 00:01:00.780
+00:01:05.413 --> 00:01:08.580
 You averaged the settings, and then you got one bill.
 
-00:01:01.394 --> 00:01:03.257
+00:01:09.194 --> 00:01:11.057
 With this rule for charging us,
 
-00:01:03.257 --> 00:01:06.082
+00:01:11.057 --> 00:01:13.882
 those two operations give different answers.
 
-00:01:06.082 --> 00:01:08.346
+00:01:13.882 --> 00:01:16.146
 The question is, were you lucky?
 
-00:01:08.346 --> 00:01:12.613
+00:01:16.146 --> 00:01:20.413
 After all, I did pick two settings that land you exactly on target.
 
-00:01:13.687 --> 00:01:16.773
+00:01:21.487 --> 00:01:24.573
 I’m going to take that row of settings and put the price of each one
 
-00:01:16.773 --> 00:01:19.278
+00:01:24.573 --> 00:01:27.078
 right above it. Four dollars here,
 
-00:01:19.278 --> 00:01:21.722
+00:01:27.078 --> 00:01:29.522
 one dollar here, nothing in the middle.
 
-00:01:21.722 --> 00:01:24.247
+00:01:29.522 --> 00:01:32.047
 This curve is our entire price list.
 
-00:01:24.920 --> 00:01:27.464
+00:01:32.720 --> 00:01:35.264
 Your machine lives on the green curve.
 
-00:01:27.464 --> 00:01:29.848
+00:01:35.264 --> 00:01:37.648
 Mine jumps between these two dots.
 
-00:01:29.848 --> 00:01:32.051
+00:01:37.648 --> 00:01:39.851
 Now connect them with a straight line.
 
-00:01:32.051 --> 00:01:34.955
+00:01:39.851 --> 00:01:42.755
 What on earth does that line have to do with my bill?
 
-00:01:37.001 --> 00:01:39.865
+00:01:44.801 --> 00:01:47.665
 It’s hard to see when both prices are the same.
 
-00:01:39.865 --> 00:01:42.669
+00:01:47.665 --> 00:01:50.469
 So let me slide this setting from five to four.
 
-00:01:42.669 --> 00:01:46.155
+00:01:50.469 --> 00:01:53.955
 Now, my two bills are four dollars and one dollar.
 
-00:01:46.800 --> 00:01:48.681
+00:01:54.600 --> 00:01:56.481
 If I use each setting half the time,
 
-00:01:48.681 --> 00:01:50.702
+00:01:56.481 --> 00:01:58.502
 I average two dollars fifty.
 
-00:01:50.702 --> 00:01:54.924
+00:01:58.502 --> 00:02:02.724
 And there it is. Halfway across a straight line means halfway between
 
-00:01:54.924 --> 00:01:56.205
+00:02:02.724 --> 00:02:04.005
 the heights, too.
 
-00:01:56.847 --> 00:01:59.993
+00:02:04.647 --> 00:02:07.793
 Keep your eye on the very same vertical slice.
 
-00:01:59.993 --> 00:02:02.978
+00:02:07.793 --> 00:02:10.778
 What’s your setting now? It’s halfway from one to four.
 
-00:02:02.978 --> 00:02:06.083
+00:02:10.778 --> 00:02:13.883
 Two and a half. So you’re missing by half a litre.
 
-00:02:06.083 --> 00:02:08.347
+00:02:13.883 --> 00:02:16.147
 That little square costs you just a quarter.
 
-00:02:09.001 --> 00:02:13.129
+00:02:16.801 --> 00:02:20.929
 You still win. In fact the length of this little vertical segment is
 
-00:02:13.129 --> 00:02:16.455
+00:02:20.929 --> 00:02:24.255
 exactly how much you save each day, on average.
 
-00:02:17.100 --> 00:02:20.061
+00:02:24.900 --> 00:02:27.861
 Instead of fifty fifty, spend a third of the time at the right
 
-00:02:20.061 --> 00:02:22.823
+00:02:27.861 --> 00:02:30.623
 setting. I’ll call that fraction t.
 
-00:02:22.823 --> 00:02:24.743
+00:02:30.623 --> 00:02:32.543
 I’m a third of the way along the line.
 
-00:02:24.743 --> 00:02:28.205
+00:02:32.543 --> 00:02:36.005
 You’re directly below me. That puts you at two litres.
 
-00:02:28.847 --> 00:02:31.288
-Give me any two settings, a and b,
+00:02:36.667 --> 00:02:38.648
+Call the two settings a and b.
 
-00:02:31.288 --> 00:02:33.009
-and any fraction you like.
+00:02:38.648 --> 00:02:40.350
+Here they’re one and four.
 
-00:02:33.009 --> 00:02:36.390
-If your bill down on the curve never comes out higher than my average
+00:02:40.350 --> 00:02:42.411
+Our fraction t is one third.
 
-00:02:36.390 --> 00:02:40.272
-bill on the straight line, we call the cost function convex.
+00:02:42.411 --> 00:02:44.693
+So the average setting is two thirds of one,
 
-00:02:40.934 --> 00:02:43.458
+00:02:44.693 --> 00:02:47.355
+plus one third of four. That’s two.
+
+00:02:47.355 --> 00:02:50.757
+The straight line averages the bills with those same weights.
+
+00:02:50.757 --> 00:02:52.999
+When the curve never rises above the line,
+
+00:02:52.999 --> 00:02:54.900
+for any two settings and any mix,
+
+00:02:54.900 --> 00:02:56.822
+we call the cost convex.
+
+00:02:57.467 --> 00:02:59.992
 That straight segment is called a chord.
 
-00:02:43.458 --> 00:02:46.884
+00:02:59.992 --> 00:03:03.418
 The whole inequality on the screen just compares the heights of those
 
-00:02:46.884 --> 00:02:49.990
+00:03:03.418 --> 00:03:06.523
 two dots. Same horizontal position,
 
-00:02:49.990 --> 00:02:51.913
+00:03:06.523 --> 00:03:08.447
 two orders of doing things.
 
-00:02:52.927 --> 00:02:55.308
+00:03:09.460 --> 00:03:11.841
 We’ve only tried a few pairs of settings.
 
-00:02:55.308 --> 00:02:57.609
+00:03:11.841 --> 00:03:14.143
 So how could you know you always come out ahead,
 
-00:02:57.609 --> 00:03:00.531
+00:03:14.143 --> 00:03:17.064
 or at least tie? I want to do a bit of algebra,
 
-00:03:00.531 --> 00:03:02.172
+00:03:17.064 --> 00:03:18.705
 but on the gap itself.
 
-00:03:02.854 --> 00:03:04.998
+00:03:19.387 --> 00:03:21.532
 Let’s lift each saving out of the picture,
 
-00:03:04.998 --> 00:03:06.802
+00:03:21.532 --> 00:03:23.336
 and stand it up on its own.
 
-00:03:06.802 --> 00:03:09.788
+00:03:23.336 --> 00:03:26.322
 Where can you say for sure that the saving is zero?
 
-00:03:12.334 --> 00:03:15.757
+00:03:28.867 --> 00:03:32.291
 At the two ends. If I spend all my time on one setting,
 
-00:03:15.757 --> 00:03:18.761
+00:03:32.291 --> 00:03:35.294
 you and I are doing exactly the same thing.
 
-00:03:18.761 --> 00:03:21.163
+00:03:35.294 --> 00:03:37.697
 Let’s call those two settings a and b.
 
-00:03:21.780 --> 00:03:24.822
-The saving is a line minus our squared error.
+00:03:38.334 --> 00:03:42.517
+Call the setting x. The saving is the chord height minus the squared
 
-00:03:24.822 --> 00:03:27.023
-A straight line has no squared term,
+00:03:42.517 --> 00:03:45.400
+error. A line has no squared term.
 
-00:03:27.023 --> 00:03:30.905
-so the highest power that survives is negative x squared.
+00:03:45.400 --> 00:03:48.843
+So the saving is a quadratic whose leading term is negative x
 
-00:03:31.567 --> 00:03:34.092
-That tells us the entire formula.
+00:03:48.843 --> 00:03:49.763
+squared.
 
-00:03:34.092 --> 00:03:38.079
-A quadratic with those two zeros has to have these two factors.
+00:03:50.380 --> 00:03:53.463
+We already know the saving is zero at a and b.
 
-00:03:38.079 --> 00:03:41.947
-And the minus sign out front gives us the negative x squared.
+00:03:53.463 --> 00:03:57.325
+So its factors are x minus a and x minus b.
 
-00:03:42.601 --> 00:03:45.004
-Tuck that minus into the second factor.
+00:03:57.325 --> 00:04:00.228
+Their product begins with positive x squared;
 
-00:03:45.004 --> 00:03:49.111
-Look what’s happened. One factor is the distance from the left end.
+00:04:00.228 --> 00:04:03.530
+put a minus in front to match our negative x squared.
 
-00:03:49.111 --> 00:03:51.615
-The other is the distance to the right end.
+00:04:04.167 --> 00:04:07.072
+Tuck the minus sign into the second factor.
 
-00:03:51.615 --> 00:03:54.480
-Multiply two distances and what do you get?
+00:04:07.072 --> 00:04:11.478
+Between a and b, the first factor is the distance from the left end.
 
-00:03:56.854 --> 00:03:58.816
-Something that can’t be negative.
+00:04:11.478 --> 00:04:14.303
+The second is the distance to the right end.
 
-00:03:58.816 --> 00:04:01.779
-It even tells us the saving halfway across.
+00:04:14.303 --> 00:04:16.847
+What can you say about the sign of their product?
 
-00:04:01.779 --> 00:04:03.761
+00:04:19.220 --> 00:04:22.722
+It can’t be negative. Go back to settings one and four.
+
+00:04:22.722 --> 00:04:25.543
+Halfway across, we’re one and a half from each end.
+
+00:04:25.543 --> 00:04:27.604
 One and a half times one and a half.
 
-00:04:03.761 --> 00:04:06.563
+00:04:27.604 --> 00:04:30.305
 There’s our two dollars and twenty-five cents.
 
-00:04:07.560 --> 00:04:10.802
+00:04:31.327 --> 00:04:34.569
 There’s one way I could spoil your trick without changing a single
 
-00:04:10.802 --> 00:04:13.984
+00:04:34.569 --> 00:04:37.750
 price. What if I bolt a cover over the control,
 
-00:04:13.984 --> 00:04:16.305
+00:04:37.750 --> 00:04:40.072
 with holes only at one and five?
 
-00:04:18.467 --> 00:04:21.094
+00:04:42.234 --> 00:04:44.861
 You can still calculate an average of three.
 
-00:04:21.094 --> 00:04:23.319
+00:04:44.861 --> 00:04:47.086
 You just can’t set the machine to it.
 
-00:04:23.319 --> 00:04:26.247
+00:04:47.086 --> 00:04:50.013
 That’s a separate question about what we’re allowed to do.
 
-00:04:26.901 --> 00:04:30.326
+00:04:50.667 --> 00:04:54.093
 Take the cover off. If I can use any setting between a pair of
 
-00:04:30.326 --> 00:04:33.271
+00:04:54.093 --> 00:04:57.038
 allowed settings, and that works for every pair,
 
-00:04:33.271 --> 00:04:35.655
+00:04:57.038 --> 00:04:59.422
 we call the set of choices convex.
 
-00:04:36.320 --> 00:04:40.062
+00:05:00.087 --> 00:05:03.829
 Minimize a convex cost over a convex set of choices,
 
-00:04:40.062 --> 00:04:42.984
+00:05:03.829 --> 00:05:06.750
 and you have a convex optimization problem.
 
-00:04:42.984 --> 00:04:45.805
+00:05:06.750 --> 00:05:09.572
 Here’s why I care about those two promises.
 
-00:04:46.487 --> 00:04:48.289
+00:05:10.254 --> 00:05:12.056
 Say I offer you a price.
 
-00:04:48.289 --> 00:04:51.753
+00:05:12.056 --> 00:05:15.519
 You try every little adjustment you can make and can’t find a better
 
-00:04:51.753 --> 00:04:55.697
+00:05:15.519 --> 00:05:19.463
 one. How sure are you that I’m giving you the best deal anywhere?

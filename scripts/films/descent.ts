@@ -12,16 +12,17 @@ const rules: MotionScript['formulas'] = {
   one: ['\\eta=1', 'gold'],
   distance: ['e=x-3', 'blue'],
   shift: ['x_{\\rm new}=x-\\eta\\,2(x-3)', 'ink'],
+  gradient: ["f'(x)=2(x-3)=2e", 'gold'],
   sub: ['x_{\\rm new}-3=(x-3)-2\\eta(x-3)', 'ink'],
   error: ['e_{\\rm new}=e-2\\eta e', 'blue'],
   factor: ['e_{\\rm new}=(1-2\\eta)\\,e', 'ink'],
-  test: ['-1<1-2\\eta<1', 'ink'],
-  window: ['0<\\eta<1', 'mint'],
+  test: ['-1<1-2\\eta<1\\quad\\Rightarrow\\quad -2<-2\\eta<0', 'ink'],
+  window: ['1>\\eta>0\\quad\\Leftrightarrow\\quad 0<\\eta<1', 'mint'],
 }
 const sections = [
   await scene('direction', 'A dial, a bill and a slope', 'descent', rules, 0, [
     [
-      'See that little dial? It sets how many litres we make. I’ve hidden the entire price curve. All you can see is your setting, your bill, and one extra reading.',
+      'Can you find the cheapest setting on a machine if I hide the entire price curve? This dial sets how many litres we make. You get to see the current setting, the bill, and one extra reading.',
       'Can you tune it blind?',
     ],
     [
@@ -43,7 +44,7 @@ const sections = [
       2.2,
     ],
     [
-      'Five. Let me pull back the curtain. The gold line is what we expected. The curve is what we paid. The further you trust that straight line, the more expensive the surprise.',
+      'Five. Let me pull back the curtain. The gold line is what we expected. The curve is what we paid. On this curve, the further we go from zero, the more expensive the surprise.',
       'Meet the tangent',
     ],
   ]),
@@ -95,7 +96,7 @@ const sections = [
       'Same distance, opposite side',
     ],
     [
-      'Try it again and the mistake flips sides again. Watch it shrink. Now turn the dial up to one. We go from zero to six. Then right back to zero. What’s the difference between those two movies?',
+      'Repeat that step. We switch sides and the error shrinks. Now start over at zero and set the step size to one. We jump to six. Then right back to zero. What’s different about the size of the error?',
       'Shrinking or circling?',
       1.7,
     ],
@@ -116,7 +117,7 @@ const sections = [
       'The two special settings',
     ],
     [
-      'For every starting point to work, the multiplier has to sit strictly between minus one and one. Read off the matching stretch of the dial. Bigger than zero, smaller than one. That’s the entire answer for this curve.',
+      'Halve the error and it shrinks. At a factor of one, we stay put. At minus one, we bounce. Beyond those ends it grows. So the factor must lie strictly between minus one and one to shrink a nonzero error. For this curve, the step size is strictly between zero and one. The formula can try negative settings. A real machine can’t.',
       'Every stable step size',
     ],
     [
@@ -128,6 +129,13 @@ const sections = [
 ]
 await replaceLesson('descent', {
   title: 'How big a step?',
+  check: {
+    question:
+      'Let the mathematical setting x be any real number. Choose η = 1.1 and start at x = 0. Predict the first two settings and whether the run converges.',
+    answer:
+      'The first setting is 6.6. The next is −1.32. The absolute error grows by a factor of 1.2, so the iteration diverges even though the objective is convex. A real machine would need a rule for keeping settings feasible.',
+    hint: 'Multiply the signed error by −1.2 at each step.',
+  },
   sections,
   objective:
     'Turn a slope into an update. Work out exactly when the steps reach, overshoot or diverge from the minimum of a quadratic.',

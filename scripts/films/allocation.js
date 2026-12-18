@@ -1,5 +1,6 @@
 const b=Math.min(27,Math.floor(t-(p===1?.00001:0)))
 const title=(s,x=800,y=107,z=58,k='ink',a=1)=>text(s,x,y,z,k,a,'center','serif')
+const word=(s,f)=>words.includes(s)?at(s):f
 const num=x=>String(quantize(x,2)).replace('-','−')
 const cash=x=>'$'+Math.abs(x).toFixed(2)
 const cost=x=>x*x+2*(4-x)**2
@@ -24,7 +25,7 @@ function brace(x,y,w,c,a=1){
 }
 if(b<7){
  const low=574
- const u=b===4?win(.22,.61,p):b>=5?1:0
+ const u=b===4?win(.005,word('to three',.18)+.045,p):b>=5?1:0
  const a=b===0?4:b<3?3:4-u
  const d=b===2?3:b<5?0:win(0,.22,t-5)
  const left=167,k=95,mid=1018
@@ -54,7 +55,11 @@ if(b<7){
  }
  if(b===0)title('Which machine would you use?',800,770,52,'ink',win(.54,.87,p))
  if(b===2)tex('cost',800,804,49,win(.25,.6,p))
- if(b===1)tex('x',center,397,85,win(.12,.42,p))
+ if(b===1){
+   text('Green machine',309,218,40,'mint',win(.12,.26,p))
+   tex('x',755,401,71,win(.32,.53,p))
+   line(480,401,583,401,'mint',3,win(.32,.53,p))
+ }
  if(b===2)text('× 2',747,419,50,'ink',win(.2,.57,p))
  if(b===3||b===5)title('Total   '+cash(sum),800,821,47,'ink',b===5?win(.35,.63,p):1)
  if(b===4)title('4  +  3  =  7 dollars back',800,779,55,'coral',win(.54,.8,p))
@@ -117,6 +122,22 @@ function valley(x,draw=1){
   if(draw>0)point(h,Y(cost(x)),'gold',13,draw)
  }
 }
+if(b===18){
+ const slide=win(word('And look',.69)-.04,word('And look',.69)+.09,p)
+ if(slide<1){
+   title('Four litres in three equal shares',800,131,57,'ink',1-slide)
+   for(let i=0;i<3;i++){
+     const x=196+406*i, gold=i===2, color=gold?'gold':'mint'
+     const a=win(.005,.18,p)*(1-slide)
+     const tint=win(gold?word('One goes',.3):word('Two go',.48),gold?word('One goes',.3)+.08:word('Two go',.48)+.08,p)
+     rect(x,276,395,155,color,a*(.08+.2*tint),3)
+     text('4 / 3 L',x+197,354,47,color,a)
+     text(gold?'Gold':'Green',x+197,501,41,color,a*tint)
+   }
+   tex('solution',800,706,60,(1-slide)*win(.49,.66,p))
+   return
+ }
+}
 if(b===10||b===11||b===18||b===19||b===22){
  title(b===10?'Two plans, one price':b===11?'Could we go even lower?':b===18?'The midpoint, after all':b===19?'Why should I believe you?':'Exactly one cheapest split')
  valley(optimum,b===10?0:b===11?win(.16,.55,p):1)
@@ -124,7 +145,7 @@ if(b===10||b===11||b===18||b===19||b===22){
    const a=b===10?win(.43,.67,p):1
    ring(X(optimum),Y(11),13,'gold',4,a)
    if(b===10){
-    text('Average bill',X(optimum),Y(11)-69,37,'gold',a)
+    text('Average of the two bills',X(optimum),Y(11)-69,32,'gold',a)
     text('?',X(optimum),Y(11)+71,48,'ink',a)
    }
    if(b===11)line(X(optimum),Y(11)+12,X(optimum),Y(cost(optimum))-12,'gold',4,win(.18,.54,p))
@@ -163,7 +184,9 @@ if(b===12||b===13||b===14){
  return
 }
 if(b>=15&&b<=17){
- let x=b===15?2+win(.54,.9,p):b===16?3-.29*win(.15,.59,p):2.71+(optimum-2.71)*win(.02,.37,p)
+ // The displayed even-split calculation applies throughout this cue.
+ const other=word('If gold has the smaller rate',.02),left=word('slide to the left',.22)
+ let x=b===15?2:b===16?2+win(other,other+.09,p)-.29*win(left,left+.24,p):2.71+(optimum-2.71)*win(.02,.37,p)
  title(b===17?'When does trading stop?':'Marginal cost per litre',800,103,55)
  divider(x,229)
  for(const [u,c,m,label] of [[477,'mint',2*x,'Green'],[1123,'gold',4*(4-x),'Gold']]){
@@ -186,7 +209,7 @@ if(b>=15&&b<=17){
  return
 }
 if(b===20||b===21){
- const h=b===20?1.04*pulse(.16,.54,p)-1.25*pulse(.54,.97,p):win(.44,.65,p)/3-2*win(.72,.91,p)/3
+ const h=b===20?1.04*pulse(.16,.54,p)-1.25*pulse(.54,.97,p):win(.36,.44,p)/3-2*win(.64,.74,p)/3
  title(b===20?'Choose any rival split.':'How much more does it cost?')
  divider(optimum+h,266)
  const left=212+294*optimum
@@ -220,8 +243,9 @@ if(b===23){
  title(cash((4-x)*4)+' / L',1173,572,70,'gold')
  tex('even',800,774,63,win(.22,.52,p))
 }else if(b===26){
- text('New limit   '+num(x)+' L',800,426,47,'blue')
- tex('value',800,566,56)
+ text('New limit   '+num(x)+' L',800,409,45,'blue')
+ text('Still below the cheapest unrestricted split of 8/3 L',800,476,32,'ink',win(.4,.49,p))
+ tex('value',800,589,56)
  const a=win(.53,.75,p)
  title('Saving   '+cash(4*h)+'  −  '+cash(3*h*h)+'  =  '+cash(4*h-3*h*h),800,745,61,'mint',a)
 }else{

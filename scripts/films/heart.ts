@@ -14,7 +14,7 @@ const opening: Cue[] = [
     2.6,
   ],
   [
-    'My first guess would be once. Look. Up from the toe, into the heart, and off to the lungs. Pick up oxygen there, and come straight back down. Can you see anything wrong with that picture?',
+    'My first guess would be once. Let me draw that guess. From the toe, through the heart, up to the lungs for oxygen, then straight back to the toe. Is that really where the blood goes when it leaves the lungs?',
     'An appealing guess',
     2.1,
   ],
@@ -27,7 +27,7 @@ const opening: Cue[] = [
     'A second visit',
   ],
   [
-    'Why give it two pushes? Watch the pressure along our route. A gentle push is enough for the lungs. As blood flows through those tiny vessels, resistance makes the pressure fall. Now it’s back at the heart, ready for a much stronger push around the body.',
+    'Why give it two pushes? The lung circuit runs at lower pressure. Pressure falls as blood passes through its tiny vessels, so blood returns to the heart for a stronger push around the body.',
     'A fresh push',
   ],
 ]
@@ -45,7 +45,7 @@ const journey: Cue[] = [
     'One entrance, one exit',
   ],
   [
-    'The pulmonary artery carries it out to the lungs. See that thin wall? On one side there’s air you’ve just breathed in. On the other, there’s our cell. Oxygen crosses the wall, enters the blood and binds to a protein inside the cell.',
+    'The pulmonary artery carries our cell to the lungs. An artery takes blood away from the heart. This one carries blood low in oxygen. See that thin wall? Air on one side, blood on the other. Oxygen crosses it and binds to hemoglobin, a protein in our cell.',
     'From air to blood',
   ],
   [
@@ -77,7 +77,7 @@ const valves: Cue[] = [
     1.9,
   ],
   [
-    'Let me build a see-through model of that left pump. On the left is the atrium. The chamber in the middle plays the ventricle. On the right is the aorta. Our valves are two swinging doors. Those little stops only let them swing to the right.',
+    'Let me build a see-through model of the left pump. Atrium on the left, ventricle in the middle, aorta on the right. The swinging doors and stops model one-way valves. Real valves are flexible tissue, not doors with stops.',
     'A model with two doors',
   ],
   [
@@ -90,7 +90,7 @@ const valves: Cue[] = [
     3,
   ],
   [
-    'No. Both doors are shut. Watch the handle. I can push harder, but the liquid has nowhere to go. Inside your heart, there’s a moment when pressure rises in the ventricle while the volume of blood inside stays the same.',
+    'No. Both doors are shut. I can push harder on the held handle without moving it. Similarly, the heart muscle contracts and raises pressure while the closed valves keep the blood volume nearly constant.',
     'Both doors closed',
   ],
   [

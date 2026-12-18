@@ -46,8 +46,9 @@ function tangent(x,alpha=1){
  line(X(left),Y(f(left)),X(right),Y(f(right)),'gold',5.5,alpha)
 }
 if(b<5){
- const nudge=b===3?win(.48,.69,p):b===4?win(.29,.64,p):0
- const x=b===4?nudge:.1*nudge
+ const start=word('Let’s check',.57), price=word('Eight dollars',.67)
+ const reset=word('Start over',.26)
+ const x=b===3?.1*win(start-.035,price-.015,p):b===4?.1*(1-win(reset-.04,reset+.065,p)):0
  const visible=b===0?win(.15,.4,p):1
  dial(355,429,214,x,6,'Output · '+num(x)+' L','blue')
  title('Can you tune it blind?',800,107,65,'ink',b===0?win(.19,.56,p):1)
@@ -63,9 +64,9 @@ if(b<5){
    text('The rest of the price curve is hidden.',800,742,38,'soft',a)
  }else{
    const d=b===4?1:.1
-   const answer=b===2?0:b===3?win(.03,.27,p):win(.41,.57,p)
+   const answer=b===2?0:b===3?win(.03,.27,p):win(word('saving of',.62)-.045,word('six dollars',.69),p)
    const s=b===4?'1 litre':'0.1 litre'
-   title('Move right by '+s,554,742,51,'blue',b===2?win(.14,.46,p):1)
+   title('Move right by '+s,554,742,51,'blue',b===2?win(.14,.46,p):b===4?win(reset,reset+.08,p):1)
    text('Predicted saving',1082,706,35,'soft',1)
    text(answer>.45?'$'+(6*d).toFixed(2):'?',1082,780,54,'gold')
  }
@@ -86,7 +87,8 @@ if(b===5||b===6){
   text('$3',1297,333,67,'gold',a)
   text('Actual bill',1297,470,38,'mint',a)
   text('$4',1297,547,67,'mint',a)
-  text('A one-dollar gap',565,770,48,'ink',win(.6,.86,p))
+  text('Saving   $9 − $4 = $5',565,770,48,'ink',1-win(.5,.63,p))
+  text('A one-dollar gap',565,770,48,'ink',win(.64,.84,p))
  }else{
    tex('cost',565,98,59)
    tex('slope',1291,319,52,win(.16,.44,p))
@@ -110,7 +112,8 @@ if(b===7){
  return
 }
 if(b===11||b===12){
- const shrink=b===11?win(.18,.61,p):1
+ const shrink=b===11?win(word('When you halve',.24),word('cut in half',.67),p):1
+ text('First move     0 L  →  1.5 L',800,176,37,'soft')
  title('The bill is the square of the miss.',800,103,54)
  const x=435,y=669,w=432
  rect(x,y-w,w,w,'mint',.11)
@@ -150,10 +153,13 @@ function run(eta,step){
  return x
 }
 if(b>=8&&b<=16){
- const step=b===8?say('we subtract',.66):b===9?1:b===10?1+win(.03,.22,p)+win(.27,.43,p)+win(.48,.63,p)+win(.67,.86,p):b===13?win(.02,.26,p):b===14?0:b===15?win(.01,.26,p):1+win(.05,.18,p)+win(.20,.3,p)+win(.32,.43,p)
- const reset=b===16?pulse(.43,.58,p):0
- const eta=b<11?.25:b===13?.5:b===16&&p>=.52?1:.75
- const n=b===16&&p>=.52?win(.56,.69,p)+win(.72,.83,p):step
+ // Each new reading is an iterate, not an intermediate dial position.
+ const discrete=(phrase,fallback)=>p>=word(phrase,fallback)?1:0
+ const step=b===8?say('we subtract',.66):b===9?1:b===10?1+discrete('Three quarters',.03)+discrete('Run it again',.16)+discrete('And again',.28):b===13?win(0,word('three.',.1),p):b===14?0:b===15?win(0,word('four and a half',.14),p):0
+ const startOver=word('start over at zero',.39), jump=word('jump to six',.57), back=word('to zero.',.74)
+ const reset=b===16?pulse(startOver-.035,startOver+.04,p):0
+ const eta=b<11?.25:b===13?.5:b===16&&p>=startOver?1:.75
+ const n=b===16?(p<startOver?1+discrete('Repeat',.03)+discrete('switch sides',.19):win(jump-.025,word('six.',.65),p)+win(back,word('zero.',.76),p)):step
  bowl()
  const x=run(eta,n)
  if(b<=10)tex('step',561,97,53)
@@ -186,7 +192,7 @@ if(b===17||b===18){
  if(b===17)tex('shift',800,673,61,win(.65,.89,p))
  if(b===18){
    const r=win(.25,.45,p),s=win(.58,.77,p)
-   tex('shift',800,610,57,1-r)
+   tex('gradient',800,610,57,1-r)
    tex('sub',800,610,57,r)
    tex('error',800,763,64,s)
  }
@@ -194,9 +200,10 @@ if(b===17||b===18){
 }
 if(b>=19&&b<22){
  tex('factor',800,100,67)
- const eta=b===19?.25+.5*win(.56,.72,p):b===20?.75-.25*win(.05,.24,p)+.5*win(.45,.66,p):1
+ const eta=b===19?.25+.5*win(word('Here’s three',.55)-.04,word('quarters.',.64),p):b===20?.75-.25*win(0,word('middle',.12),p)+.5*win(word('At the far end',.46)-.03,word('negative one',.59),p):1
  const X=d=>281+d*1038
- const a=b===21?win(.14,.47,p):0
+ const condition=word('So the factor',.69)
+ const a=b===21?win(condition-.055,condition+.075,p):0
  line(X(0),300,X(1),300,'soft',4)
  line(X(0),497,X(1),497,'soft',4)
  for(let i=0;i<=4;i++){
@@ -217,8 +224,12 @@ if(b>=19&&b<22){
    line(X(0)+17,y,X(1)-17,y,'mint',10,a)
    for(const x of [X(0),X(1)]){dot(x,y,17,'bg',a);ring(x,y,16,'mint',4,a)}
   }
-  tex('test',800,676,52,win(.08,.3,p))
-  tex('window',800,785,56,win(.52,.79,p))
+  const stay=word('At a factor of one',.13), flip=word('At minus one',.26), grow=word('Beyond',.34)
+  const summary=p<stay?'× 0.5     4 → 2 → 1 → 0.5':p<flip?'× 1     4 → 4 → 4 → 4':p<grow?'× −1     4 → −4 → 4 → −4':'× −2     4 → −8 → 16 → −32'
+  text(summary,800,718,56,p<stay?'mint':'coral',1-a)
+  tex('test',800,676,50,a)
+  const range=word('For this curve',.74)
+  tex('window',800,785,56,win(range-.03,range+.085,p))
  }
  return
 }

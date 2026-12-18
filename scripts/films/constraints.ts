@@ -6,6 +6,11 @@ const math: MotionScript['formulas'] = {
   slope: ["f'(2)=-2", 'gold'],
   exact: ['1-2(x-2)', 'gold'],
   mix: ['z=2+t(x-2)', 'blue'],
+  compare: ['f(z)\\leq 1+t\\big(f(x)-1\\big)', 'blue'],
+  difference: ['f(z)-1\\leq t\\big(f(x)-1\\big)', 'ink'],
+  stretch: ['\\frac{f(z)-1}{t}\\leq f(x)-1', 'gold'],
+  proposalA: ['0-\\tfrac14(-6)=1.5', 'ink'],
+  proposalB: ['1.5-\\tfrac14(-3)=2.25', 'ink'],
   extended: ['1+\\frac{f(z)-1}{t}\\leq f(x)', 'ink'],
   limit: ["1+f'(2)\\,(x-2)\\leq f(x)", 'ink'],
   any: ["f(a)+f'(a)\\,(x-a)\\leq f(x)", 'ink'],
@@ -21,7 +26,7 @@ const sections = [
       2.1,
     ],
     [
-      'The slope wants to send us to the right. Lovely idea. There’s just one small problem. Every single move we can actually make is to the left.',
+      'Our only legal settings are zero through two litres. The slope wants to send us to the right. But from two, every move we can actually make goes left.',
       'Which moves are legal?',
     ],
     [
@@ -44,7 +49,7 @@ const sections = [
       'The point below the string',
     ],
     [
-      'Here’s the trick. Keep going along this second line, all the way out to zero. Does it end above nine dollars or below?',
+      'Suppose we keep going along this new gold line, all the way to zero. Don’t extend it just yet. Will it land above nine dollars or below?',
       'Extend the shorter line',
       2.4,
     ],
@@ -57,11 +62,11 @@ const sections = [
       'What if we hid the answer?',
     ],
     [
-      'Now I’ll slide the green point closer to the pin. A quarter of the way out. I have to stretch this little rise four times. A tenth of the way? Stretch it ten times. The new line still lands below the rival bill.',
+      'Let me bring the green point closer to the pin. A quarter of the way out. The line has to rise four times as far to reach the rival. A tenth of the way? Stretch the rise ten times. Both times, we still land below nine dollars. Is that guaranteed?',
       'Smaller steps, longer extensions',
     ],
     [
-      'Call the fraction of the trip we take, t. The little rise is the price at this new setting, z, minus one. To stretch that rise over the whole trip, divide it by t.',
+      'Call the fraction t, and the new setting z. Convexity says the bill at z is at most a fraction t of the way from our one dollar bill to the rival’s bill. Subtract one dollar. Now divide by t. It’s positive, so the inequality keeps its direction. Add the dollar back. That’s our extended line, still below the rival’s bill.',
       'A rise for the whole trip',
     ],
     [
@@ -83,7 +88,7 @@ const sections = [
       'Move the pin',
     ],
     [
-      'With several dials, point from your candidate to a rival. The slope along that trip is the dot product of the gradient with that arrow. It adds up the effects of changing each dial.',
+      'With several dials, a plan is a list of settings. Point from your candidate to a rival. For each dial, multiply its slope by the change in that dial. Add those products. That’s the dot product of the gradient with the arrow. It tells us how fast the bill starts changing as the fraction of the trip increases.',
       'Take the slope along one trip',
     ],
     [
@@ -93,7 +98,7 @@ const sections = [
   ]),
   await scene('projection', 'Catching an illegal step', 'constraints', math, 17, [
     [
-      'So how would a machine get to that answer? Let’s run our quarter step rule from zero. One and a half litres. So far, so good. The next proposal is two and a quarter.',
+      'Let’s see how a machine could find that answer. Our step size is a quarter. At zero the slope is minus six. Subtract a quarter of minus six and we get one and a half litres. The slope there is minus three. Subtract a quarter of that and we get two and a quarter. That’s a proposal. We can’t actually set the dial there.',
       'An impossible proposal',
     ],
     [

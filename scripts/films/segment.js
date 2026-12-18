@@ -82,8 +82,9 @@ if(diagram>0){
     point(mix(L,R,f),mix(top,low,f),'gold',10,a)
     text('$10',L,163,35,'coral',a,'center','mono')
     text('$6',R,359,35,'blue',a,'center','mono')
-    text('$9.60',L+64,327,38,'gold',a*W(6.19,6.47),'center','mono')
-    line(L+53,top+38,L+53,281,'gold',2.2,W(6.15,6.42)*a)
+    text('t = 0.1',389,172,35,'mint',a)
+    text('$9.60',L+53,327,38,'gold',a*W(6.19,6.47),'center','mono')
+    line(mix(L,R,f),top+38,mix(L,R,f),281,'gold',2.2,W(6.15,6.42)*a)
     tex('rival',1176,479,41,a*W(7.15,7.45))
   }
 }

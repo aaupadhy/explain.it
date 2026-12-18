@@ -28,7 +28,7 @@ const f: MotionScript['formulas'] = {
 const sections = [
   await scene('build', 'A machine twice as expensive', 'allocation', f, 0, [
     [
-      'Here’s the last order I’d like you to fill. Four litres by tonight. I’ve brought you two machines, and one of them costs twice as much to run as the other.',
+      'Here’s your last order. Four litres by tonight. You can split the work between two machines. For the same output, the gold one costs twice as much as the green one. Should you just do everything on green?',
       'Should we switch on the expensive machine?',
     ],
     [
@@ -45,7 +45,7 @@ const sections = [
       2.9,
     ],
     [
-      'Watch what comes off the green square. I get a strip of four dollars back, and another strip of three. That’s seven dollars to spend.',
+      'Green goes from four litres to three. Watch what comes off the green square. I get a strip of four dollars back, and another strip of three. That’s seven dollars to spend.',
       'Peel off the last litre',
     ],
     [
@@ -68,7 +68,7 @@ const sections = [
       2,
     ],
     [
-      'Green goes up by a dollar forty four, roughly. Gold comes down by a dollar more than that. Add the bills and we’re back at eleven dollars. Interesting. We’ve paid eleven dollars for two different splits.',
+      'At two and two we started at twelve dollars. Green goes up by about a dollar forty-four. Gold comes down by about two dollars forty-four. The combined bill drops by one dollar, to eleven. That’s what we paid at three and one. Two different splits, same bill.',
       'Twice at eleven dollars',
     ],
     [
@@ -145,7 +145,7 @@ const sections = [
       'Every feasible change costs money',
     ],
     [
-      'What would an extra tenth of a litre of capacity be worth? The rate difference suggests forty cents. The corners eat three of them. You should recognize that missing piece from the last lesson.',
+      'What would an extra tenth of a litre on green be worth? The rate difference predicts a saving of forty cents. But this is a finite move. Three times the square of a tenth adds three cents back to our bill. So we save thirty-seven cents.',
       'A price for the stop',
     ],
     [

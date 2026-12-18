@@ -9,7 +9,7 @@ const formulas: MotionScript['formulas'] = {
   cmp: ['g(\\lambda)\\leq L(x,\\lambda)\\leq f(x)', 'ink'],
   ok: ['0\\leq x\\leq2', 'blue'],
   slope: ['2(x-3)+\\lambda', 'gold'],
-  min: ['x=3-\\lambda/2', 'gold'],
+  min: ['x^*=\\max(0,3-\\lambda/2)', 'gold'],
   expand: ['x^2-4x+5', 'gold'],
   match: ['L(x,2)=(x-2)^2+1', 'gold'],
   left: ['g(2)=1', 'gold'],
@@ -23,7 +23,7 @@ const formulas: MotionScript['formulas'] = {
 const sections = [
   await scene('lower-bound', 'Sell me your unused capacity', 'duality', formulas, 0, [
     [
-      'I want to offer you a slightly strange deal. Your machine has a two litre limit. What if I let you go over it, provided you pay me a dollar for every extra litre?',
+      'What’s an extra litre of capacity worth? Our machine still has a two litre limit. Let’s try a deal on paper. I’ll let you go over the limit if you pay a dollar for each extra litre.',
       'Would you take this deal?',
     ],
     [
@@ -44,7 +44,7 @@ const sections = [
       2.8,
     ],
     [
-      'It couldn’t. You get a refund, or you break even. So if you found the cheapest possible bill under my deal, that number would sit below every original bill you’re allowed to pay.',
+      'It couldn’t. You get a refund or you break even. Here’s the trick. On paper, lift the two litre limit and try every nonnegative setting. Call the lowest bill under this deal g. It can’t exceed the deal bill at any legal setting. And we just saw that bill can’t exceed the original one. So g is a floor under every legal bill.',
       'A floor for the old problem',
     ],
     [
@@ -80,7 +80,7 @@ const sections = [
       'Close the gap',
     ],
     [
-      'Here’s the entire proof I’d send you. The setting two, and the price two. That setting is legal and costs one dollar. Now expand the gold curve. It’s just a square plus one. Even the cheapest deal costs at least a dollar.',
+      'Here’s a proof you can check. At two litres the original bill is one dollar. Now set the price to two. Expand the deal bill and collect terms. You get x squared minus four x plus five. Four of that five completes a square. So we have the square of x minus two, plus one. A square can’t be negative. Our floor is exactly one dollar.',
       'A tiny certificate',
     ],
     [
@@ -112,7 +112,7 @@ const sections = [
       1.3,
     ],
     [
-      'At our solution, either the price is zero or there’s no unused capacity. Their product vanishes. That little relationship has a big name, complementary slackness. Look for it when we bring in a second machine.',
+      'Call the capacity c. In this example, whenever there’s space to spare, the price is zero. Whenever the price is positive, we’ve used all the space. The price times the unused capacity is always zero at our solution. This is called complementary slackness. Let’s test it with two machines.',
       'A clue for the next problem',
     ],
   ]),

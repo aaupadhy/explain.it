@@ -28,43 +28,45 @@ if (beat===21){
 }
 
 if (beat===22) {
-  const left=255,right=1345,mid=445
-  const steps=[[left,'Lungs'],[618,'Left atrium'],[993,'Left ventricle'],[right,'Toe']]
-  const stop=1224
-  const fade=win(.32,.49,p)
-  const travel=win(.56,.97,p)
-  const X=mix(left,stop,travel)
-  for(const [x,s] of steps){
-    dot(x,mid,30,'coral',.2)
-    text(s,x,548,35,'ink')
+  const y=412, stop=1320
+  const back=win(spoken('But the oxygen',.23)-.04,spoken('already',.39),p)
+  const pickup=spoken('in the lungs',.68)
+  const route=win(pickup-.14,pickup,p)
+  const onward=win(pickup+.07,.97,p)
+  const stops=[
+    [155,'Right ventricle','blue'],[479,'Lungs','ink'],
+    [788,'Left atrium','coral'],[1105,'Left ventricle','coral'],[1454,'Toe','coral']
+  ]
+  for (let i=0;i<stops.length;i++){
+    const [x,name,k]=stops[i]
+    dot(x,y,29,k,.2)
+    text(name,x,526,33,'ink')
+    if(i>0)arrow(stops[i-1][0]+36,y,x-36,y,i===1?'blue':'coral',5)
   }
-  for(let i=1;i<steps.length;i++){
-    const a=steps[i-1][0],b=steps[i][0]
-    arrow(a+24,mid,b-24,mid,'coral',5)
+  for (const x of [299,947,1254]){
+    line(x-13,y-27,x,y-5,'gold',4)
+    line(x-13,y+27,x,y+5,'gold',4)
   }
-  for (const x of [815,1169]){
-    line(x-14,mid-27,x,mid-5,'gold',4)
-    line(x-14,mid+27,x,mid+5,'gold',4)
+  text('Aortic valve',1254,294,34,'gold',1-back)
+  line(1254,330,1254,376,'gold',3,1-back)
+  function mark(x,a){
+    dot(x,y,26,'bg',a)
+    dot(x,y,22,'coral',a)
+    dot(x,y,13,'bg',.45*a)
+    ring(x,y,34,'gold',3,a)
   }
-  const here=1-win(.28,.48,p)
-  text('Aortic valve',1169,mid-112,34,'gold',here)
-  line(1169,mid-81,1169,mid-32,'gold',2,here)
-  function ball(x,opacity) {
-    dot(x,mid,26,'bg',opacity)
-    dot(x,mid,22,'coral',opacity)
-    dot(x,mid,13,'bg',.45*opacity)
-    ring(x,mid,34,'gold',3,opacity)
-  }
-  ball(stop,1-fade)
-  ball(X,fade)
-  const a=win(.01,.17,p)
-  rect(863,506,260,79,'gold',.13*a,19)
-  title('Which pump?',800,158,65,'ink',1-fade)
-  title('Where it picked up oxygen',800,158,63,'ink',fade)
-  const s=win(.58,.86,p)
-  ring(left,mid,54,'mint',4,s)
-  text('Oxygen in',left,mid-99,35,'mint',s)
-  title('One round trip. Two visits.',800,742,54,'gold',win(.77,.98,p))
+  mark(stop,1-back)
+  mark(155+324*route+(stop-479)*onward,back)
+  rect(964,487,282,79,'gold',.15*win(.01,.17,p),19)
+  title('Which pump?',800,140,59,'ink',1-back)
+  title('Where it picked up oxygen',800,140,59,'ink',back)
+  const light=win(pickup-.11,pickup,p)
+  ring(479,y,53,'mint',4,light)
+  text('Oxygen in',479,305,35,'mint',light)
+  text('First visit',155,614,34,'blue',light)
+  line(771,578,1122,578,'coral',3,light)
+  text('Second visit',946,614,34,'coral',light)
+  title('One round trip. Two visits.',800,759,51,'gold',win(.77,.98,p))
   return
 }
 

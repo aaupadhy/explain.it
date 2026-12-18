@@ -3,7 +3,8 @@ import { scene } from './film.ts'
 import { Course, Brief, type Beat, type Section, defaultVoice } from '../../shared/schema.ts'
 const opening = await json<Beat[]>('scripts/films/forest.json')
 opening[0].hold = 0.55
-opening[0].say = 'How would you get water all the way up there?'
+opening[0].say =
+  'This redwood is a hundred metres tall. How does water get from its roots to those leaves?'
 opening[0].visual.headline = 'A hundred metres above the ground'
 opening[1].say =
   'Now look at one of these little needles. On a sunny afternoon, it’s leaking water into the air. You might think the tree would be better off if we plugged that leak. I want to show you why the opposite happens to the flow.'
@@ -72,16 +73,16 @@ const sections: Section[] = [
         'Where does the upward force come from?',
       ],
       [
-        'The water surface acts like that line. Surface tension pulls along it. As the surface bows, those two upward components get bigger. Something has to balance them.',
+        'Now swap the trees for the wet walls, and the rope for the surface of the water. The walls hold the edges. Surface tension pulls along that curve. The deeper it dips, the harder those edges pull upward. What balances that pull?',
         'Follow the surface tension',
       ],
       [
-        'It’s the difference in pressure. The air above pushes down harder than the water below pushes up. We haven’t changed the air pressure. So which pressure has to fall?',
+        'To balance that upward pull, air must push down harder than water pushes up. Air pressure stays fixed. Which pressure has to fall?',
         'Keep the air pressure fixed',
         2.2,
       ],
       [
-        'The water pressure. The tighter the curve, the bigger the drop. For a little spherical cap, the drop is twice the surface tension divided by the radius. Halve the radius and you double the drop.',
+        'The water pressure. The tighter the curve, the bigger the drop. For a little spherical cap, the drop is twice the surface tension divided by the radius. Cut the radius in half and you double the drop.',
         'A smaller radius creates a larger drop',
       ],
       [
@@ -92,15 +93,15 @@ const sections: Section[] = [
   ),
   await scene('wood', 'From one leaf to the roots', 'wood', {}, 0, [
     [
-      'But take that drop away from normal air pressure, and you get a negative number. How can you have less pressure than a vacuum? A gas can’t do that here. A liquid can. It’s under tension. You can pull on it.',
-      'Can you pull on a liquid?',
+      'Start with air at a hundred and one kilopascals. Now subtract that drop of fourteen hundred and forty. We get minus thirteen hundred and thirty-nine. Even on a scale where zero is a vacuum! How can pressure be negative? It means the liquid is under tension. You can pull on it.',
+      '101 − 1,440 = −1,339 kPa',
     ],
     [
-      'Water molecules attract their neighbors. That’s cohesion. As long as the liquid stays connected, the pull at a wet wall draws water from the leaf veins, and it reaches all the way down through the water-conducting wood. We call that wood xylem.',
+      'Why doesn’t the water just break apart? Water molecules attract their neighbors. That’s cohesion. It lets the liquid carry a pull, as long as no bubble breaks the chain. The pull at a wet wall reaches down through the water-conducting wood. We call that wood xylem.',
       'A connected column under tension',
     ],
     [
-      'There’s no hundred metre drinking straw inside a redwood. Water passes through a network of short, overlapping cells called tracheids. It can cross between neighbors through tiny porous regions in their walls.',
+      'There’s no hundred metre drinking straw inside a redwood. Water travels through short, overlapping cells. I’ve marked one in the middle. Water can cross to a neighbor through tiny porous regions in their walls.',
       'Many short cells make a path',
     ],
     [

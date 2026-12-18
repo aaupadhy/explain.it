@@ -1,29 +1,30 @@
 // A sliding control and a literal square. Keep the blue target fixed.
 const dial=win(.93,1.15),table=win(4.03,4.52),question=win(4.54,4.87),answer=win(5.02,5.48)
 const x=n=>800+(n-3)*177, y=591
-const lead=(1-dial), coin=win(.26,.8)
+const word=(s,f)=>words.includes(s)?at(s):f
+const lead=(1-dial), coin=win(word('eighteen litres',.26),word('eighteen litres',.26)+.1,p)
 text('Six days',800,150,62,'ink',lead,'center','serif')
 function stamp(x,y,side,value,c,a){
   rect(x-side/2,y-side/2,side,side,c,a*.19,6)
   for(const s of [-1,1]){line(x+s*side/2,y-side/2,x+s*side/2,y+side/2,c,3,a);line(x-side/2,y+s*side/2,x+side/2,y+s*side/2,c,3,a)}
   text(value,x,y,39,c,a)
 }
-const fill=win(.12,.49)
+const fill=win(word('Over six days',.12),word('Over six days',.12)+.12,p)
 path([[379,217],[379,374],[1312,374],[1312,217]],'blue',5,lead)
 rect(379,374-fill*119,933,119*fill,'blue',.26*lead)
 line(379,374-fill*119,1312,374-fill*119,'blue',5,lead)
 for(let i=0;i<6;i++){
  const X=435+i*164
  line(X,363,X,374,'blue',3,lead)
- stamp(X,518,108,'$4','gold',lead*win(.44+i*.039,.6+i*.04))
- stamp(X,693,108,'$0','mint',lead*win(.69+i*.025,.77+i*.026))
+ stamp(X,518,108,'$4','gold',lead*win(word('I pay',.44)+i*.012,word('I pay',.44)+.07+i*.012,p))
+ stamp(X,693,108,'$0','mint',lead*win(word('you pay',.69)+i*.012,word('you pay',.69)+.07+i*.012,p))
 }
 text('My bills',293,518,44,'gold',lead*coin,'right')
 text('Yours',293,693,44,'mint',lead*coin,'right')
 text('18 L total',293,311,42,'blue',lead*coin,'right')
 if(dial>0){
   const shift=win(6.75,7.42)
-  const k=win(1.5,1.83), turn=win(3,3.4), swap=win(4.78,5.21)
+  const k=win(1.57,1.8), turn=win(3,3+word('five?',.23)+.012), swap=win(4.78,5.21)
   const position=3-2*k+4*turn-2*swap,Y=y+39*table
   const low=1-table
   text('Three litres a day',800,92,55,'ink',low*dial,'center','serif')
@@ -50,6 +51,11 @@ if(dial>0){
   const miss=win(1.49,1.99)*low
   line(x(3),Y-23,x(position),Y-23,tint,7,miss)
   point(x(position),Y,'ink',15,dial)
+  const mark=win(1.47,1.67)*(1-win(2.01,2.14))
+  for(const [i,key] of [[1,'coral'],[5,'gold']]){
+    ring(x(i),Y,25,key,5,mark)
+    text(i+' L',x(i),Y-166,46,key,mark)
+  }
   text('2 L short',x(2),Y-80,45,'coral',win(1.62,1.91)*(1-win(2.01,2.21)))
   text('2 L over',x(4),173,43,'gold',win(3.33,3.59)*low)
   tex('cost',1171-729*turn,379,52,win(2.48,2.97)*low*(1-pulse(3,3.42)))
