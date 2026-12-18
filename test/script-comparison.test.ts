@@ -137,10 +137,44 @@ for (const validFirst of [true, false]) {
   })
 }
 
-test('fails when neither take validates', async () => {
-  const { writer, calls } = fake(Array(6).fill(tooLong))
+test('when neither take has a valid exercise no repair can invent a winner', async () => {
+  const { writer, calls } = fake(Array(6).fill({ paragraphs: first.paragraphs }))
   await assert.rejects(recordScript(writer, context, {}, true), DraftValidationError)
   assert.equal(calls.length, 6)
+})
+
+test('a near miss on both readings can be edited locally, then judged without the solution', async () => {
+  const draft = { ...first, paragraphs: Array(12).fill(Array(29).fill('pears').join(' ')) }
+  const target = { ...context, brief: { ...context.brief, minutes: 2 } }
+  const shorter = Array(18).fill('pears').join(' ')
+  const { writer, calls } = fake([
+    ...Array(6).fill(draft),
+    { edits: [{ paragraph: 7, replacement: [shorter] }] },
+    vote('A'),
+  ])
+  const result = await recordScript(writer, target, {}, true)
+  const expected = [...draft.paragraphs]
+  expected[6] = shorter
+  assert.deepEqual(result, { ...draft, paragraphs: expected })
+  assert.ok(calls[6].prompt.includes('"current":348'))
+  assert.ok(calls[6].prompt.includes('"max":344'))
+  assert.ok(!calls[6].prompt.includes('SECRET'))
+  const judged = JSON.parse(calls[7].prompt)
+  assert.deepEqual(judged.A.paragraphs, expected)
+  assert.equal(judged.B, undefined)
+  assert.equal(calls.length, 8)
+})
+
+test('invalid or still overlong local edits cannot bypass pacing', async () => {
+  const unchanged = { paragraph: 1, replacement: [tooLong.paragraphs[0]] }
+  const { writer, calls } = fake([
+    ...Array(6).fill(tooLong),
+    { edits: [{ ...unchanged, paragraph: 33 }] },
+    { edits: [unchanged, unchanged] },
+    { edits: [unchanged] },
+  ])
+  await assert.rejects(recordScript(writer, context, {}, true), /175 spoken words/)
+  assert.equal(calls.length, 9)
 })
 
 test('propagates provider errors instead of treating them as an invalid take', async () => {

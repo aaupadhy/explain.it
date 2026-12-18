@@ -22,6 +22,11 @@ const issue = z.strictObject({
 })
 const judgment = z.strictObject({ issues: z.array(issue).max(5) })
 
+export type Hearing = z.output<typeof judgment> & {
+  transcript: readonly string[]
+  learner: z.output<typeof listening>
+}
+
 /** Cold listener reconstruction followed by a separate, grounded evaluation. Cue numbers are one-based. */
 export async function blindReview(
   writer: Writer,
@@ -32,6 +37,7 @@ export async function blindReview(
   plan?: unknown,
   range?: { first: number; last: number },
   earlier?: ReturnType<typeof earlierSpeech>,
+  record?: (reading: Hearing) => Promise<void>,
 ) {
   const reviewer = {
     ...writer,
@@ -53,7 +59,7 @@ export async function blindReview(
       }),
     listening,
   )
-  return structured(
+  const verdict = await structured(
     {
       ...reviewer,
       system:
@@ -87,4 +93,6 @@ export async function blindReview(
         throw new Error('Only cite cues in the replacement range.')
     },
   )
+  await record?.({ transcript: script, learner: heard, issues: verdict.issues })
+  return verdict
 }

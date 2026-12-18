@@ -253,6 +253,14 @@ test('an unattended run repairs a delivered picture, screens again and commits o
   assert.equal(calls[22].images, 1)
   assert.equal(calls[25].images, 3)
   assert.equal(receipt.status, 'limited-review')
+  const firstRead = await json(join(folder, 'lesson-01-reading-1.json'))
+  assert.deepEqual(firstRead, {
+    lesson: 1,
+    reading: 1,
+    transcript: paragraphs,
+    learner: read,
+    issues: [],
+  })
   assert.equal(receipt.reviewLimits.length, 4)
   assert.ok(receipt.reviewLimits.some((limit) => limit.includes('one valid script')))
   assert.ok(!JSON.parse(calls[8].prompt).B)

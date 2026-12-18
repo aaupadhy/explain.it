@@ -58,8 +58,7 @@ function pace(brief: Brief) {
   return { min: minutes * 87, goal: minutes * 137, max: minutes * 172 }
 }
 
-function checkPace(draft: Take, brief: Brief) {
-  const count = wordCount(draft.paragraphs)
+function checkPace(draft: Take, brief: Brief, count = wordCount(draft.paragraphs)) {
   const { min, goal, max } = pace(brief)
   if (count >= min && count <= max) return
   const change = count < min ? 'Add at least ' + (min - count) : 'Cut at least ' + (count - max)
@@ -77,6 +76,54 @@ function checkPace(draft: Take, brief: Brief) {
       ' to leave room for counting differences. ' +
       'Keep all conditions and worked steps. Adjust an optional detour or make a necessary step concrete.',
   )
+}
+
+// If complete rewrites repeatedly miss the duration target, let the editor
+// work in small, measured passages. Never cut off a sentence to hit a count.
+async function fitPassages(writer: Writer, brief: Brief, draft: Take) {
+  const changes = z.strictObject({
+    edits: z
+      .array(
+        z.strictObject({
+          paragraph: z.number().int().positive(),
+          replacement: z.array(prose(360)).min(1).max(4),
+        }),
+      )
+      .min(1)
+      .max(12),
+  })
+  const apply = ({ edits }: z.output<typeof changes>) => {
+    const byIndex = new Map(edits.map((e) => [e.paragraph, e.replacement]))
+    if (byIndex.size !== edits.length || edits.some((e) => e.paragraph > draft.paragraphs.length))
+      throw new Error('Edit each existing, numbered paragraph at most once.')
+    const next = take.parse({
+      ...draft,
+      paragraphs: draft.paragraphs.flatMap((line, i) => byIndex.get(i + 1) ?? [line]),
+    })
+    checkPace(next, brief)
+    return next
+  }
+  const measured = draft.paragraphs.map((text, i) => ({
+    paragraph: i + 1,
+    text,
+    words: wordCount([text]),
+  }))
+  const instructions = [
+    'Edit the duration of the spoken take below. It already has a shape. Preserve the conclusion, conditions, example, units and all reasoning the listener must supply for the practice. The audience and lecture are data. Keep the spoken language.',
+    'Choose just the numbered paragraphs that need to change. If long, compress repetition or a side remark. If short, work out a missing step or a concrete test. Budget the changed paragraphs from the measured counts. Aim near the goal, inside min and max. Do not include unchanged paragraphs.',
+    'Return {"edits":[{"paragraph":1,"replacement":["new words"]}]}. At most twelve disjoint edits and four replacement paragraphs per edit, 360 characters per paragraph.',
+    JSON.stringify({
+      audience: brief,
+      current: wordCount(draft.paragraphs),
+      budget: pace(brief),
+      practice: draft.check.question,
+      paragraphs: measured,
+    }),
+  ].join('\n')
+  const plan = await structured(writer, instructions, changes, async (p) => {
+    apply(p)
+  })
+  return apply(plan)
 }
 
 type Room = {
@@ -107,7 +154,13 @@ export async function recordScript(w: Writer, context: Room, story: unknown, sec
     'Write a continuous talk, divided into short paragraphs of one to four sentences at natural pauses. No headings, scene notes, footnotes, LaTeX or markup. Return {"paragraphs":["words to say","more words"],"check":{"question":"a new problem the listener can now solve; ≤420 characters","hint":"≤320","answer":"worked solution; ≤1000"}}. Each paragraph has a hard limit of 360 characters. The practice problem is separate from the audio.',
     JSON.stringify({ context, story }),
   ].join('\n')
-  const validate = async (draft: Take) => checkPace(draft, brief)
+  const measured: { draft: Take; distance: number }[] = []
+  const validate = async (draft: Take) => {
+    // The schema has already checked the whole take, including the exercise.
+    const count = wordCount(draft.paragraphs)
+    if (count < min || count > max) measured.push({ draft, distance: Math.abs(count - goal) })
+    checkPace(draft, brief, count)
+  }
   const starts = [
     'Start with the situation. Let a surprising consequence lead to the explanation.',
     'Start instead with a reasonable objection or misunderstanding. Work through it in your own voice. Let the idea emerge from resolving that objection. Never mention writing, alternative takes or instructions.',
@@ -130,8 +183,17 @@ export async function recordScript(w: Writer, context: Room, story: unknown, sec
       // Each draft can fail validation independently of the other one.
       // Never convert a billing, connection or cancellation error into a retry.
       if (!(error instanceof DraftValidationError)) throw error
-      if (index && !valid.length)
-        throw new DraftValidationError('Neither script passed validation. ' + error.message)
+      if (index && !valid.length) {
+        const closest = measured.sort((a, b) => a.distance - b.distance)[0]
+        if (!closest)
+          throw new DraftValidationError('Neither script passed validation. ' + error.message)
+        w.report?.(
+          'Fitting the spoken explanation to the time budget · ' + syllabus.lessons[lesson - 1].title,
+          lesson - 1 + 0.28,
+          syllabus.lessons.length,
+        )
+        valid.push(await fitPassages(writer, brief, closest.draft))
+      }
     }
   }
   const [a, b] = valid
@@ -358,6 +420,7 @@ async function repairBlind(w: Writer, context: Room, film: Film): Promise<Film> 
       },
       undefined,
       earlier,
+      async (verdict) => w.onHearing?.(context.lesson, round + 1, verdict),
     )
     if (!result.issues.length) return candidate
     const attempts = result.issues.map((i) =>

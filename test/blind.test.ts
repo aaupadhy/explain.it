@@ -145,7 +145,22 @@ function provider(outputs: unknown[], calls: string[]): Writer {
 test('review repairs the cited speech and direction and cold checks the result', async () => {
   const calls: string[] = []
   const outputs = [staged, rehearsal, cold, { issues: [issue] }, correction, cold, { issues: [] }]
-  const result = await stageScript(provider(outputs, calls), room, take, true)
+  const hearings: unknown[] = []
+  const writer = provider(outputs, calls)
+  writer.onHearing = async (lesson, reading, verdict) => {
+    hearings.push({ lesson, reading, ...verdict })
+  }
+  const result = await stageScript(writer, room, take, true)
+  assert.deepEqual(hearings, [
+    { lesson: 1, reading: 1, transcript: paragraphs, learner: cold, issues: [issue] },
+    {
+      lesson: 1,
+      reading: 2,
+      transcript: [paragraphs[0], revised, paragraphs[2]],
+      learner: cold,
+      issues: [],
+    },
+  ])
   assert.equal(outputs.length, 0)
   assert.equal(result.sections[0].beats[0].say, paragraphs[0])
   assert.equal(result.sections[0].beats[1].say, revised)

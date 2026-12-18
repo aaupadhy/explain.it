@@ -253,6 +253,11 @@ export async function teach(prod: Production, writer: Writer, opt: Options) {
         outline,
         {
           ...w,
+          async onHearing(lesson, reading, verdict) {
+            const name = seq(lesson - 1) + '-reading-' + reading + '.json'
+            await save(join(folder, name), { lesson, reading, ...verdict })
+            await w.onHearing?.(lesson, reading, verdict)
+          },
           reviewLimit(message) {
             reviewLimits.push(message)
             w.reviewLimit?.(message)

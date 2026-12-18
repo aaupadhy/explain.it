@@ -1,4 +1,5 @@
 import type { z } from 'zod'
+import type { Hearing } from './blind.ts'
 import type { Checkpoints } from './checkpoints.ts'
 import { digest } from '../engine/files.ts'
 import { describeError, type Model } from '../shared/schema.ts'
@@ -24,6 +25,7 @@ export type Writer = {
   request?: typeof complete
   report?: Reporter
   reviewLimit?: (message: string) => void
+  onHearing?: (lesson: number, reading: number, verdict: Hearing) => Promise<void>
   images?: Buffer[]
   functions?: FunctionTool[]
 }
