@@ -2,6 +2,7 @@ import { lstat, mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { ready } from '../engine/ffmpeg.ts'
+import { studioAddress } from './studio-address.ts'
 import { hasCode } from '../engine/files.ts'
 import { connections, providers, connectionPath, type ConnectionId } from '../shared/connections.ts'
 import { availableModels } from './models.ts'
@@ -18,9 +19,7 @@ export async function onboarding(provider?: ConnectionId) {
   await refreshCredentials()
   const [ffmpeg, models, tools] = await Promise.all([ready(), availableModels(), inventory()])
   const keys = keyStatus()
-  const port = Number(process.env.EXPLAIN_PORT || 4317)
-  if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Invalid EXPLAIN_PORT.')
-  const url = 'http://127.0.0.1:' + port + '/'
+  const { url, library } = studioAddress()
   const providersByName = providers.map((id) => {
     const service = connections[id]
     return {
@@ -38,7 +37,7 @@ export async function onboarding(provider?: ConnectionId) {
     !(provider === 'treg' && tools.tregCli) &&
     !(provider === 'compatible' && process.env.COMPATIBLE_BASE_URL)
   const next = !ffmpeg
-    ? 'Install FFmpeg with libx264, AAC and ffprobe. Recheck setup.'
+    ? 'Playback is available. To render, install FFmpeg with libx264, AAC and ffprobe, then recheck setup.'
     : needsKey
       ? 'Start the studio. Ask the user to enter a key privately at ' +
         selected!.connect +
@@ -48,7 +47,7 @@ export async function onboarding(provider?: ConnectionId) {
     status: !ffmpeg ? 'needs_ffmpeg' : needsKey ? 'needs_connection' : 'ready',
     checkout: root,
     launcher: runtime,
-    studio: { url, start: cli + ' studio', library: url + '#/library' },
+    studio: { url, start: cli + ' studio', library },
     next,
     local: {
       ffmpeg,

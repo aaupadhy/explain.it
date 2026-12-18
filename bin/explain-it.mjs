@@ -9,7 +9,7 @@ const root = fileURLToPath(new URL('../', import.meta.url))
 const args = process.argv.slice(2)
 const command = args[0] ?? 'setup'
 const setup = command === 'setup'
-const install = setup && args.includes('--install')
+const install = command === 'studio' || (setup && args.includes('--install'))
 const asJson = args.includes('--json')
 const problem = (what, action) => {
   if (asJson) console.log(JSON.stringify({ status: 'blocked', problem: what, next: action }))
@@ -35,9 +35,10 @@ if (!installed() && install) {
       'There is a partial install.',
       'Inspect this checkout and run npm ci from its root to rebuild node_modules.',
     )
+  if (!asJson) console.error('Installing the locked dependencies for explain.it…')
   const result = spawnSync(
     process.platform === 'win32' ? 'npm.cmd' : 'npm',
-    ['ci', '--no-audit', '--no-fund'],
+    ['ci', '--no-audit', '--no-fund', '--loglevel=error'],
     {
       stdio: ['ignore', 2, 2],
       shell: process.platform === 'win32',
@@ -65,10 +66,7 @@ process.argv = [
 ]
 if (command === 'mcp') await import('../server/mcp.ts')
 else if (command === 'studio') {
-  if (!existsSync('dist/index.html') && !args.includes('--dev')) {
-    const { build } = await import('vite')
-    await build({ logLevel: 'warn' })
-  }
+  process.argv.push('--build')
   await import('../server/index.ts')
 } else {
   // Agent projects can invoke this launcher by absolute path. Resolve the

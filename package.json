@@ -13,7 +13,7 @@
   },
   "scripts": {
     "dev": "tsx server/index.ts --dev",
-    "start": "npm run build && tsx server/index.ts",
+    "start": "node bin/explain-it.mjs studio",
     "serve": "tsx server/index.ts",
     "build": "vite build",
     "typecheck": "tsc --noEmit",
