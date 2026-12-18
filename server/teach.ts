@@ -29,7 +29,7 @@ import { studioAddress } from './studio-address.ts'
 import { plan, type Production } from './teacher.ts'
 import { structured, type Writer } from './writer.ts'
 
-type Options = {
+export type Options = {
   folder: string
   direction: DirectionSettings
   render: RenderOptions
@@ -37,47 +37,57 @@ type Options = {
   packet?: boolean
 }
 
-async function hash(path: string) {
+export async function hash(path: string) {
   const h = createHash('sha256')
   for await (const chunk of createReadStream(path)) h.update(chunk)
   return h.digest('hex')
 }
-function modelInfo(m: Model) {
+export function modelInfo(m: Model) {
   return { provider: m.provider, model: selectedModel(m) || null, vision: visionEnabled(m) }
 }
 
+export async function deliverLesson(
+  cut: Edition,
+  index: number,
+  folder: string,
+  packet: boolean,
+  signal?: AbortSignal,
+  i = index,
+) {
+  const l = cut.course.lessons[index]
+  signal?.throwIfAborted()
+  const movie = cut.media[l.id]
+  const stem = seq(i)
+  const files = []
+  for (const [source, ext] of [
+    ['video.mp4', 'mp4'],
+    ['captions.vtt', 'vtt'],
+    ['poster.jpg', 'jpg'],
+    ['transcript.md', 'md'],
+  ]) {
+    const name = stem + '.' + ext,
+      path = join(folder, name)
+    await copyFile(
+      join(movieRoot(movie.id), source),
+      path,
+      constants.COPYFILE_EXCL | constants.COPYFILE_FICLONE,
+    )
+    files.push({ name, sha256: await hash(path) })
+  }
+  if (packet) await exportEvidence(cut, l.id, join(folder, stem + '-evidence'), signal)
+  return {
+    lesson: l.id,
+    title: l.title,
+    movie: movie.id,
+    seconds: movie.duration,
+    cues: movie.cues.length,
+    files,
+  }
+}
 async function deliver(cut: Edition, folder: string, packet: boolean, signal?: AbortSignal) {
   const playlist = []
-  for (const [i, l] of cut.course.lessons.entries()) {
-    signal?.throwIfAborted()
-    const movie = cut.media[l.id]
-    const stem = seq(i)
-    const files = []
-    for (const [source, ext] of [
-      ['video.mp4', 'mp4'],
-      ['captions.vtt', 'vtt'],
-      ['poster.jpg', 'jpg'],
-      ['transcript.md', 'md'],
-    ]) {
-      const name = stem + '.' + ext,
-        path = join(folder, name)
-      await copyFile(
-        join(movieRoot(movie.id), source),
-        path,
-        constants.COPYFILE_EXCL | constants.COPYFILE_FICLONE,
-      )
-      files.push({ name, sha256: await hash(path) })
-    }
-    if (packet) await exportEvidence(cut, l.id, join(folder, stem + '-evidence'), signal)
-    playlist.push({
-      lesson: l.id,
-      title: l.title,
-      movie: movie.id,
-      seconds: movie.duration,
-      cues: movie.cues.length,
-      files,
-    })
-  }
+  for (const i of cut.course.lessons.keys())
+    playlist.push(await deliverLesson(cut, i, folder, packet, signal))
   await atomic(join(folder, 'playlist.m3u'), playlist.map((_, i) => seq(i) + '.mp4').join('\n') + '\n')
   await save(join(folder, 'course.json'), cut.course)
   return playlist

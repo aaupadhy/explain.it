@@ -15,6 +15,7 @@ import { spokenLines, useRecording } from '../engine/recording.ts'
 import { ffmpeg, pcm } from '../engine/ffmpeg.ts'
 import { audit } from '../engine/audit.ts'
 import { teach } from './teach.ts'
+import { teachSimple } from './streamlined.ts'
 import { calibrate } from './calibration.ts'
 import { exportEvidence } from './screening-evidence.ts'
 import {
@@ -638,7 +639,16 @@ async function main() {
         .parse(values['max-characters'] ?? 0)
       if (prod.voice.provider !== 'kokoro') checkSpeech(prod.voice, 1)
       const report = (stage: string) => console.error(stage)
-      const receipt = await teach(
+      const run =
+        values.direct ||
+        values.direction ||
+        values.calibrate ||
+        values.manim ||
+        values.review ||
+        values['no-custom']
+          ? teach
+          : teachSimple
+      const receipt = await run(
         prod,
         { model: chosenModel(values), reviewer: chosenReviewer(values), report },
         {
