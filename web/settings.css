@@ -1,0 +1,58 @@
+.settings-panel h3 {
+  margin-bottom: 0.25rem;
+}
+.settings-panel .credential-grid {
+  display: grid;
+  gap: 0.25rem;
+  margin: 1rem 0;
+}
+.settings-panel .credential-grid .row {
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--line, #ddd);
+}
+.settings-panel .setup > label {
+  display: block;
+  margin-top: 0.8rem;
+}
+.settings-panel .setup .actions {
+  margin-top: 0.8rem;
+}
+
+.connect {
+  max-width: 33rem;
+  margin: clamp(2.5rem, 9vh, 8rem) auto;
+  padding-inline: 1.25rem;
+  gap: 1.3rem;
+}
+.connect h1 {
+  font-size: clamp(2.2rem, 4.7vw, 3.1rem);
+}
+.connect .actions {
+  margin-top: 0.5rem;
+}
+.connect-label,
+.connect-link {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+.connect-label {
+  color: var(--quiet);
+  font-size: 0.84rem;
+  text-transform: capitalize;
+}
+.connect-label span {
+  color: var(--deep-rule);
+}
+.connect-link {
+  align-self: flex-start;
+  color: var(--accent);
+  font-weight: 600;
+}
+.connect-link:hover {
+  text-decoration: underline;
+}
+.connect form {
+  margin-top: 0.4rem;
+}

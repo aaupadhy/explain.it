@@ -1,0 +1,4 @@
+interface:
+  display_name: "explain.it Blender"
+  short_description: "Direct and check 3D shots for personal lessons"
+  default_prompt: "Use $explain-it-blender to turn this lesson cue into a spatial demonstration and review the rendered frames."

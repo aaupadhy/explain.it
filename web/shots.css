@@ -1,0 +1,81 @@
+.shots {
+  max-width: 48rem;
+  margin-inline: auto;
+}
+.shots h3 {
+  font-size: 1.5rem;
+  margin: 0 0 0.36rem;
+}
+.shots p {
+  line-height: 1.5;
+}
+.shot-item {
+  padding: 1.12rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--rule);
+}
+.shot-item.chosen {
+  background: #fcf9f4;
+}
+.shot-content {
+  padding: 0.72rem 0 0 1.72rem;
+}
+.shot-content p {
+  font-size: 0.94rem;
+}
+.shot-content .select {
+  max-width: 64%;
+  font-size: 0.9rem;
+}
+.shot-content details textarea {
+  margin-top: 0.75rem;
+}
+.shot-item .fee {
+  margin-left: auto;
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+}
+.shot-media,
+.story-right video {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: contain;
+  border-radius: 0.52rem;
+  background: #111821;
+}
+.shot-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.72rem;
+  padding: 0.88rem 1rem;
+  border-radius: 0.7rem;
+  border: 1px solid var(--rule);
+  font-size: 0.91rem;
+  background: #fcf9f4;
+}
+.shot-entry .fine {
+  margin-top: 0.3rem;
+  line-height: 1.35;
+}
+.shot-entry button {
+  flex-shrink: 0;
+}
+@media (max-width: 610px) {
+  .shot-content {
+    padding-left: 0;
+  }
+  .shot-content .row {
+    flex-wrap: wrap;
+  }
+  .shot-content .select {
+    max-width: 100%;
+  }
+  .shot-entry {
+    flex-wrap: wrap;
+  }
+  .shot-item .check-row {
+    flex-wrap: wrap;
+  }
+}

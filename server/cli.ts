@@ -1,0 +1,535 @@
+import { constants, createReadStream, createWriteStream, existsSync } from 'node:fs'
+import { copyFile, readFile, writeFile, mkdir } from 'node:fs/promises'
+import { parseArgs } from 'node:util'
+import { Readable } from 'node:stream'
+import { pipeline } from 'node:stream/promises'
+import { join } from 'node:path'
+import { z } from 'zod'
+import { Brief, Course, Palette, VoiceSchema, defaultVoice, describeError } from '../shared/schema.ts'
+import { dataRoot, json, save } from '../engine/files.ts'
+import { contactSheets } from '../engine/contact.ts'
+import { movieRoot, record } from '../engine/render.ts'
+import { spokenLines, useRecording } from '../engine/recording.ts'
+import { ffmpeg, pcm } from '../engine/ffmpeg.ts'
+import { audit } from '../engine/audit.ts'
+import { screenLesson } from './screening.ts'
+import { repairCourse } from './choreography.ts'
+import { Department, productionGuide, stageVisuals, storyboard } from './storyboard.ts'
+import { preflight } from '../engine/preflight.ts'
+import { importAsset, assetSource } from '../engine/assets.ts'
+import { registerMesh, registeredMeshes } from '../engine/mesh-library.ts'
+import { BlenderShot } from '../shared/blender.ts'
+import { blenderProject, previewBlender, renderBlender } from '../engine/blender.ts'
+import { hasManim } from '../engine/manim.ts'
+import { ready } from '../engine/ffmpeg.ts'
+import { availableModels } from './models.ts'
+import { cards, publish, readCourse, seed, samplePath, quoteRevision } from './library.ts'
+import { importCourse } from './import.ts'
+import { archive } from './export.ts'
+import { hydrate, withAudio } from './portable.ts'
+import { agentOptions, chosenModel, renderer, workAt, readTimeline } from './agent.ts'
+import { setup } from './setup.ts'
+import { plan, writeCourse, portablePrompt, portableDraft } from './teacher.ts'
+
+import { loadCredentials } from './credentials.ts'
+import { productionRun } from './checkpoints.ts'
+import { writeStory } from './narrative.ts'
+import { Limits } from '../shared/tools.ts'
+import { produce, estimate } from './produce.ts'
+import { directCourse, DirectionSettings, lessonCues } from './director.ts'
+import { inventory, authorizeVoice } from './tools.ts'
+const envFile = new URL('../.env', import.meta.url)
+if (existsSync(envFile)) process.loadEnvFile(envFile)
+await loadCredentials()
+const usage = [
+  'npm run studio -- <command>',
+  '  setup [--json] [--client codex|claude|cursor|agents --project existing-directory] [--connect provider]',
+  '  doctor [--json]',
+  '  list [--json]',
+  '  timeline <course-id> [--lesson id]',
+  '  demo [--refresh]',
+  '  register-model <file.glb> --label title --credit "creator, license and source"',
+  '  list-models',
+  '  blender <shot.json> <frame.jpg> [--at 0.5] [--quality hd|full]',
+  '  blender <shot.json> <clip.mp4|project.blend> [--quality draft|hd|full]',
+  '  guide motion|blender|media',
+  '  storyboard <course.json> [--lesson id --section id]',
+  '  stage <course.json> <new.json> --reply <patch.json>',
+  '  check <course.json>',
+  '  audit <course.json>',
+  '  screen <course-id> <report.json> --lesson id --provider name [--model name]',
+  '  repair <course.json> <new.json> --provider name [--model name]',
+  '  frames <course.json> <new-directory>',
+  '  prompt <brief.json>',
+  '  assemble <brief.json> <course.json> --reply <reply.json>',
+  '  write <brief.json> <course.json> --provider codex [--model name] [--review] [--direct] [--manim]',
+  '  script <course.json> [--lesson id --section id --cue 1 --cue 2]',
+  '  import-voice <course.json> <new.json> --audio file.mp3 [--lesson id --section id --cue 1 --cue 2 --label name]',
+  '  quote <plan.json> [--update id --base edition] [--voice kokoro|elevenlabs|openai|gemini --voice-id id --voice-model name --speed 1]',
+  '  narrate <line.txt> <take.wav> [--voice provider --accept-voice-charge --max-characters N]',
+  '  produce <plan.json> <course.json> --max-images N --max-videos N --treg-budget USD [--provider codex] [--compose auto|native|remotion]',
+  '  direct <course.json> <plan.json> --provider codex [--image route] [--video route] [--max-images N --max-videos N] [--direction text] [--lesson id --cue 1.2]',
+  '  render <course.json> [--quality draft|hd|full] [--voice provider --accept-voice-charge --max-characters N]',
+  '  asset <image-or-video>',
+  '  import <course.zip>',
+  '  hydrate <unpacked-course-directory>',
+  '  inspect <course-id> --lesson id --at seconds [--frame still.jpg]',
+  '  ask <course-id> "question" --lesson id --at seconds [--provider name | --reply reply.json]',
+  '  revise <course-id> <draft.json> --screening report.json --pick 1 --provider name [--direct --review]',
+  '  revise <course-id> [draft.json] --lesson id --at seconds --change "direction" [--scope beat|insert|section|lesson|remaining|course] [--provider name | --reply reply.json]',
+  '  render <draft.json> --update <course-id> --base <revision-id> [--label "edit summary"]',
+  '  export <course-id> <file.zip> [--with-audio]',
+  '  schema',
+].join('\n')
+async function main() {
+  const { values, positionals } = parseArgs({
+    allowPositionals: true,
+    options: {
+      ...agentOptions,
+      'with-audio': { type: 'boolean' },
+      audio: { type: 'string' },
+      section: { type: 'string' },
+      refresh: { type: 'boolean' },
+      voice: { type: 'string' },
+      'voice-id': { type: 'string' },
+      'voice-model': { type: 'string' },
+      speed: { type: 'string' },
+      'max-characters': { type: 'string' },
+      client: { type: 'string' },
+      project: { type: 'string' },
+      connect: { type: 'string' },
+      json: { type: 'boolean' },
+      help: { type: 'boolean' },
+      credit: { type: 'string' },
+      quality: { type: 'string', default: 'hd' },
+      direct: { type: 'boolean' },
+      cue: { type: 'string', multiple: true },
+      'no-custom': { type: 'boolean' },
+      image: { type: 'string' },
+      video: { type: 'string' },
+      compose: { type: 'string' },
+      direction: { type: 'string' },
+      'max-images': { type: 'string' },
+      'max-videos': { type: 'string' },
+      'treg-budget': { type: 'string' },
+      review: { type: 'boolean' },
+      'accept-voice-charge': { type: 'boolean' },
+    },
+  })
+  const [command, file, out] = positionals
+  if (values.help || command === 'help') {
+    console.log(usage)
+    return
+  }
+  if (command === 'setup' || (command === 'doctor' && values.json)) return setup(values)
+  const selectVoice = async (current = defaultVoice) => {
+    const source = values.voice
+      ? (await inventory()).voices.find((v) => v.provider === values.voice)
+      : current
+    if (!source) throw new Error('Use --voice kokoro, elevenlabs, openai or gemini.')
+    return VoiceSchema.parse({
+      provider: source.provider,
+      id: values['voice-id'] ?? source.id,
+      model: values['voice-model'] ?? source.model,
+      speed: values.speed === undefined ? source.speed : Number(values.speed),
+    })
+  }
+  const revisionTarget = () => {
+    if (!!values.update !== !!values.base)
+      throw new Error('Give both --update and --base to update a course.')
+    return values.update
+      ? {
+          id: values.update,
+          base: values.base!,
+          label: z
+            .string()
+            .trim()
+            .min(1)
+            .max(160)
+            .parse(values.label ?? 'Revised from source'),
+        }
+      : undefined
+  }
+  const checkSpeech = (voice: typeof defaultVoice, characters: number) => {
+    if (voice.provider === 'kokoro' || characters === 0) return
+    if (values['max-characters'] === undefined)
+      throw new Error(
+        'Run quote first. Cloud speech requires --accept-voice-charge and an explicit --max-characters limit.',
+      )
+    const limit = z.coerce.number().int().min(0).parse(values['max-characters'])
+    if (characters > limit)
+      throw new Error(
+        'This narration exceeds the approved number of script characters. Run quote first.',
+      )
+    authorizeVoice(voice, !!values['accept-voice-charge'])
+  }
+  if ((command === 'script' || command === 'import-voice') && file) {
+    const course = Course.parse(await json(file))
+    const beats = spokenLines(course, values.lesson, values.section, values.cue)
+    if (command === 'script') {
+      console.log(beats.map((b) => b.say).join(' '))
+      return
+    }
+    if (!values.audio || !out || existsSync(out))
+      throw new Error('Choose a --audio file and a new destination course.json.')
+    const report = await useRecording(beats, values.audio, values.label || 'Imported narration')
+    await writeFile(out, JSON.stringify(Course.parse(course), null, 2) + '\n', {
+      flag: 'wx',
+      mode: 0o600,
+    })
+    console.log(JSON.stringify({ out, ...report }))
+    return
+  }
+  if (command === 'narrate' && file && out) {
+    if (!out.endsWith('.wav') || existsSync(out))
+      throw new Error('Choose a new .wav path for the take.')
+    const line = z
+      .string()
+      .trim()
+      .min(1)
+      .max(360)
+      .parse(await readFile(file, 'utf8'))
+    const voice = await selectVoice()
+    checkSpeech(voice, line.length)
+    const { dir, meta } = await record(line, voice, undefined, { remaining: line.length })
+    const bytes = await ffmpeg([...pcm, '-i', join(dir, 'sound.pcm'), '-f', 'wav', 'pipe:1'])
+    await writeFile(out, bytes, { flag: 'wx', mode: 0o600 })
+    console.log(JSON.stringify({ out, voice, characters: line.length, words: meta.words }, null, 2))
+    return
+  }
+  const settings = () =>
+    DirectionSettings.parse({
+      review: !!values.review,
+      custom: !values['no-custom'],
+      choices: { image: values.image, video: values.video, compose: values.compose },
+      engine: renderer(values),
+      instruction: values.direction,
+      maxImages: values['max-images'] === undefined ? undefined : Number(values['max-images']),
+      maxVideos: values['max-videos'] === undefined ? undefined : Number(values['max-videos']),
+    })
+  if (command === 'list-models') {
+    console.log(JSON.stringify(await registeredMeshes(), null, 2))
+    return
+  }
+  if (command === 'register-model' && file) {
+    if (!values.label || !values.credit)
+      throw new Error(
+        'Add --label and --credit. The selected director can see model names and previews.',
+      )
+    console.log(JSON.stringify(await registerMesh(file, values.label, values.credit), null, 2))
+    return
+  }
+  if (command === 'blender' && file && out) {
+    if (existsSync(out)) throw new Error('Choose a new output path for the shot.')
+    const shot = BlenderShot.parse(await json(file))
+    if (out.endsWith('.jpg') || out.endsWith('.jpeg')) {
+      const time = z.coerce
+        .number()
+        .min(0)
+        .max(1)
+        .parse(values.at ?? 0.5)
+      const [frame] = await previewBlender(shot, [time], {
+        stillQuality: z.enum(['draft', 'hd', 'full']).parse(values.quality),
+      })
+      await writeFile(out, frame, { flag: 'wx' })
+      console.log(out)
+    } else if (out.endsWith('.blend')) {
+      const project = await blenderProject(shot, z.enum(['draft', 'hd', 'full']).parse(values.quality))
+      await copyFile(project, out, constants.COPYFILE_EXCL)
+      console.log(out)
+    } else if (out.endsWith('.mp4')) {
+      const quality = z.enum(['draft', 'hd', 'full']).parse(values.quality)
+      const result = await renderBlender(shot, quality, {
+        progress: (done, total) => {
+          if (done === 1 || done === total || done % 20 === 0)
+            console.error('Frame ' + done + ' / ' + total)
+        },
+      })
+      await writeFile(out, await readFile(await assetSource(result.id)), { flag: 'wx' })
+      console.log(JSON.stringify({ out, ...result }, null, 2))
+    } else throw new Error('Give the destination a .jpg, .mp4 or .blend extension.')
+    return
+  }
+  if (command === 'guide') {
+    console.log(JSON.stringify(productionGuide(Department.parse(file)), null, 2))
+    return
+  }
+  if (command === 'storyboard' && file) {
+    console.log(
+      JSON.stringify(
+        storyboard(Course.parse(await json(file)), values.lesson, values.section),
+        null,
+        2,
+      ),
+    )
+    return
+  }
+  if (command === 'stage' && file && out) {
+    if (!values.reply) throw new Error('Use --reply patch.json to specify the new visuals.')
+    if (existsSync(out)) throw new Error('Choose a new path for the updated draft.')
+    const { course, findings } = await stageVisuals(
+      Course.parse(await json(file)),
+      await json(values.reply),
+    )
+    await writeFile(out, JSON.stringify(course, null, 2) + '\n', { flag: 'wx', mode: 0o600 })
+    console.log(JSON.stringify({ out, findings }, null, 2))
+    return
+  }
+  if (command === 'screen' && file && out) {
+    if (existsSync(out)) throw new Error('Choose a new path for the review.')
+    const { active } = await readCourse(file)
+    const lesson = values.lesson ?? active.course.lessons[0].id
+    const review = await productionRun(
+      { model: chosenModel(values), report: (stage) => console.error(stage) },
+      { command, file, edition: active.id, lesson },
+      (w) => screenLesson(active, lesson, w),
+    )
+    await writeFile(out, JSON.stringify(review, null, 2) + '\n', { flag: 'wx', mode: 0o600 })
+    console.log(out)
+    return
+  }
+  if (command === 'repair' && file && out) {
+    if (existsSync(out)) throw new Error('Choose a new path for the repaired source.')
+    const source = Course.parse(await json(file))
+    const model = chosenModel(values)
+    await productionRun(
+      { model, report: (stage) => console.error(stage) },
+      { command, file, out },
+      async (w) => {
+        const result = await repairCourse(source, w)
+        await writeFile(out, JSON.stringify(result, null, 2) + '\n', { flag: 'wx', mode: 0o600 })
+        const { findings } = await audit(result)
+        console.log(JSON.stringify({ out, findings }, null, 2))
+        if (findings.length) process.exitCode = 2
+      },
+    )
+    return
+  }
+  if (command === 'quote' && file) {
+    const course = Course.parse(await json(file))
+    course.voice = await selectVoice(course.voice)
+    console.log(
+      JSON.stringify(
+        {
+          ...(await estimate(course, await inventory())),
+          narration: await quoteRevision(course, revisionTarget()),
+        },
+        null,
+        2,
+      ),
+    )
+    return
+  }
+  if (command === 'produce' && file && out) {
+    if (existsSync(out)) throw new Error('Choose a new output path before producing media.')
+    const limits = Limits.parse({
+      images: Number(values['max-images'] ?? 0),
+      videos: Number(values['max-videos'] ?? 0),
+      tregMicro: Math.floor(Number(values['treg-budget'] ?? 0) * 1e6),
+    })
+    const course = await produce(Course.parse(await json(file)), {
+      limits,
+      model: values.provider ? chosenModel(values) : undefined,
+      compose: settings().choices.compose,
+      report: (stage) => console.error(stage),
+    })
+    await save(out, course)
+    console.log(out)
+    return
+  }
+  if (command === 'direct' && file && out) {
+    if (existsSync(out)) throw new Error('Choose a new path for the shot plan.')
+    const source = Course.parse(await json(file))
+    let selection: Map<string, Set<string>> | undefined
+    if (values.lesson || values.cue) {
+      const lesson = source.lessons.find((l) => l.id === values.lesson)
+      if (!lesson) throw new Error('Select one --lesson id for the cut.')
+      const entries = lessonCues(lesson)
+      const ids = new Set(values.cue ?? entries.keys())
+      for (const id of ids) {
+        const beat = entries.get(id)
+        if (!beat) throw new Error('Unknown cue ' + id + '. Use one-based section.cue.')
+        if (
+          values.cue &&
+          (beat.visual.kind === 'media' ||
+            (beat.visual.kind === 'motion' && beat.visual.plate) ||
+            beat.footage?.result)
+        )
+          throw new Error(
+            'Cue ' + id + ' has finished footage. Use the storyboard camera editor to change it.',
+          )
+      }
+      selection = new Map([[lesson.id, ids]])
+    }
+    const config = settings()
+    const course = await productionRun(
+      { model: chosenModel(values), report: (stage) => console.error(stage) },
+      { command, source, config, lesson: values.lesson, cues: values.cue },
+      (w) => directCourse(source, w, config, selection),
+    )
+    await writeFile(out, JSON.stringify(course, null, 2) + '\n', { flag: 'wx', mode: 0o600 })
+    console.log(out)
+    return
+  }
+  if (command === 'doctor') {
+    console.log({
+      home: dataRoot(),
+      ffmpeg: await ready(),
+      manim: await hasManim(),
+      models: await availableModels(),
+      tools: await inventory(),
+    })
+    return
+  }
+  if (command === 'schema') {
+    console.log(JSON.stringify(z.toJSONSchema(Course), null, 2))
+    return
+  }
+  if (command === 'demo') {
+    await seed(!!values.refresh)
+    console.log('Installed the sample courses. Run npm start to watch.')
+    return
+  }
+  if (command === 'timeline' && file) {
+    console.log(JSON.stringify(await readTimeline(file, values.lesson), null, 2))
+    return
+  }
+  if (command === 'list') {
+    const library = (await cards()).map(({ id, title, lessons }) => ({ id, title, lessons }))
+    if (values.json) console.log(JSON.stringify(library))
+    else console.table(library)
+    return
+  }
+  if (!file) {
+    console.log(usage)
+    if (command) process.exitCode = 1
+    return
+  }
+  if (command === 'inspect' || command === 'ask' || command === 'revise') {
+    const result = await workAt(command, file, out, values, values.direct ? settings() : undefined)
+    console.log(typeof result === 'string' ? result : JSON.stringify(result, null, 2))
+    return
+  }
+  if (command === 'import') {
+    const id = await importCourse(createReadStream(file))
+    console.log(JSON.stringify({ id, watch: '#/watch/' + id }))
+    return
+  }
+  if (command === 'hydrate') {
+    console.log(await hydrate(file))
+    return
+  }
+  if (command === 'asset') {
+    console.log(await importAsset(await readFile(file)))
+    return
+  }
+  if (command === 'export' && out) {
+    const { active } = await readCourse(file)
+    const edition = values['with-audio'] ? await withAudio(active) : active
+    await pipeline(
+      Readable.from(archive(edition)),
+      createWriteStream(out, { flags: 'wx', mode: 0o600 }),
+    )
+    console.log(out)
+    return
+  }
+  if (command === 'frames' && out) {
+    const course = Course.parse(await json(file === 'demo' ? samplePath : file))
+    await mkdir(out)
+    for (const lesson of course.lessons) {
+      const pages = await contactSheets(lesson, course.palette, undefined, 720)
+      for (const [index, page] of pages.entries()) {
+        const path = join(out, lesson.id + '-' + (index + 1) + '.jpg')
+        await writeFile(path, page, { flag: 'wx' })
+        console.log(path)
+      }
+    }
+    return
+  }
+  if (command === 'audit') {
+    console.log(
+      JSON.stringify(
+        await audit(Course.parse(await json(file === 'demo' ? samplePath : file))),
+        null,
+        2,
+      ),
+    )
+    return
+  }
+  if (command === 'check' || command === 'render') {
+    const course = Course.parse(await json(file === 'demo' ? samplePath : file))
+    if (values.native || values.manim) {
+      const selected = renderer(values)
+      for (const l of course.lessons)
+        for (const section of l.sections)
+          for (const { visual } of section.beats) {
+            if (visual.kind === 'plot' || visual.kind === 'region' || visual.kind === 'drawing') {
+              if (selected === 'manim') visual.engine = 'manim'
+              else delete visual.engine
+            }
+          }
+    }
+    if (command === 'check') {
+      await preflight(course)
+      console.log('Storyboard and visuals passed.')
+      return
+    }
+    course.voice = await selectVoice(course.voice)
+    const quality = z.enum(['draft', 'hd', 'full']).parse(values.quality)
+    const edit = revisionTarget()
+    const { cloudCharacters } = await quoteRevision(course, edit)
+    checkSpeech(course.voice, cloudCharacters)
+    const result = await publish(
+      course,
+      { quality, speech: { remaining: cloudCharacters }, report: (stage) => console.log(stage) },
+      edit,
+    )
+    console.log('Saved course ' + result.id)
+    for (const lesson of course.lessons)
+      console.log(join(movieRoot(result.active.media[lesson.id].id), 'video.mp4'))
+    return
+  }
+  if (command === 'prompt' || ((command === 'write' || command === 'assemble') && out)) {
+    const { sources, ...brief } = Brief.extend({ sources: Course.shape.sources }).parse(
+      await json(file),
+    )
+    const prod = {
+      brief,
+      voice: await selectVoice(),
+      sources,
+      palette: Palette.parse('midnight'),
+      engine: renderer(values),
+    }
+    if (command === 'prompt') {
+      console.log(portablePrompt(prod))
+      return
+    }
+    if (existsSync(out)) throw new Error('The output file already exists. Choose a new path.')
+    if (command === 'assemble') {
+      if (!values.reply) throw new Error('Supply the agent’s response with --reply reply.json.')
+      const draft = await portableDraft(prod, await readFile(values.reply, 'utf8'))
+      await writeFile(out, JSON.stringify(draft, null, 2) + '\n', { flag: 'wx', mode: 0o600 })
+      console.log(out)
+      return
+    }
+    const model = chosenModel(values)
+    await productionRun(
+      { model, report: (stage: string) => console.log(stage) },
+      { prod, out, settings: settings(), direct: values.direct },
+      async (w) => {
+        const outline = await plan(brief, w)
+        const course = values.direct
+          ? await directCourse(await writeStory(prod, outline, w, !!values.review), w, settings())
+          : await writeCourse(prod, outline, w, !!values.review)
+        await save(out, course)
+      },
+    )
+    console.log(out)
+    return
+  }
+  throw new Error(usage)
+}
+main().catch((error) => {
+  console.error(describeError(error))
+  process.exitCode = 1
+})
