@@ -1,0 +1,16 @@
+{
+  "name": "explain-it-remotion",
+  "version": "1.0.0",
+  "description": "Optional Remotion renderer for explain.it",
+  "dependencies": {
+    "@remotion/bundler": "4.0.550",
+    "@remotion/renderer": "4.0.550",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.550"
+  },
+  "private": true,
+  "overrides": {
+    "semver": "7.8.6"
+  }
+}

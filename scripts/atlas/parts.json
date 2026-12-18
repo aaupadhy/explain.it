@@ -1,0 +1,383 @@
+{
+  "url": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20110915/BodyParts3D_3.0_obj_95.zip",
+  "parts": [
+    {
+      "id": "FMA7274",
+      "name": "wall of heart",
+      "part": "wall",
+      "sha256": "970b7b4a9d1a6b2f98d06cdebec7187202f9c9970ac773ae6cbc3eb5866c3b89",
+      "clip": [],
+      "soften": 3
+    },
+    {
+      "id": "FMA3736",
+      "name": "ascending aorta",
+      "part": "aorta",
+      "sha256": "eacac96fe66054c7e715b823451fee59324feb452c6295967fbbff5dedd8f134",
+      "clip": [],
+      "soften": 1
+    },
+    {
+      "id": "FMA3768",
+      "name": "arch of aorta",
+      "part": "aorta",
+      "sha256": "285738ffb10e7254ac07709fb434ccfae6ae7d27b82cbb9e27f58b11d484df0c",
+      "clip": [],
+      "soften": 1,
+      "mergedInto": "FMA3736"
+    },
+    {
+      "id": "FMA3784",
+      "name": "descending aorta",
+      "part": "aorta",
+      "sha256": "0f54d2f758d80e6e4ec256026ac03e0b015fe83f3f5ee83bf9265e6cbe5d9cbd",
+      "clip": [
+        [
+          2,
+          1202,
+          -1
+        ]
+      ],
+      "soften": 1,
+      "mergedInto": "FMA3736"
+    },
+    {
+      "id": "FMA3932nsn",
+      "name": "brachiocephalic artery, nsn",
+      "part": "aorta",
+      "sha256": "5293e6f9586d0ef9a60c208d160b0264d25233388c03ac9dc6bda4cbb221bc9a",
+      "clip": [],
+      "soften": 1
+    },
+    {
+      "id": "FMA4058",
+      "name": "left common carotid artery",
+      "part": "aorta",
+      "sha256": "668822a8d69f63ee098a14ffc6366e75cbefd280d0b8a52077cbafadeda782ab",
+      "clip": [
+        [
+          2,
+          1355,
+          1
+        ]
+      ],
+      "soften": 1
+    },
+    {
+      "id": "FMA4694",
+      "name": "left subclavian artery",
+      "part": "aorta",
+      "sha256": "ca0b0140b5d94febdee3b72be34913d9de2291d5e33c7b54e4f43fc2dad2aaa7",
+      "clip": [
+        [
+          2,
+          1355,
+          1
+        ],
+        [
+          0,
+          47,
+          1
+        ]
+      ],
+      "soften": 1
+    },
+    {
+      "id": "FMA10951",
+      "name": "inferior vena cava",
+      "part": "vena-cava",
+      "sha256": "277d090c88dfb8e5fc0cb04a81abfe05ca0a2c29934b425366fa8dfe81c86676",
+      "clip": [
+        [
+          2,
+          1168,
+          -1
+        ]
+      ],
+      "soften": 1
+    },
+    {
+      "id": "FMA4720",
+      "name": "superior vena cava",
+      "part": "vena-cava",
+      "sha256": "02417d11612a1ce3602918f36c0d67962330e5984d7572bd3c079622ecccff6b",
+      "clip": [],
+      "soften": 1
+    },
+    {
+      "id": "FMA4751",
+      "name": "right brachiocephalic vein",
+      "part": "vena-cava",
+      "sha256": "86abd9f1f2ecfc33a623189102e56bf316b20aead757774efb8007047cdedfaa",
+      "clip": [
+        [
+          2,
+          1330,
+          1
+        ]
+      ],
+      "soften": 1
+    },
+    {
+      "id": "FMA4761",
+      "name": "left brachiocephalic vein",
+      "part": "vena-cava",
+      "sha256": "b971631843b35d164d6cdf1c4e4f8115aea1439b4669bf4817a0746a9d901307",
+      "clip": [
+        [
+          2,
+          1330,
+          1
+        ]
+      ],
+      "soften": 1
+    },
+    {
+      "id": "FMA66326",
+      "name": "pulmonary artery",
+      "part": "pulmonary-arteries",
+      "sha256": "2c1230a56f1110a28d0cd15021cdc3fab27213cb08874723342bcded8801b591",
+      "clip": [
+        [
+          0,
+          -28,
+          -1
+        ],
+        [
+          0,
+          44,
+          1
+        ],
+        [
+          1,
+          -66,
+          1
+        ],
+        [
+          2,
+          1244,
+          -1
+        ],
+        [
+          2,
+          1319,
+          1
+        ]
+      ],
+      "soften": 1,
+      "minIsland": 1300
+    },
+    {
+      "id": "FMA66643",
+      "name": "pulmonary vein",
+      "part": "pulmonary-veins",
+      "sha256": "1367c47ade05afc33cca38760259011a3988024afab3746068061c088a06f863",
+      "clip": [
+        [
+          0,
+          -28,
+          -1
+        ],
+        [
+          0,
+          56,
+          1
+        ],
+        [
+          1,
+          -62,
+          1
+        ],
+        [
+          2,
+          1211,
+          -1
+        ],
+        [
+          2,
+          1278,
+          1
+        ]
+      ],
+      "soften": 1,
+      "minIsland": 225
+    },
+    {
+      "id": "FMA3802",
+      "name": "trunk of right coronary artery",
+      "part": "coronary-arteries",
+      "sha256": "3c46c4462da722a7eaee4b4579f565adcbb2b943b82b96a648412e2be2c7bfca",
+      "clip": [],
+      "soften": 1
+    },
+    {
+      "id": "FMA3862nsn",
+      "name": "anterior interventricular branch of left coronary artery, nsn",
+      "part": "coronary-arteries",
+      "sha256": "2308af2869fd25b0220c2cb7cb19176f538ca6d4333aae0e28c0755dd930a57b",
+      "clip": [],
+      "soften": 1
+    },
+    {
+      "id": "FMA3895",
+      "name": "circumflex branch of left coronary artery",
+      "part": "coronary-arteries",
+      "sha256": "3074f2dfc7ba30fba188b2f43da0dd17337dc07aaa09f923d77ff9df46f0649b",
+      "clip": [],
+      "soften": 1
+    },
+    {
+      "id": "FMA4685",
+      "name": "stem of left coronary artery",
+      "part": "coronary-arteries",
+      "sha256": "c144b4b39f28c479750b801704f77143f001dc566bb3916ddce1d77d320df06f",
+      "clip": [],
+      "soften": 1
+    },
+    {
+      "id": "FMA76994",
+      "name": "right posterolateral branch of right coronary artery",
+      "part": "coronary-arteries",
+      "sha256": "597781ef57956bf643d6088b2321f8f8667ca678bfe277a7d54a9d264c29ec9f",
+      "clip": [],
+      "soften": 1
+    },
+    {
+      "id": "FMA71669",
+      "name": "set of interventricular septal branches of right coronary artery",
+      "part": "coronary-arteries",
+      "sha256": "ceb558a5996e106a3616d1f29a2a3cad67eca92e0e6fa6441f543c3a689c4a8e",
+      "clip": [],
+      "soften": 1
+    },
+    {
+      "id": "FMA71670",
+      "name": "set of interventricular septal branches of left coronary artery",
+      "part": "coronary-arteries",
+      "sha256": "4f5cdefb92cceeeee8626763b15f8bec7e6ff651b173fc7d8499af0a2b49a1a9",
+      "clip": [],
+      "soften": 1
+    },
+    {
+      "id": "FMA3818",
+      "name": "marginal branch of right coronary artery",
+      "part": "coronary-arteries",
+      "sha256": "3c4fc122be354dd06f0f849fc4455e2ca14149598965fd54ed188aff0998ee87",
+      "clip": [],
+      "soften": 1
+    },
+    {
+      "id": "FMA3840nsn",
+      "name": "posterior interventricular branch of right coronary artery, nsn",
+      "part": "coronary-arteries",
+      "sha256": "49894a5285efb383420378494eff99b1edc3ff1d422f2688989aa638639627a6",
+      "clip": [],
+      "soften": 1
+    },
+    {
+      "id": "FMA4706",
+      "name": "coronary sinus",
+      "part": "cardiac-veins",
+      "sha256": "0b4c7e872cb6990bedf70b097d5c8912aeb0d495f1d7ed51b463de983e39830b",
+      "clip": [],
+      "soften": 1
+    },
+    {
+      "id": "FMA4707",
+      "name": "great cardiac vein",
+      "part": "cardiac-veins",
+      "sha256": "563a28e76790c9317fe9ed1a652bb80ea6c7d4339a1d14b7d85e2bcc1c7d4bfc",
+      "clip": [],
+      "soften": 1
+    },
+    {
+      "id": "FMA4713",
+      "name": "middle cardiac vein",
+      "part": "cardiac-veins",
+      "sha256": "b9aeb3d486dd4cf3e606cb4e2a66b72994909e5e1b08d70cedfe9cba05567f7e",
+      "clip": [],
+      "soften": 1
+    },
+    {
+      "id": "FMA76751",
+      "name": "set of posterior veins of left ventricle",
+      "part": "cardiac-veins",
+      "sha256": "5b345cdf5a46ea5ca3bbfc980fe4ce10dc8462dae59b170558bfee0d253d9cf0",
+      "clip": [],
+      "soften": 1
+    },
+    {
+      "id": "FMA71567",
+      "name": "set of anterior cardiac veins",
+      "part": "cardiac-veins",
+      "sha256": "753ec344b2cd5ff2959102a84f497d9e4426322d69a06a215d295f99eb26a174",
+      "clip": [],
+      "soften": 1
+    },
+    {
+      "id": "FMA7235",
+      "name": "mitral valve",
+      "part": "mitral",
+      "sha256": "f959472509a3c992b3fc2c2fe35a4af7d32ac224e831a1ddd5b57930fdcd0d80",
+      "clip": [],
+      "soften": 1
+    },
+    {
+      "id": "FMA7234",
+      "name": "tricuspid valve",
+      "part": "tricuspid",
+      "sha256": "114a7403016ea9193062bf841934cd8075318753d4e62e4dc79dd98cc1304eda",
+      "clip": [],
+      "soften": 1
+    },
+    {
+      "id": "FMA7246",
+      "name": "pulmonary valve",
+      "part": "pulmonary-valve",
+      "sha256": "afb77b405cdcabb547d8ad0bb46a8af242567c9941e2ae4175da4c86d9022e6a",
+      "clip": [],
+      "soften": 1
+    },
+    {
+      "id": "FMA7261",
+      "name": "posterior papillary muscle of right ventricle",
+      "part": "papillary-muscles",
+      "sha256": "8e155af0a13a9016764b74e74357f2c2601ba56b849aab98680189431d0195c3",
+      "clip": [],
+      "soften": 1
+    },
+    {
+      "id": "FMA7260",
+      "name": "anterior papillary muscle of right ventricle",
+      "part": "papillary-muscles",
+      "sha256": "ec082b5de5ac0df12ec5cc7e393e1daad78e57237f554bc27de644f668bd22b6",
+      "clip": [],
+      "soften": 1
+    },
+    {
+      "id": "FMA7262",
+      "name": "septal papillary muscle of right ventricle",
+      "part": "papillary-muscles",
+      "sha256": "9ff97354c93c930ac34f4628a3f788b73d390d3470f751807d941eb182e8d693",
+      "clip": [],
+      "soften": 1
+    },
+    {
+      "id": "FMA7266",
+      "name": "posterior papillary muscle of left ventricle",
+      "part": "papillary-muscles",
+      "sha256": "5808936394e615365b47f0ddb0913347d795cfe8ab4ace5e90ffbef8c51f10a6",
+      "clip": [],
+      "soften": 1
+    },
+    {
+      "id": "FMA9352nsn",
+      "name": "papillary muscle of left ventricle, nsn",
+      "part": "papillary-muscles",
+      "sha256": "826e13b085d1ff64bbf43d8919a78b3d242088a38fb6c2ce07820bea23e57ff1",
+      "clip": [],
+      "soften": 1
+    }
+  ],
+  "seam": "aorta"
+}

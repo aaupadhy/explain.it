@@ -1,0 +1,68 @@
+{
+  "url": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20110915/BodyParts3D_3.0_obj_95.zip",
+  "parts": [
+    {
+      "id": "FMA7333",
+      "name": "upper lobe of right lung",
+      "part": "right-lung",
+      "sha256": "cad5ad1898dd5304d66b3fd88534572f318dacded3797a144b93788323e9a252",
+      "soften": 3
+    },
+    {
+      "id": "FMA7383",
+      "name": "middle lobe of lung",
+      "part": "right-lung",
+      "sha256": "a3726a8628b80cd39cdf37d05abab40a5f9cd913706600ea78e1f2e2b909bad6",
+      "soften": 3
+    },
+    {
+      "id": "FMA7337",
+      "name": "lower lobe of right lung",
+      "part": "right-lung",
+      "sha256": "78d121ebfbfe080a5c63014662460a31fb1acfeeec47c09706998d9fea8e92f4",
+      "soften": 3
+    },
+    {
+      "id": "FMA7370",
+      "name": "upper lobe of left lung",
+      "part": "left-lung",
+      "sha256": "9dc4ce272ea6cb310ca779cdaf7c50be89ff63130f023ca532a961f93c546ac7",
+      "soften": 3
+    },
+    {
+      "id": "FMA7371",
+      "name": "lower lobe of left lung",
+      "part": "left-lung",
+      "sha256": "4e8aca419c852fc2c6fbd5688c381f5abcbdd144cd24031ecfdbec5d1f68bacf",
+      "soften": 3
+    },
+    {
+      "id": "FMA7394",
+      "name": "trachea",
+      "part": "airways",
+      "sha256": "85f33167110b6f181b30bdcaca175671d93a899a2fe6b19573f5207ead1c7348",
+      "soften": 1
+    },
+    {
+      "id": "FMA7409",
+      "name": "bronchus",
+      "part": "airways",
+      "sha256": "3c21a201fbf1ac6c346d6865433c0f20340a65bd1c9e567ff2fea62cc8232e1f",
+      "soften": 1
+    },
+    {
+      "id": "FMA66326",
+      "name": "pulmonary artery",
+      "part": "pulmonary-arteries",
+      "sha256": "2c1230a56f1110a28d0cd15021cdc3fab27213cb08874723342bcded8801b591",
+      "soften": 1
+    },
+    {
+      "id": "FMA66643",
+      "name": "pulmonary vein",
+      "part": "pulmonary-veins",
+      "sha256": "1367c47ade05afc33cca38760259011a3988024afab3746068061c088a06f863",
+      "soften": 1
+    }
+  ]
+}
