@@ -216,3 +216,203 @@ test('a global listener cue is translated to the right section and carries only 
   assert.equal(result.sections[0].beats[0].say, paragraphs[0])
   assert.equal(result.sections[1].beats[0].say, revised)
 })
+
+test('repair retries rather than cutting an unrelated condition to save time', async () => {
+  const conditional = paragraphs[0] + ' This only works when every object is counted exactly once.'
+  const conditionalTake = { ...take, paragraphs: [conditional, ...paragraphs.slice(1)] }
+  const cut = {
+    ...correction,
+    changes: [
+      {
+        section: 1,
+        first: 1,
+        last: 1,
+        gap: 'Save time',
+        replacement: [{ say: paragraphs[0], show: 'Show object 1' }],
+      },
+      ...correction.changes,
+    ],
+  }
+  const calls: string[] = []
+  const outputs = [staged, rehearsal, cold, { issues: [issue] }, cut, correction, cold, { issues: [] }]
+  const result = await stageScript(provider(outputs, calls), room, conditionalTake, true)
+  assert.equal(outputs.length, 0)
+  assert.deepEqual(result.sections[0].beats[0], { say: conditional, show: 'Show object 1' })
+  assert.equal(result.sections[0].beats[1].say, revised)
+  assert.ok(calls[5].includes('cue') || calls[5].includes('passage'))
+  assert.ok(calls[6].includes(conditional))
+  assert.ok(calls[6].includes(revised))
+})
+
+test('judge-authorized related global cues can be repaired across sections', async () => {
+  const multi = {
+    ...staged,
+    sections: [
+      { title: 'Start', beats: staged.sections[0].beats.slice(0, 1) },
+      { title: 'Combine', beats: staged.sections[0].beats.slice(1) },
+    ],
+  }
+  const linked = paragraphs[0] + ' Count each object once.'
+  const plan = {
+    ...correction,
+    changes: [
+      {
+        section: 1,
+        first: 1,
+        last: 1,
+        gap: 'Establish the rule',
+        replacement: [{ say: linked, show: 'Count each object once' }],
+      },
+      { ...correction.changes[0], section: 2, first: 1, last: 1 },
+    ],
+  }
+  const calls: string[] = []
+  const outputs = [
+    multi,
+    rehearsal,
+    cold,
+    { issues: [{ ...issue, related: [1] }] },
+    plan,
+    cold,
+    { issues: [] },
+  ]
+  const result = await stageScript(provider(outputs, calls), room, take, true)
+  assert.equal(outputs.length, 0)
+  assert.equal(result.sections[0].beats[0].say, linked)
+  assert.equal(result.sections[1].beats[0].say, revised)
+  assert.deepEqual(result.sections[1].beats[1], { say: paragraphs[2], show: 'Show object 3' })
+  assert.ok(calls[5].includes(linked) && calls[5].includes(revised))
+})
+
+test('a new untouched cue can receive a third repair after two different corrections', async () => {
+  const third = paragraphs[2] + ' Removing one reverses the addition.'
+  const second = paragraphs[0] + ' Count each object once.'
+  const plan = (cue: number, say: string) => ({
+    ...correction,
+    changes: [
+      {
+        section: 1,
+        first: cue,
+        last: cue,
+        gap: 'Clarify reasoning',
+        replacement: [{ say, show: 'Show the reasoning' }],
+      },
+    ],
+  })
+  const calls: string[] = []
+  const outputs = [
+    staged,
+    rehearsal,
+    cold,
+    { issues: [issue] },
+    correction,
+    cold,
+    { issues: [{ ...issue, cue: 1 }] },
+    plan(1, second),
+    cold,
+    { issues: [{ ...issue, cue: 3 }] },
+    plan(3, third),
+    cold,
+    { issues: [] },
+  ]
+  const result = await stageScript(provider(outputs, calls), room, take, true)
+  assert.equal(outputs.length, 0)
+  assert.deepEqual(
+    result.sections[0].beats.map((b) => b.say),
+    [second, revised, third],
+  )
+  assert.ok(calls.at(-2)!.includes(third))
+})
+
+test('judge must cite existing one-based related cues', async () => {
+  const calls: string[] = []
+  const outputs = [
+    cold,
+    { issues: [{ ...issue, related: [0] }] },
+    { issues: [{ ...issue, related: [4] }] },
+    { issues: [{ ...issue, related: [1] }] },
+  ]
+  const result = await blindReview(provider(outputs, calls), brief, target, paragraphs, check)
+  assert.deepEqual(result.issues[0].related, [1])
+  assert.equal(outputs.length, 0)
+})
+
+test('a repair cannot change an exercise the judge did not flag', async () => {
+  const newCheck = { question: 'What if one leaves?', answer: 'The count falls by one.' }
+  const calls: string[] = []
+  const outputs = [
+    staged,
+    rehearsal,
+    cold,
+    { issues: [issue] },
+    { ...correction, newCheck },
+    correction,
+    cold,
+    { issues: [] },
+  ]
+  const result = await stageScript(provider(outputs, calls), room, take, true)
+  assert.deepEqual(result.check, take.check)
+  assert.ok(calls[5].includes('exercise'))
+  assert.equal(outputs.length, 0)
+})
+
+test('a judge-flagged exercise may be corrected', async () => {
+  const newCheck = { question: 'What if one leaves?', answer: 'The count falls by one.' }
+  const outputs = [
+    staged,
+    rehearsal,
+    cold,
+    { issues: [{ ...issue, exercise: true }] },
+    { ...correction, changes: [], newCheck },
+    cold,
+    { issues: [] },
+  ]
+  const result = await stageScript(provider(outputs, []), room, take, true)
+  assert.deepEqual(result.check, newCheck)
+  assert.equal(outputs.length, 0)
+})
+
+test('a split passage inherits the original passage repair limit', async () => {
+  const split = {
+    ...correction,
+    changes: [
+      {
+        ...correction.changes[0],
+        replacement: [
+          { say: revised, show: 'Show the extra object' },
+          { say: 'Counting it once adds exactly one to the total.', show: 'Add one' },
+        ],
+      },
+    ],
+  }
+  const retry = {
+    ...correction,
+    changes: [
+      {
+        ...correction.changes[0],
+        first: 3,
+        last: 3,
+        replacement: [
+          { say: 'Counting that object once adds one to the total.', show: 'Add one count' },
+        ],
+      },
+    ],
+  }
+  const outputs = [
+    staged,
+    rehearsal,
+    cold,
+    { issues: [issue] },
+    split,
+    cold,
+    { issues: [{ ...issue, cue: 3 }] },
+    retry,
+    cold,
+    { issues: [{ ...issue, cue: 3 }] },
+  ]
+  await assert.rejects(
+    stageScript(provider(outputs, []), room, take, true),
+    /Cold listener review found an essential gap/,
+  )
+  assert.equal(outputs.length, 0)
+})

@@ -12,11 +12,15 @@ const listening = z.strictObject({
   lost: reviewNote,
   prediction: reviewNote,
 })
-const judgment = z.strictObject({
-  issues: z
-    .array(z.strictObject({ cue: z.number().int().min(1), problem: reviewNote, needed: reviewNote }))
-    .max(5),
+const cueNumber = z.number().int().min(1)
+const issue = z.strictObject({
+  cue: cueNumber,
+  related: z.array(cueNumber).max(4).optional(),
+  exercise: z.boolean().optional(),
+  problem: reviewNote,
+  needed: reviewNote,
 })
+const judgment = z.strictObject({ issues: z.array(issue).max(5) })
 
 /** Cold listener reconstruction followed by a separate, grounded evaluation. Cue numbers are one-based. */
 export async function blindReview(
@@ -58,7 +62,7 @@ export async function blindReview(
     faithfulComparison +
       '\n' +
       'Distinguish using a prerequisite from proving it. Grant only the prior knowledge the learner actually declares and the earlier spoken lines. Check for silent changes in notation or a switched example between lessons. Judge the assigned objective at this point in the course. Do not demand the entire course goal in an intermediate lesson. Demand a justification whenever the learner needs to discover why the method works, even if they can perform the calculation. Check the original learner goal and preferences against the actual explanation, even if the plan itself drifted. Work through the stated example. Identify a substitution or confounded comparison that answers a different question. Check the listener’s transfer prediction against the lesson. An expert supplying missing links is not evidence of understanding. ' +
-      'Compare the cold student reconstruction with the intended lesson, audience, key inference and practice. Identify only essential hidden assumptions, skipped reasoning, contradictions or disorienting shifts that prevent understanding. Do not require arbitrary stylistic devices or changes when the lesson works. Return {"issues":[{"cue":1,"problem":"specific misunderstanding","needed":"targeted correction"}]}; cite an existing one-based transcript cue. Return an empty array if sound.\n' +
+      'Compare the cold student reconstruction with the intended lesson, audience, key inference and practice. Work every numerical or causal claim through from the starting conditions. Did a change in assumptions, a missing condition or an unexplained shift of example alter the conclusion? Check the proposed design against the evidence. The design is a guide and can itself be wrong. Identify all essential gaps in this reading, up to five. Do not require extra style devices or content beyond the objective. Return {"issues":[{"cue":1,"problem":"specific misunderstanding","needed":"targeted correction"}]}. Cite the one-based cue where the gap first matters. The editor can change only the cited lines. If the same defect requires changes to other lines, add "related":[2,3] with up to four other one-based cue numbers that must change together. If the exercise itself needs repair, add "exercise":true. Return an empty array if sound.\n' +
       (range
         ? 'Only evaluate the replacement in cues ' +
           range.first +
@@ -77,8 +81,9 @@ export async function blindReview(
       }),
     judgment,
     async (result) => {
-      if (result.issues.some((i) => i.cue > script.length)) throw new Error('Cite an existing cue.')
-      if (range && result.issues.some((i) => i.cue < range.first || i.cue > range.last))
+      const cited = result.issues.flatMap((i) => [i.cue, ...(i.related ?? [])])
+      if (cited.some((n) => n > script.length)) throw new Error('Cite an existing cue.')
+      if (range && cited.some((n) => n < range.first || n > range.last))
         throw new Error('Only cite cues in the replacement range.')
     },
   )
