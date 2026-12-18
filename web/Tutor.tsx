@@ -31,6 +31,8 @@ import {
   useStudio,
 } from './studio'
 
+import { RememberPreference } from './LearnerMemory'
+
 const MathExpression = lazy(() => import('./MathExpression'))
 export type Revision = {
   anchor: Anchor
@@ -443,6 +445,7 @@ export function Tutor({ view, lesson, now, capture, go, revise, request, clear, 
                     <CornerDownRight />
                     Follow up
                   </button>
+                  <RememberPreference suggestion={q.answer.preference} />
                 </div>
               )}
             </article>

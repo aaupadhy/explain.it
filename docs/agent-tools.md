@@ -18,6 +18,32 @@ For repeat use, select one integration.
 - **MCP.** Copy `agent.mcpServers` from the JSON into a trusted client's stdio configuration, or use its equivalent TOML settings. The server uses the reported absolute Node executable and launcher path, with `mcp` as the first argument. In a terminal `node bin/explain-it.mjs mcp` waits for a client on stdin. Keep log output on stderr. Use a new process after changing its environment or budgets.
 - **CLI.** A local agent with shell access can call the launcher directly by absolute path. Learner files are resolved from its current directory. The studio reads the checkout's configuration. An unrelated project's `.env` is ignored.
 
+## Learning memory
+
+Save a preference when the learner asks to keep it for future courses. Let them review the wording. A paused question or a correction on one diagram does not grant permission to create a profile. A tutor answer can include an optional `preference` suggestion of up to 220 characters. It stays in that course’s conversation. A learner can approve and save an edited copy as a default.
+
+The studio, CLI and MCP use the same `learner-memory.json` in the current library. Set `EXPLAIN_HOME` separately for different learners. The profile starts empty. These are the only supported fields.
+
+| Field                       | Value                                                  |
+| --------------------------- | ------------------------------------------------------ |
+| `background`                | What the learner already knows, up to 1,500 characters |
+| `preferences`               | Teaching instructions, up to 1,800 characters          |
+| `rigor`                     | `intuitive`, `balanced` or `technical`                 |
+| `lessonCount` and `minutes` | Each is an integer from 1 to 12                        |
+
+For an approved update, put just the changed fields in a private JSON file, for example `{"preferences":"Work through a small example before the proof.","minutes":4}`. Keep personal files out of the checkout's tracked paths. The CLI merges the patch. The patch file remains yours to remove.
+
+```sh
+node bin/explain-it.mjs memory set .local/preferences.json
+node bin/explain-it.mjs memory show
+node bin/explain-it.mjs memory unset minutes
+node bin/explain-it.mjs memory forget
+```
+
+Run only the requested operation. `show` prints personal details. `forget` deletes the profile, even if it is damaged. With MCP, use `read_learner_memory`, then `update_learner_memory` with the returned `version` and the **complete** updated `defaults` object. A new profile has a null version. Empty defaults clear it. On a conflict, check the latest values before retrying.
+
+On `lesson-plan`, `prompt`, `assemble`, `write` and `teach`, explicit fields win, including a blank string. Omit a field to inherit it. Pass `--no-memory` throughout a run to skip all defaults, or `useMemory: false` for MCP `lesson_plan`, `course_prompt` and `assemble_course`. Applied values enter the brief, provider requests and exports. A changed brief needs a new plan. Forgetting a profile does not rewrite an existing course, draft, question history or export.
+
 ## Connect one service
 
 Try `node bin/explain-it.mjs setup --connect elevenlabs --json`. If needed, start `node bin/explain-it.mjs studio` in a separate terminal. Send the user the returned connection link. They enter the secret locally. Recheck with `setup_status` or the setup command. Use the listed provider IDs to connect other services. Only request the role the learner wants. The user can remove a local key in settings. Environment settings take precedence.

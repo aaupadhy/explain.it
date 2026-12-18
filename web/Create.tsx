@@ -31,6 +31,8 @@ import {
 import { Renderer } from './Settings'
 import { Level, TeacherChoice } from './Edit'
 import { Review } from './Review'
+import type { LearnerMemory } from '../shared/memory'
+import { RememberPreference } from './LearnerMemory'
 
 type TeachingPlan = {
   version: 1
@@ -225,7 +227,18 @@ function Syllabus({ outline, change }: { outline: Outline; change: (o: Outline) 
 
 export function Create() {
   const { settings } = useStudio()
-  const [brief, setBrief] = useState(() => read('brief', initial))
+  const [inputs, setInputs] = useState<Partial<Brief>>(() => {
+    const draft = read<Partial<Brief>>('brief', {})
+    // Previous versions persisted every field even on an untouched, empty form.
+    const untouched = (Object.keys(initial) as (keyof Brief)[]).every(
+      (key) => draft[key] === initial[key],
+    )
+    return untouched ? {} : draft
+  })
+  const [memory, setMemory] = useState<LearnerMemory>()
+  const [skipMemory, setSkipMemory] = useState(() => read('skip-memory', false))
+  const [memoryError, setMemoryError] = useState('')
+  const brief = { ...initial, ...(skipMemory ? {} : memory?.defaults), ...inputs }
   const [sources, setSources] = useState<Reference[]>(() => read('sources', []))
   const [engine, setEngine] = useState(settings.engine)
   const [review, setReview] = useState(settings.review)
@@ -239,13 +252,44 @@ export function Create() {
   const controller = useRef<AbortController | null>(null)
   useEffect(() => () => controller.current?.abort(), [])
   useEffect(() => {
-    store('brief', brief)
+    store('brief', inputs)
+    store('skip-memory', skipMemory)
     store('sources', sources)
-  }, [brief, sources])
+  }, [inputs, skipMemory, sources])
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
   }, [!!outline, !!manual, !!job])
-  const change = (b: Partial<Brief>) => setBrief((o) => ({ ...o, ...b }))
+  const editing = !outline && !manual && !job && !draft && !working
+  useEffect(() => {
+    if (!editing) return
+    let active: AbortController
+    const load = () => {
+      active?.abort()
+      const controller = new AbortController()
+      active = controller
+      void api<LearnerMemory>('memory', undefined, controller.signal).then(
+        (value) => {
+          if (controller.signal.aborted) return
+          setMemory(value)
+          setMemoryError('')
+        },
+        (e) => {
+          if (controller.signal.aborted) return
+          setMemory(undefined)
+          setMemoryError(message(e))
+        },
+      )
+    }
+    load()
+    window.addEventListener('explain:memory', load)
+    window.addEventListener('focus', load)
+    return () => {
+      active.abort()
+      window.removeEventListener('explain:memory', load)
+      window.removeEventListener('focus', load)
+    }
+  }, [editing])
+  const change = (b: Partial<Brief>) => setInputs((o) => ({ ...o, ...b }))
   const source = (i: number, data: Partial<Reference>) =>
     setSources((o) => o.map((s, j) => (i !== j ? s : { ...s, ...data })))
   const prod = (): Production => ({
@@ -344,7 +388,8 @@ export function Create() {
     setError('')
   }
   const reset = () => {
-    setBrief(initial)
+    setInputs({})
+    setSkipMemory(false)
     setSources([])
     back()
   }
@@ -461,6 +506,23 @@ export function Create() {
                   onChange={(e) => change({ topic: e.target.value })}
                 />
               </label>
+              {memory?.version && (
+                <div className="memory-choice">
+                  <span className="fine">
+                    {skipMemory
+                      ? 'Only your edits apply.'
+                      : 'Saved preferences fill in unedited fields.'}
+                  </span>
+                  <button
+                    type="button"
+                    className="text-button"
+                    onClick={() => setSkipMemory(!skipMemory)}
+                  >
+                    {skipMemory ? 'Use saved preferences' : 'Skip for this course'}
+                  </button>
+                </div>
+              )}
+              <ErrorLine error={memoryError} />
               <Level background={brief.background} rigor={brief.rigor} update={change} />
               <label>
                 What should you be able to do afterwards?
@@ -510,6 +572,7 @@ export function Create() {
                   placeholder="Use a running example, animate the geometry, then derive the equations. Avoid sports analogies."
                 />
               </label>
+              {memory && <RememberPreference course={brief} />}
               <details className="source-panel">
                 <summary>
                   <NotebookPen />
@@ -633,7 +696,7 @@ export function Create() {
                   <button
                     className="primary"
                     onClick={() => (outline ? void write() : void plan())}
-                    disabled={!brief.topic.trim()}
+                    disabled={!brief.topic.trim() || (!memory && !memoryError)}
                   >
                     {outline ? 'Write lessons' : settings.model ? 'Plan course' : 'Get prompt'}
                     <ArrowRight />

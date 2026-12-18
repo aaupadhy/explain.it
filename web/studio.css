@@ -577,6 +577,21 @@ output {
   font-weight: 420;
   margin-left: 0.28rem;
 }
+.memory-choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 0.8rem;
+  margin-block: -0.5rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--control);
+  background: var(--wash);
+}
+.memory-choice .text-button {
+  font-size: 0.86rem;
+  color: var(--accent);
+}
 .create-fields .presets {
   margin-top: -0.85rem;
 }

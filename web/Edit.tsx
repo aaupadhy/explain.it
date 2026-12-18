@@ -30,7 +30,7 @@ export function Level({
 }: {
   background: string
   rigor: Brief['rigor']
-  update: (b: Pick<Brief, 'background' | 'rigor'>) => void
+  update: (b: Partial<Pick<Brief, 'background' | 'rigor'>>) => void
 }) {
   return (
     <>
@@ -41,7 +41,7 @@ export function Level({
           placeholder="I know basic calculus and code in Python. Linear algebra is rusty."
           value={background}
           maxLength={1500}
-          onChange={(e) => update({ background: e.target.value, rigor })}
+          onChange={(e) => update({ background: e.target.value })}
         />
       </label>
       <div className="presets">
@@ -88,7 +88,7 @@ export function Level({
               type="button"
               key={id}
               aria-pressed={rigor === id}
-              onClick={() => update({ background, rigor: id })}
+              onClick={() => update({ rigor: id })}
             >
               <strong>{title}</strong>
               <span>{hint}</span>

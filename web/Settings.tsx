@@ -14,6 +14,7 @@ import {
 import { keys, voiceFor, type Key, type Choices } from '../shared/tools'
 import { CalibrationCheck } from './Calibration'
 import './settings.css'
+import { LearnerMemorySettings } from './LearnerMemory'
 import type { Engine, Voice, Model, Palette } from '../shared/schema'
 
 const voices: [string, string][] = [
@@ -235,6 +236,7 @@ export function Settings({ close }: { close: () => void }) {
   return (
     <Modal close={close} title="Studio settings" large>
       <div className="stack settings-panel">
+        <LearnerMemorySettings />
         <div>
           <h3>Teacher</h3>
           <p className="fine">

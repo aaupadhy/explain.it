@@ -98,6 +98,12 @@ The director sees the connected tools and can combine them in a lesson. With a c
 
 These examples were deliberately written, directed, screened and revised. To see how an automatic run performs, [compare two cuts of an eclipse lesson](docs/teaching.md#where-the-automatic-draft-failed). The first passed the layout check but missed an important step. Watch each film, verify its sources and revise it before relying on it.
 
+## Remember how I learn
+
+Open **Studio settings → Learning memory** or choose **Remember these settings** on a new brief. Save the background, depth, pace and teaching style you want to reuse. For example, “Let me predict the result before showing the derivation.” After a tutor reply, you can review a suggested preference or add your own. Nothing from the conversation becomes a default on its own.
+
+Your edits win, even a blank field. **Skip for this course** ignores defaults and preserves your edits. **Forget all** deletes the local profile. Applied details become part of the brief and can reach your chosen teacher and course exports. Existing drafts, courses and exports keep their contents. The [CLI and agent tools](docs/agent-tools.md#learning-memory) use the same profile.
+
 ## Local data and trust
 
 The studio listens on loopback. Keep it private. A user or app with access to this machine can operate it. Courses and local credentials live in `~/.local/share/explain-it` by default. Set `EXPLAIN_HOME` to separate libraries. Set `EXPLAIN_SAMPLE=0` for an empty studio. Model downloads are cached under `~/.cache/explain-it`.

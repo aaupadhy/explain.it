@@ -796,12 +796,12 @@
   gap: 0.8rem;
   flex-wrap: wrap;
 }
-.answer-actions button {
+.answer-actions > button {
   font-size: 0.8rem;
   min-height: 2.3rem;
   padding-inline: 0.7rem;
 }
-.answer-actions button svg {
+.answer-actions > button svg {
   width: 1rem;
 }
 .dialogue .error-line {
