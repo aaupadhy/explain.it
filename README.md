@@ -19,6 +19,8 @@ I know calculus. Start with a picture, then show me the proof.
 
 ## Generate a whole course
 
+**Experimental.** A course can take over an hour. The run can stop before rendering if a reviewer still finds a gap. An exported course can also have open findings. Read `review.html` before sharing it.
+
 If you already have a signed-in coding CLI, start with a [short learner brief](examples/brief.json). Run the following from the checkout with Node 22.14 or newer and FFmpeg installed.
 
 ```sh
