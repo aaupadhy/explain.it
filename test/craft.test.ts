@@ -111,6 +111,20 @@ test('the visual clock follows spoken words and host capabilities stay out of th
   )
   assert.deepEqual(stage.labels(6.9), ['before', 'undefined undefined'])
   assert.deepEqual(stage.labels(7.3), ['after', 'undefined undefined'])
+  const program = {
+    source: 'text(String(Math.floor(t)),500,300,44);text(p===1?"held":"moving",500,565,40)',
+    formulas: {},
+  }
+  const beforeReveal = await animatedStage({ ...options, program }, [4, 5])
+  const answer = await animatedStage({ ...options, program }, [5, 6])
+  assert.deepEqual(beforeReveal.labels(options.seconds), ['4', 'held'])
+  assert.deepEqual(beforeReveal.labels(options.seconds + 3), ['4', 'held'])
+  assert.deepEqual(answer.labels(0), ['5', 'moving'])
+  const reverse = await animatedStage(
+    { ...options, program: { ...program, source: 'text(t>0?"still here":"past",500,300,44)' } },
+    [1, 0],
+  )
+  assert.deepEqual(reverse.labels(options.seconds + 1), ['still here'])
   assert.throws((await scene('while(true){}')).frame.bind(null, 0), /Animation/)
   assert.throws((await scene('for(let i=0;i<800;i++)dot(30,30)')).frame.bind(null, 0), /complex/)
 })
@@ -144,12 +158,12 @@ test('a stroke behind opaque backing differs from a stroke through text', () => 
 })
 test('paired narration and scenes can be repaired without rewriting unrelated passages', () => {
   const c = example()
-  const passages = c.lessons[0].sections
-    .slice(0, 3)
-    .map((s) => ({
-      title: s.title,
-      beats: s.beats.map((b) => ({ say: b.say, show: b.visual.headline, hold: b.hold })),
-    }))
+  // The exercise uses three long sections of the sample, at its recorded pace.
+  c.brief.minutes = 5
+  const passages = c.lessons[0].sections.slice(0, 3).map((s) => ({
+    title: s.title,
+    beats: s.beats.map((b) => ({ say: b.say, show: b.visual.headline, hold: b.hold })),
+  }))
   const film = {
     crux: 'Why average?',
     misconception: 'They cost the same.',

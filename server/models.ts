@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import type { Model } from '../shared/schema.ts'
 import { codexReady, runCodex } from './codex.ts'
+import { claudeReady, runClaude } from './claude.ts'
 import { attachFunctions, readCalls, type FunctionTool } from './model-tools.ts'
 export type { Model }
 
@@ -17,6 +18,11 @@ const options = () => {
   const env = process.env
   return {
     codex: { label: 'Codex · ChatGPT login', model: env.CODEX_MODEL || '', available: false },
+    claude: {
+      label: 'Claude Code · Claude login',
+      model: env.CLAUDE_CODE_MODEL || 'claude-opus-5-5',
+      available: false,
+    },
     openai: {
       label: 'OpenAI',
       model: env.OPENAI_MODEL || 'gpt-5-mini',
@@ -42,7 +48,9 @@ const options = () => {
 export const selectedModel = (model: Model) => model.model || options()[model.provider].model
 export async function availableModels() {
   const all = options()
-  all.codex.available = await codexReady()
+  const [codex, claude] = await Promise.all([codexReady(), claudeReady()])
+  all.codex.available = codex
+  all.claude.available = claude
   return (Object.keys(all) as Model['provider'][]).map((provider) => ({
     provider,
     ...all[provider],
@@ -86,6 +94,8 @@ function extract(provider: Model['provider'], data: unknown) {
       return chat.parse(data).choices[0]?.message.content
   }
 }
+export class ModelTimeoutError extends Error {}
+
 export async function complete(request: Completion): Promise<string> {
   const { provider } = request.model
   const config = options()[provider]
@@ -94,7 +104,8 @@ export async function complete(request: Completion): Promise<string> {
   if ((provider !== 'codex' || model) && !/^[a-zA-Z0-9][a-zA-Z0-9._:/-]{0,199}$/.test(model))
     throw new Error('Invalid model ID')
   const limit = Number(process.env.MODEL_MAX_OUTPUT_TOKENS || 16384)
-  const timeout = Number(process.env.MODEL_TIMEOUT_MS || 240000)
+  const login = provider === 'codex' || provider === 'claude'
+  const timeout = Number(process.env.MODEL_TIMEOUT_MS || (login ? 600000 : 240000))
   if (
     !Number.isInteger(limit) ||
     limit < 1 ||
@@ -104,12 +115,22 @@ export async function complete(request: Completion): Promise<string> {
     timeout > 3600000
   )
     throw new Error('Invalid model limits')
-  const signal = request.signal
-    ? AbortSignal.any([request.signal, AbortSignal.timeout(timeout)])
-    : AbortSignal.timeout(timeout)
+  const deadline = AbortSignal.timeout(timeout)
+  const signal = request.signal ? AbortSignal.any([request.signal, deadline]) : deadline
   const { system, prompt } = request
   const frames = visionEnabled(request.model) ? (request.images ?? []) : []
-  if (provider === 'codex') return runCodex(system, prompt, model || undefined, signal, frames)
+  if (login) {
+    try {
+      return provider === 'claude'
+        ? await runClaude(system, prompt, model, signal, frames)
+        : await runCodex(system, prompt, model || undefined, signal, frames)
+    } catch (error) {
+      if (deadline.aborted && !request.signal?.aborted) {
+        throw new ModelTimeoutError(config.label + ' timed out after ' + timeout + 'ms.')
+      }
+      throw error
+    }
+  }
   const images = frames.map((frame) => frame.toString('base64'))
   const uri = (image: string) => 'data:image/jpeg;base64,' + image
   if (!config.available) throw new Error('Missing configuration for ' + config.label)

@@ -59,10 +59,11 @@ export async function spatialShot(
     frames = await previewBlender(shot, [0, 0.3, 0.62, 0.95, 1], { signal: w.signal })
   }
   let shot = await structured({ ...w, system: director }, design, BlenderShot, validate)
-  if (review && visionEnabled(w.model)) {
+  const reviewer = w.reviewer ?? w.model
+  if (review && visionEnabled(reviewer)) {
     for (let pass = 0; pass < 2; pass++) {
       const check = await structured(
-        { ...w, system: director, images: frames },
+        { ...w, model: reviewer, system: director, images: frames },
         [
           'Review five actual rendered frames at 0, 30, 62, 95 and 100 percent. Inspect the result against this spoken line. Be candid about occlusion, camera crop, leader lines, geometry, misleading anatomy, frame-to-frame continuity, impossible contact or motion, and correctness. Reject misleading representations. Accept deliberate closeups. Give an actionable correction in shot coordinates if needed.',
           'Return {"observation":"specific evidence","decision":"accept"|"repair"|"reject","correction":"change to make"}.',
@@ -74,7 +75,7 @@ export async function spatialShot(
       if (check.decision === 'accept') break
       if (pass === 1 || check.decision === 'reject') throw new Error(check.observation)
       shot = await structured(
-        { ...w, system: director, images: frames },
+        { ...w, system: director, images: visionEnabled(w.model) ? frames : undefined },
         [
           design,
           'Fix this shot after seeing the rendered frames.',

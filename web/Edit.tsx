@@ -162,6 +162,7 @@ export function Edit({
       direct: settings.direct && !!model,
       choices: settings.choices,
       review: settings.review,
+      reviewer: settings.reviewer,
     }
     if (!model && !raw) {
       try {

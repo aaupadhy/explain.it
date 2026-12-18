@@ -113,6 +113,7 @@ test('an agent can author, render, inspect, answer and recut over stdio with no 
       EXPLAIN_HOME: home,
       DISABLE_TREG_CLI: '1',
       DISABLE_CODEX: '1',
+      DISABLE_CLAUDE: '1',
       EXPLAIN_ALIGNMENT: 'off',
       ELEVENLABS_API_KEY: sentinel,
     },
@@ -158,10 +159,39 @@ test('an agent can author, render, inspect, answer and recut over stdio with no 
     assert.equal(status.connections[0].key, 'environment')
     assert.ok((await call('course_prompt', { brief })).instructions.includes(brief.background))
     const sources = [{ label: 'Project notes', url: 'https://example.com/gear' }]
-    const first = await call('assemble_course', { brief, sources, reply: JSON.stringify(draft) })
+    const inputs = { brief, sources }
+    assert.match((await call('lesson_plan', inputs)).instructions, /startingAssumption/)
+    const design = {
+      title: 'What turns?',
+      objective: 'Trace the force.',
+      question: 'What turns?',
+      startingAssumption: 'The wheel moves alone',
+      experiment: 'Pull the chain',
+      inferenceSteps: ['Follow a link'],
+      transfer: 'Predict a different gear',
+      technicalAssumptions: 'No mechanics required',
+    }
+    const plan = await call('lesson_plan', { ...inputs, reply: JSON.stringify({ lessons: [design] }) })
+    assert.match((await call('course_prompt', { ...inputs, plan })).instructions, /Follow a link/)
+    await call(
+      'course_prompt',
+      { ...inputs, sources: [{ label: 'Other', url: 'https://example.com' }], plan },
+      true,
+    )
+    const changed = structuredClone(draft)
+    changed.lessons[0].objective = 'Changed objective.'
+    await call('assemble_course', { ...inputs, plan, reply: JSON.stringify(changed) }, true)
+    const first = await call('assemble_course', {
+      ...inputs,
+      plan: JSON.stringify(plan),
+      reply: JSON.stringify(draft),
+    })
     const indexDraft = await call('read_storyboard', { draft: first.id })
     const lesson = indexDraft.lessons[0].id,
       section = indexDraft.lessons[0].sections[0].id
+    const cold = (await call('cold_read', { draft: first.id, lesson })).instructions
+    assert.match(cold, /What happens when we pull the chain/)
+    assert.doesNotMatch(cold, /Trace the force|Follow the force|chainring teeth/)
     const guide = await call('production_guide', { topic: 'motion' })
     const patch = { ...guide.example, lesson, section }
     assert.match(
@@ -180,6 +210,30 @@ test('an agent can author, render, inspect, answer and recut over stdio with no 
       'flow',
     )
     const cloud = { draft: newDraft.id, voice: 'configured' }
+    // Unreviewed planned drafts stop before the cloud speech budget is touched.
+    assert.match(await call('render_course', { ...cloud, plan }, true), /cold-read/)
+    const { reading } = JSON.parse(cold.split('\n').at(-2))
+    const reply = JSON.stringify({
+      reading,
+      about: 'How a chain moves',
+      evidence: 'Watch one link.',
+      lost: 'Which tooth pulls it?',
+      prediction: 'A longer pull moves more links.',
+    })
+    const input = { draft: newDraft.id, lesson, plan, reply }
+    const judge = (await call('cold_read', input)).instructions
+    const { review } = JSON.parse(judge.split('\n').at(-2))
+    assert.ok(judge.includes(design.inferenceSteps[0]))
+    const citation = { cue: 1, quote: beat.say }
+    const verdict = JSON.stringify({
+      review,
+      experiment: citation,
+      inferenceSteps: [citation],
+      transfer: 'Trace which tooth pulls the link.',
+      issues: [],
+    })
+    assert.equal((await call('cold_read', { ...input, verdict })).status, 'accepted')
+    assert.match(await call('render_course', { draft: first.id, plan }, true), /cold-read/)
     const quote = await call('quote_narration', cloud)
     assert.equal(quote.cloudCharacters, beat.say.length)
     assert.equal(quote.remaining, 0)
@@ -197,7 +251,7 @@ test('an agent can author, render, inspect, answer and recut over stdio with no 
         return { samples }
       })
     }
-    const original = await call('render_course', { draft: newDraft.id })
+    const original = await call('render_course', { draft: newDraft.id, plan })
     const index = await call('read_timeline', { course: original.id })
     assert.equal(index.edition, original.edition)
     assert.equal(index.lessons[0].sections[0].cues, undefined)
@@ -209,6 +263,19 @@ test('an agent can author, render, inspect, answer and recut over stdio with no 
     assert.deepEqual(attached, sources)
     assert.equal(edition, original.edition)
     assert.equal(anchor.section, 's1')
+    const panel = await client.callTool({
+      name: 'cue_panel',
+      arguments: { ...selected, edition, cue: 1 },
+    })
+    assert.equal(panel.isError, undefined)
+    const panelContent = panel.content as { type: string; text: string }[]
+    assert.equal(panelContent[1].type, 'image')
+    assert.equal(JSON.parse(panelContent[0].text).exposures.length, 6)
+    await call(
+      'cue_panel',
+      { ...selected, edition: '00000000-0000-4000-8000-000000000000', cue: 1 },
+      true,
+    )
     const base = { course: original.id, edition }
     const question = 'Where does that pull act?'
     const answer = {

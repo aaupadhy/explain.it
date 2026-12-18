@@ -6,7 +6,7 @@ import type { Job, Reporter } from '../shared/contracts.ts'
 import { describeError } from '../shared/schema.ts'
 import { Missing, Conflict } from './library.ts'
 
-type Result = Pick<Job, 'courseId' | 'draft' | 'target' | 'screening'>
+type Result = Pick<Job, 'courseId' | 'draft' | 'target' | 'screening' | 'suggestions'>
 type Run = (signal: AbortSignal, report: Reporter) => Promise<Result>
 const jobs = new Map<string, { job: Job; abort: AbortController }>()
 const jobDir = () => join(dataRoot(), 'jobs')
@@ -32,7 +32,11 @@ export async function startJob(stage: string, run: Run) {
       const result = await run(abort.signal, (stage, done, total) =>
         Object.assign(job, { stage, done, total }),
       )
-      Object.assign(job, result, { done: job.total, state: 'complete', stage: 'Ready' })
+      const count = result.suggestions ?? result.screening?.cuts.length
+      const stage = count
+        ? 'Needs review · ' + count + (count === 1 ? ' suggestion' : ' suggestions')
+        : 'Ready'
+      Object.assign(job, result, { done: job.total, state: 'complete', stage })
     } catch (e) {
       if (abort.signal.aborted) Object.assign(job, { state: 'cancelled', stage: 'Cancelled' })
       else

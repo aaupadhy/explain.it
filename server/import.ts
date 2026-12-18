@@ -11,7 +11,7 @@ import { z } from 'zod'
 import { probe } from '../engine/ffmpeg.ts'
 import { movieRoot } from '../engine/render.ts'
 import { cached, digest, json } from '../engine/files.ts'
-import { transcript } from '../engine/captions.ts'
+import { checkCaptionEvidence, transcript } from '../engine/captions.ts'
 import { Course } from '../shared/schema.ts'
 import { cueLead, type Movie } from '../shared/contracts.ts'
 import { seq } from './export.ts'
@@ -186,6 +186,7 @@ export async function importCourse(input: Readable, signal?: AbortSignal) {
         throw new Error('The packaged movie does not match its timeline.')
       const cover = await readFile(file('jpg')),
         captions = await readFile(file('vtt'), 'utf8')
+      checkCaptionEvidence(lesson, track, captions)
       if (!cover.subarray(0, 3).equals(Buffer.from('ffd8ff', 'hex')) || !captions.startsWith('WEBVTT'))
         throw new Error('Invalid poster or captions.')
       const id = digest(

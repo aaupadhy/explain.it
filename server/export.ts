@@ -1,6 +1,8 @@
 import { createReadStream } from 'node:fs'
+import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { Zip, ZipPassThrough } from 'fflate'
+import { checkCaptionEvidence, transcript } from '../engine/captions.ts'
 import { movieRoot } from '../engine/render.ts'
 import { recordingIds, recordingPath } from '../engine/recording.ts'
 import { visualAsset } from '../shared/schema.ts'
@@ -10,8 +12,17 @@ import type { Edition } from '../shared/contracts.ts'
 
 const escape = (s: string) =>
   s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
+export { escape as escapeHtml }
 export const seq = (n: number) => 'lesson-' + String(n + 1).padStart(2, '0')
-function page({ course }: Edition) {
+export const reviewHeading = {
+  'needs-review': 'Needs review',
+  'text-only': 'Transcript review only',
+  'limited-review': 'Limited review',
+  screened: 'Automated checks complete',
+} as const
+export type ReviewStatus = keyof typeof reviewHeading
+
+export function page({ course }: Edition, status?: ReviewStatus) {
   const html = course.lessons
     .map((l, i) => {
       const path = seq(i)
@@ -54,6 +65,11 @@ function page({ course }: Edition) {
     '</h1><p>' +
     escape(course.summary) +
     '</p>' +
+    (status
+      ? '<p><strong>' +
+        reviewHeading[status] +
+        '</strong> · <a href="review.html">See checks and limitations</a></p>'
+      : '') +
     html +
     '<ul>' +
     references +
@@ -63,6 +79,14 @@ function page({ course }: Edition) {
   )
 }
 export async function* archive(edition: Edition) {
+  for (const lesson of edition.course.lessons) {
+    const movie = edition.media[lesson.id]
+    checkCaptionEvidence(
+      lesson,
+      movie,
+      await readFile(join(movieRoot(movie.id), 'captions.vtt'), 'utf8'),
+    )
+  }
   const chunks: Uint8Array[] = []
   const zip = new Zip((err, data) => {
     if (err) throw err
@@ -101,10 +125,10 @@ export async function* archive(edition: Edition) {
         ['video.mp4', 'mp4'],
         ['captions.vtt', 'vtt'],
         ['poster.jpg', 'jpg'],
-        ['transcript.md', 'md'],
       ]) {
         yield* append(seq(i) + '.' + ext, join(path, file))
       }
+      add(seq(i) + '.md', transcript(l, edition.media[l.id].cues))
       for (const s of l.sections)
         for (const { visual, footage } of s.beats) {
           const asset = visualAsset(visual)

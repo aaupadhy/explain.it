@@ -383,6 +383,7 @@ export function Review({ initial, edit, close, saved }: Props) {
   const [quality, setQuality] = useState<Quality>(settings.quality)
   const [force, setForce] = useState(false)
   const [credit, confirm] = useState(false)
+  const [screen, setScreen] = useState(false)
   const [busy, setBusy] = useState(false)
   const [tab, setTab] = useState<'story' | 'finish' | 'shots'>('story')
   const { start, job, cancel, error, setError } = useJob()
@@ -426,6 +427,7 @@ export function Review({ initial, edit, close, saved }: Props) {
     cloudCharacters: number
     uncachedCharacters: number
     changed: string[]
+    reviewLessons: string[]
   }
   const [estimate, setEstimate] = useState<{ course: Course; force: boolean; result: Quote }>()
   const quote = estimate?.course === course && estimate.force === force ? estimate.result : undefined
@@ -452,6 +454,7 @@ export function Review({ initial, edit, close, saved }: Props) {
     }
   }, [course, force, tab, edit?.id, edit?.base])
   const touched = course.lessons.filter((l) => quote?.changed.includes(l.id))
+  const toReview = course.lessons.filter((l) => quote?.reviewLessons.includes(l.id))
   const chars = quote?.cloudCharacters ?? 0
   const needsManim =
     !status.manim &&
@@ -526,7 +529,16 @@ export function Review({ initial, edit, close, saved }: Props) {
     if (!quote) return
     void start(
       'render',
-      { course: data, quality, acceptVoiceCharge: credit, maxCharacters: chars, edit: targetEdit },
+      {
+        course: data,
+        quality,
+        acceptVoiceCharge: credit,
+        maxCharacters: chars,
+        edit: targetEdit,
+        ...(screen && (settings.reviewer ?? settings.model)
+          ? { screen: settings.reviewer ?? settings.model }
+          : {}),
+      },
       (item) => {
         void Promise.resolve(saved(item.courseId!)).catch((e) => setError(message(e)))
       },
@@ -567,6 +579,7 @@ export function Review({ initial, edit, close, saved }: Props) {
                           course,
                           target,
                           model: settings.model,
+                          reviewer: settings.reviewer,
                           settings: {
                             choices: settings.choices,
                             review: settings.review,
@@ -844,6 +857,29 @@ export function Review({ initial, edit, close, saved }: Props) {
                     ? 'Unchanged lessons keep their existing video. Changing the voice or palette affects every lesson. Your previous version will be kept.'
                     : 'The course will appear in your library once all lessons are ready.'}
                 </p>
+                {(settings.reviewer ?? settings.model) && (
+                  <label className="check-row">
+                    <input
+                      type="checkbox"
+                      checked={screen}
+                      onChange={(e) => setScreen(e.target.checked)}
+                    />
+                    Review {toReview.length} {toReview.length === 1 ? 'lesson' : 'lessons'} after
+                    rendering with{' '}
+                    {(settings.reviewer ?? settings.model)?.model ||
+                      (settings.reviewer ?? settings.model)?.provider}
+                    . This includes lessons affected by changes to earlier explanations. It sends the
+                    script, learner profile, optional local speech transcript and sampled stills if
+                    vision is enabled. Allow three calls per lesson, one extra per lesson with local
+                    speech recognition, and approximately{' '}
+                    {toReview.reduce(
+                      (n, l) => n + Math.ceil(l.sections.reduce((m, s) => m + s.beats.length, 0) / 6),
+                      0,
+                    )}{' '}
+                    vision batches when enabled. Retries may add calls. Issues will be flagged for
+                    repair on this saved version. Provider charges may apply.
+                  </label>
+                )}
                 {!!quote?.recoveredLines && (
                   <p className="fine">
                     Reusing {quote.recoveredLines} {quote.recoveredLines === 1 ? 'line' : 'lines'} from

@@ -12,6 +12,7 @@ import {
   type Quality,
 } from './studio'
 import { keys, voiceFor, type Key, type Choices } from '../shared/tools'
+import { CalibrationCheck } from './Calibration'
 import './settings.css'
 import type { Engine, Voice, Model, Palette } from '../shared/schema'
 
@@ -305,6 +306,52 @@ export function Settings({ close }: { close: () => void }) {
             Include images in questions and reviews when the model supports vision.
           </label>
         )}
+        <label>
+          Reviewer
+          <Select
+            label="Reviewer"
+            value={draft.reviewer?.provider ?? 'author'}
+            onChange={(v) =>
+              change({ reviewer: v === 'author' ? undefined : { provider: v as Model['provider'] } })
+            }
+            options={[
+              ['author', 'Same as teacher'],
+              ...status.models.map(
+                (m) =>
+                  [m.provider, m.label + (m.available ? '' : ' · setup needed'), !m.available] as [
+                    string,
+                    string,
+                    boolean,
+                  ],
+              ),
+            ]}
+          />
+        </label>
+        {draft.reviewer && (
+          <>
+            <label>
+              Reviewer model ID
+              <input
+                placeholder="Use provider default"
+                value={draft.reviewer.model ?? ''}
+                onChange={(e) =>
+                  change({ reviewer: { ...draft.reviewer!, model: e.target.value || undefined } })
+                }
+              />
+            </label>
+            <label className="check-row">
+              <input
+                type="checkbox"
+                checked={draft.reviewer.vision ?? draft.reviewer.provider !== 'compatible'}
+                onChange={(e) => change({ reviewer: { ...draft.reviewer!, vision: e.target.checked } })}
+              />
+              Include sampled frames when this model supports vision.
+            </label>
+          </>
+        )}
+        {(draft.reviewer ?? draft.model) && (
+          <CalibrationCheck model={(draft.reviewer ?? draft.model)!} />
+        )}
         <details className="setup">
           <summary>
             <CircleHelp /> Provider keys and setup
@@ -388,6 +435,9 @@ export function Settings({ close }: { close: () => void }) {
           </p>
           <a href="https://developers.openai.com/codex/cli/" target="_blank" rel="noreferrer">
             Codex CLI setup <ArrowUpRight />
+          </a>
+          <a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noreferrer">
+            Claude Code setup <ArrowUpRight />
           </a>
         </details>
         <hr />
@@ -475,7 +525,8 @@ export function Settings({ close }: { close: () => void }) {
             checked={draft.review}
             onChange={(e) => change({ review: e.target.checked })}
           />
-          Review each new lesson with a second model pass
+          Check the plan, reasoning and visuals. Have a new listener explain each lesson and revision
+          back.
         </label>
         <div className="actions">
           <button className="secondary" onClick={close}>

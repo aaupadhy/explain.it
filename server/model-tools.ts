@@ -40,7 +40,7 @@ export function attachFunctions(provider: Model['provider'], functions: Function
   return body
 }
 export function readCalls(provider: Model['provider'], result: unknown) {
-  if (provider === 'codex' || provider === 'compatible') return
+  if (provider === 'codex' || provider === 'claude' || provider === 'compatible') return
   let calls: unknown[]
   if (provider === 'openai') {
     const output = z

@@ -32,6 +32,21 @@ import { Renderer } from './Settings'
 import { Level, TeacherChoice } from './Edit'
 import { Review } from './Review'
 
+type TeachingPlan = {
+  version: 1
+  fingerprint: string
+  lessons: {
+    title: string
+    objective: string
+    question: string
+    startingAssumption: string
+    experiment: string
+    inferenceSteps: string[]
+    transfer: string
+    technicalAssumptions: string
+  }[]
+}
+
 const initial: Brief = {
   topic: '',
   background: '',
@@ -217,6 +232,8 @@ export function Create() {
   const [outline, setOutline] = useState<Outline>()
   const [draft, setDraft] = useState<Course>()
   const [manual, setManual] = useState('')
+  const [teachingPlan, setTeachingPlan] = useState<TeachingPlan>()
+  const [handoffSettings, setHandoffSettings] = useState<Production>()
   const [working, setWorking] = useState(false)
   const { job, start, error, setError, cancel } = useJob()
   const controller = useRef<AbortController | null>(null)
@@ -246,13 +263,43 @@ export function Create() {
       setWorking(true)
       const settingsForCourse = prod()
       if (raw || !settings.model) {
-        const result = await api<{ prompt: string; draft: Course }>(
-          'handoff',
-          { settings: settingsForCourse, raw },
-          active.signal,
-        )
-        if (raw) setDraft(result.draft)
-        else setManual(result.prompt)
+        const context = handoffSettings ?? settingsForCourse
+        if (raw && teachingPlan) {
+          const result = await api<{ draft: Course }>(
+            'handoff',
+            {
+              settings: context,
+              stage: 'course',
+              plan: teachingPlan,
+              raw,
+            },
+            active.signal,
+          )
+          setDraft(result.draft)
+        } else if (raw) {
+          const result = await api<{ plan: TeachingPlan; prompt: string }>(
+            'handoff',
+            {
+              settings: context,
+              stage: 'plan',
+              raw,
+            },
+            active.signal,
+          )
+          setTeachingPlan(result.plan)
+          setManual(result.prompt)
+        } else {
+          const result = await api<{ prompt: string }>(
+            'handoff',
+            {
+              settings: context,
+              stage: 'plan',
+            },
+            active.signal,
+          )
+          setHandoffSettings(context)
+          setManual(result.prompt)
+        }
       } else {
         const data = await api<Outline>(
           'plan',
@@ -278,6 +325,7 @@ export function Create() {
           outline: Outline.parse(outline),
           model: settings.model,
           review,
+          reviewer: settings.reviewer,
           direct: settings.direct,
           choices: settings.choices,
         },
@@ -290,6 +338,9 @@ export function Create() {
   const back = () => {
     setOutline(undefined)
     setManual('')
+    setTeachingPlan(undefined)
+    setHandoffSettings(undefined)
+    setDraft(undefined)
     setError('')
   }
   const reset = () => {
@@ -344,7 +395,57 @@ export function Create() {
       ) : (
         <div className="stack create-fields">
           {manual ? (
-            <Handoff busy={working} prompt={manual} onSubmit={(v) => void plan(v)} />
+            <>
+              {teachingPlan ? (
+                <div className="stack compact">
+                  <h2>Teaching plan</h2>
+                  <p>
+                    Check how each lesson moves from your starting point to a new application. The next
+                    prompt uses this plan to write the course.
+                  </p>
+                  {teachingPlan.lessons.map((lesson, i) => (
+                    <section className="box stack compact" key={i}>
+                      <h3>{lesson.title}</h3>
+                      <p>
+                        <strong>Goal:</strong> {lesson.objective}
+                      </p>
+                      <p>
+                        <strong>Question:</strong> {lesson.question}
+                      </p>
+                      <p>
+                        <strong>Starting point:</strong> {lesson.startingAssumption}
+                      </p>
+                      <p>
+                        <strong>Experiment:</strong> {lesson.experiment}
+                      </p>
+                      <p>
+                        <strong>Reasoning:</strong> {lesson.inferenceSteps.join(' → ')}
+                      </p>
+                      <p>
+                        <strong>Apply it:</strong> {lesson.transfer}
+                      </p>
+                      {lesson.technicalAssumptions && (
+                        <p>
+                          <strong>Assumptions:</strong> {lesson.technicalAssumptions}
+                        </p>
+                      )}
+                    </section>
+                  ))}
+                  <h2>Write the course</h2>
+                </div>
+              ) : (
+                <p>
+                  First, create a teaching plan so you can check the reasoning before the lessons are
+                  written.
+                </p>
+              )}
+              <Handoff
+                key={teachingPlan ? 'course' : 'plan'}
+                busy={working}
+                prompt={manual}
+                onSubmit={(v) => void plan(v)}
+              />
+            </>
           ) : outline ? (
             <Syllabus outline={outline} change={setOutline} />
           ) : (
@@ -542,7 +643,7 @@ export function Create() {
               <p className="fine">
                 {settings.model
                   ? 'Your selected teacher receives this brief. Planning and writing use your provider’s allowance.'
-                  : 'Use any chat subscription. Copy a prompt, then paste the reply to preview the course.'}{' '}
+                  : 'Use any chat subscription. First check a teaching plan, then use it to write the course.'}{' '}
                 You’ll review the script before rendering.
               </p>
             </div>

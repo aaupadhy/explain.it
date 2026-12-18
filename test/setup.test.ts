@@ -19,6 +19,7 @@ test('an external agent installs the skills, checks a private link, and builds i
     ...noProviders,
     EXPLAIN_HOME: join(dir, 'data'),
     DISABLE_CODEX: '1',
+    DISABLE_CLAUDE: '1',
     DISABLE_TREG_CLI: '1',
     EXPLAIN_PORT: '5317',
   }
@@ -88,7 +89,88 @@ test('an external agent installs the skills, checks a private link, and builds i
       JSON.stringify({ title, summary, thread, teaching, lessons }),
     )
     assert.ok((await cli('prompt', 'brief.json')).includes(brief.topic))
-    await cli('assemble', 'brief.json', 'draft.json', '--reply', 'response.json')
+    const { title: lessonTitle, objective } = lessons[0]
+    const design = {
+      lessons: [
+        {
+          title: lessonTitle,
+          objective,
+          question: 'How does steepest depend on length?',
+          startingAssumption: 'The gradient is fixed.',
+          experiment: 'Change the unit ball while holding the differential fixed.',
+          inferenceSteps: ['Maximize the measured change over unit steps.'],
+          transfer: 'Try a different metric.',
+          technicalAssumptions: 'Can use directional derivatives.',
+        },
+      ],
+    }
+    await writeFile(join(room, 'design.json'), JSON.stringify(design))
+    assert.ok((await cli('lesson-plan', 'brief.json')).includes(brief.topic))
+    await cli('lesson-plan', 'brief.json', 'plan.json', '--reply', 'design.json')
+    assert.ok(
+      (await cli('prompt', 'brief.json', '--plan', 'plan.json')).includes(design.lessons[0].experiment),
+    )
+    await cli('assemble', 'brief.json', 'draft.json', '--reply', 'response.json', '--plan', 'plan.json')
+    const cold = await cli('cold-read', 'draft.json', '--lesson', 'l1')
+    assert.ok(cold.includes(lessons[0].sections[0].beats[0].say))
+    assert.ok(!cold.includes(lessons[0].check.answer))
+    assert.ok(!cold.includes(objective))
+    const { reading } = JSON.parse(cold.trim().split('\n').at(-2)!)
+    const response = {
+      reading,
+      about: 'How does the metric change steepest descent?',
+      evidence: 'Changing the unit ball changes which direction reaches the lowest level.',
+      lost: 'I can identify the tangent.',
+      prediction: 'Stretch the ball along an axis and the minimizing direction can rotate.',
+    }
+    const read = [
+      'cold-read',
+      'draft.json',
+      '--lesson',
+      'l1',
+      '--plan',
+      'plan.json',
+      '--reply',
+      'heard.json',
+    ]
+    await writeFile(join(room, 'heard.json'), JSON.stringify(response))
+    const evaluation = await cli(...read)
+    const { review } = JSON.parse(evaluation.trim().split('\n').at(-2)!)
+    assert.ok(evaluation.includes(design.lessons[0].inferenceSteps[0]))
+    const withPlan = ['draft.json', '--plan', 'plan.json']
+    await assert.rejects(cli('render', ...withPlan), /Run cold-read/)
+    const transcript = lessons[0].sections.flatMap((s) => s.beats)
+    const decision = {
+      review,
+      experiment: { cue: 1, quote: transcript[0].say },
+      inferenceSteps: [{ cue: 9, quote: transcript[8].say }],
+      transfer: 'Use the inverse metric to recover the descent direction.',
+      issues: [],
+    }
+    const submit = async (report: unknown) => {
+      await writeFile(join(room, 'judge.json'), JSON.stringify(report))
+      return cli(...read, '--verdict', 'judge.json')
+    }
+    await assert.rejects(
+      submit({ ...decision, experiment: { cue: 1, quote: 'An invented quote.' } }),
+      /exact quote/,
+    )
+    await assert.rejects(
+      submit({
+        ...decision,
+        issues: [{ cue: 9, problem: 'The contact is unclear.', needed: 'Show tangency.' }],
+      }),
+      (e: Error & { stdout: string; code: number }) =>
+        e.code === 2 && JSON.parse(e.stdout).status === 'needs-revision',
+    )
+    await assert.rejects(cli('render', ...withPlan), /Show tangency/)
+    assert.equal(JSON.parse(await submit(decision)).status, 'accepted')
+    assert.match(await cli('check', ...withPlan), /passed/)
+    const altered = JSON.parse(await readFile(join(room, 'draft.json'), 'utf8'))
+    altered.lessons[0].sections[0].beats[0].say = 'I have replaced the demonstration.'
+    await writeFile(join(room, 'changed.json'), JSON.stringify(altered))
+    await assert.rejects(cli('check', 'changed.json', '--plan', 'plan.json'), /Run cold-read/)
+    await assert.rejects(cli('cold-read', 'changed.json', ...read.slice(2)), /fresh reading/)
     const draft = Course.parse(JSON.parse(await readFile(join(room, 'draft.json'), 'utf8')))
     assert.equal(draft.lessons[0].id, 'l1')
     assert.equal(draft.voice.provider, 'kokoro')

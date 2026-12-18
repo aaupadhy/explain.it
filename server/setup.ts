@@ -42,7 +42,7 @@ export async function onboarding(provider?: ConnectionId) {
       ? 'Start the studio. Ask the user to enter a key privately at ' +
         selected!.connect +
         ' then recheck setup.'
-      : 'Use the current agent or a connected teacher. Confirm the learner’s goal and background. Start from examples/brief.json.'
+      : 'Use the current agent or a connected teacher. Confirm the learner’s goal and background, adapt examples/brief.json and follow firstCourse. Have a fresh listener try the explanation before rendering.'
   return {
     status: !ffmpeg ? 'needs_ffmpeg' : needsKey ? 'needs_connection' : 'ready',
     checkout: root,
@@ -71,11 +71,30 @@ export async function onboarding(provider?: ConnectionId) {
     tregCli: tools.tregCli,
     connections: selected ? [selected] : providersByName,
     billing:
-      'No generation or provider validation performed. A connected key or installed Treg CLI does not prove account access. Obtain approval before spending. Never ask for secrets in chat.',
+      'No generation or provider validation performed. A connected key or installed Treg CLI does not prove account access. A CLI login uses the account’s allowance and may trigger extra usage if enabled. Check account limits and obtain approval before spending. Never ask for secrets in chat.',
+    unattended: {
+      command: cli + ' teach brief.json new-course --provider <connected-teacher> --json',
+      requires:
+        'A configured model. Many model calls, including independent reviews and optional corrections. Confirm costs or subscription use first.',
+      result:
+        'Play new-course/index.html. Use new-course/review.html for timestamped findings and new-course/manifest.json for status and reviewLimits. A completed render may still need review.',
+      independentReview:
+        'Use --packet for a fresh reader. Give them 1-listener.txt first, then 1b-practice.txt. Reveal 2-evidence.json and the frame panels only after they have answered. Use --calibrate to test the configured reviewer before writing.',
+    },
     firstCourse: {
-      prompt: cli + ' prompt examples/brief.json',
-      assemble: cli + ' assemble examples/brief.json course.json --reply reply.json',
-      render: cli + ' render course.json --quality draft',
+      design: cli + ' lesson-plan examples/brief.json',
+      plan: cli + ' lesson-plan examples/brief.json plan.json --reply design.json',
+      prompt: cli + ' prompt examples/brief.json --plan plan.json',
+      assemble: cli + ' assemble examples/brief.json course.json --plan plan.json --reply reply.json',
+      coldRead: cli + ' cold-read course.json --lesson l1',
+      challenge: cli + ' cold-read course.json --lesson l1 --plan plan.json --reply student.json',
+      verdict:
+        cli +
+        ' cold-read course.json --lesson l1 --plan plan.json --reply student.json --verdict editor.json',
+      repeat:
+        'Complete the reading and verdict for every lesson in the final storyboard. Fix unresolved issues and repeat changed lessons.',
+      render: cli + ' render course.json --plan plan.json --quality draft',
+      inspect: cli + ' screen COURSE_ID evidence-dir --lesson l1 --packet',
     },
   }
 }

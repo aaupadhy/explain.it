@@ -8,9 +8,9 @@ import { contactSheets } from '../engine/contact.ts'
 import { checkLesson } from '../engine/preflight.ts'
 import { inventory } from './tools.ts'
 import { audienceFor } from './audience.ts'
-import { complete, visionEnabled } from './models.ts'
+import { ModelTimeoutError, visionEnabled } from './models.ts'
 import { Calls, type FunctionTool } from './model-tools.ts'
-import { parseResponse, type Writer } from './teacher.ts'
+import { structured, type Writer } from './writer.ts'
 
 export const DirectionSettings = z.strictObject({
   choices: Choices.default({ image: 'auto', video: 'auto', compose: 'auto' }),
@@ -251,30 +251,17 @@ export async function chooseTools(
       : 'Output JSON only. Format {"calls":[{"name":"tool_name","arguments":{...}}]}. Available tools and JSON schemas: ' +
         JSON.stringify(functions),
   ].join('\n')
-  let repair = ''
-  for (let i = 0; i < 3; i++) {
-    const raw = await (w.request ?? complete)({
-      model: w.model,
-      system,
-      prompt: prompt + repair,
-      images: w.images,
-      signal: w.signal,
-      functions,
-    })
-    try {
-      const { calls } = Calls.parse(parseResponse(raw))
-      await validate(calls)
-      return
-    } catch (error) {
-      w.signal?.throwIfAborted()
-      if (i === 2)
-        throw new Error('The director could not repair its tool calls. ' + describeError(error))
-      repair =
-        '\nCorrect these invalid calls: ' +
-        describeError(error) +
-        '\nResubmit the full batch. Previous calls:\n' +
-        raw.slice(0, 24000)
-    }
+  const choose = () =>
+    structured({ ...w, system, functions }, prompt, Calls, ({ calls }) => validate(calls))
+  try {
+    await choose()
+  } catch (error) {
+    w.signal?.throwIfAborted()
+    if (!(error instanceof ModelTimeoutError) || !['codex', 'claude'].includes(w.model.provider))
+      throw error
+    // Retry only the model's decision, never a call to generate media.
+    w.report?.('The director timed out. Retrying this shot selection once.', 0, 1)
+    await choose()
   }
 }
 export async function directCourse(

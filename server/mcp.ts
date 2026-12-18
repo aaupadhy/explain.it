@@ -49,6 +49,17 @@ import {
 } from './library.ts'
 import { pausedContext, portablePrompt, portableDraft, revisionPrompt, revise } from './teacher.ts'
 import { preview } from './preview.ts'
+import { cuePanel } from './screening-evidence.ts'
+import {
+  lessonPlanPrompt,
+  prepareLessonPlan,
+  plannedPrompt,
+  plannedDraft,
+  coldReadPrompt,
+  portableReview,
+  requirePlanReviews,
+  lessonPlan,
+} from './lesson-plan.ts'
 import { keepDraft, readDraft } from './drafts.ts'
 
 if (existsSync('.env')) process.loadEnvFile('.env')
@@ -145,25 +156,71 @@ const learner = {
   engine: Engine.default('auto'),
 }
 server.registerTool(
+  'lesson_plan',
+  {
+    description:
+      'Get planning instructions, then supply your JSON reply to validate the plan. No model calls.',
+    inputSchema: z.strictObject({ ...learner, reply: z.string().min(1).max(1000000).optional() }),
+  },
+  async ({ reply, ...a }) =>
+    safe(async () => {
+      const prod = { ...a, voice: defaultVoice }
+      return result(reply ? prepareLessonPlan(prod, reply) : { instructions: lessonPlanPrompt(prod) })
+    }),
+)
+server.registerTool(
+  'cold_read',
+  {
+    description:
+      'First, get a transcript-only listener prompt. Then pass plan and the student reply to get a critic prompt. Submit both again with verdict to record the result for this exact lesson.',
+    inputSchema: z.strictObject({
+      draft: AssetId,
+      lesson: id,
+      plan: z.union([lessonPlan, z.string().max(1000000)]).optional(),
+      reply: z.string().max(20000).optional(),
+      verdict: z.string().max(100000).optional(),
+    }),
+  },
+  async (a) =>
+    safe(async () => {
+      const { course } = await readDraft(a.draft)
+      if (a.reply === undefined && a.verdict === undefined)
+        return result({ instructions: coldReadPrompt(course, a.lesson) })
+      if (!a.plan || !a.reply) throw new Hint('Include the original plan and the fresh listener reply.')
+      return result(await portableReview(course, a.lesson, a.plan, a.reply, a.verdict))
+    }),
+)
+server.registerTool(
   'course_prompt',
   {
     description:
       'Get the course authoring contract for this learner. Use the current agent as the teacher. No model calls.',
-    inputSchema: z.strictObject(learner),
+    inputSchema: z.strictObject({
+      ...learner,
+      plan: z.union([lessonPlan, z.string().max(1000000)]).optional(),
+    }),
   },
-  async (a) =>
-    safe(async () => result({ instructions: portablePrompt({ ...a, voice: defaultVoice }) })),
+  async ({ plan, ...a }) =>
+    safe(async () => {
+      const prod = { ...a, voice: defaultVoice }
+      return result({ instructions: plan ? plannedPrompt(prod, plan) : portablePrompt(prod) })
+    }),
 )
 server.registerTool(
   'assemble_course',
   {
     description:
       'Validate a draft JSON string written from course_prompt, assign lesson IDs and save a renderable local draft.',
-    inputSchema: z.strictObject({ ...learner, reply: z.string().min(1).max(1000000) }),
+    inputSchema: z.strictObject({
+      ...learner,
+      plan: z.union([lessonPlan, z.string().max(1000000)]).optional(),
+      reply: z.string().min(1).max(1000000),
+    }),
   },
-  async ({ reply, ...a }) =>
+  async ({ reply, plan, ...a }) =>
     safe(async () => {
-      const course = await portableDraft({ ...a, voice: defaultVoice }, reply)
+      const prod = { ...a, voice: defaultVoice }
+      const course = plan ? await plannedDraft(prod, plan, reply) : await portableDraft(prod, reply)
       return result(await keepDraft({ course }))
     }),
 )
@@ -180,6 +237,34 @@ server.registerTool(
     inputSchema: z.strictObject({ course: id, lesson: id.optional() }),
   },
   async (a) => safe(async () => result(await readTimeline(a.course, a.lesson))),
+)
+server.registerTool(
+  'cue_panel',
+  {
+    description:
+      'Read six finished movie stills and timing evidence for one cue in the current edition. No generation.',
+    inputSchema: z.strictObject({
+      course: id,
+      edition: z.string().uuid(),
+      lesson: id,
+      cue: z.number().int().min(1),
+    }),
+  },
+  async (a, extra) =>
+    safe(async () => {
+      const { active } = await readCourse(a.course)
+      if (active.id !== a.edition) throw new Hint('Edition changed. Inspect the current course first.')
+      const panel = await cuePanel(active, a.lesson, a.cue, extra.mcpReq.signal)
+      return {
+        content: [
+          {
+            type: 'text' as const,
+            text: JSON.stringify({ edition: active.id, exposures: panel.exposures }),
+          },
+          image(panel.image.toString('base64')),
+        ],
+      }
+    }),
 )
 server.registerTool(
   'inspect_course',
@@ -607,6 +692,7 @@ server.registerTool(
       'Render a new course or publish a revision. A revision requires its exact base edition. For cloud speech select configured and check quote_narration first. Defaults to the draft voice.',
     inputSchema: z.strictObject({
       ...publishing,
+      plan: z.union([lessonPlan, z.string().max(1000000)]).optional(),
       base: z.string().uuid().optional(),
       quality: z.enum(['draft', 'hd', 'full']).default('draft'),
     }),
@@ -614,6 +700,15 @@ server.registerTool(
   async (a, extra) =>
     safe(async () => {
       const draft = await productionDraft(a)
+      if (a.plan) {
+        try {
+          await requirePlanReviews(draft.course, a.plan)
+        } catch {
+          throw new Hint(
+            'Review the current draft against its original plan. Use cold_read (CLI cold-read) for each lesson and resolve the outstanding findings before rendering.',
+          )
+        }
+      }
       if (draft.target?.base !== a.base)
         throw new Hint('Check inspect_course and pass the exact base from revise_lesson.')
       await refreshCredentials()

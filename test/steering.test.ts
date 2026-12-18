@@ -120,6 +120,71 @@ test('rewrite a selected range without moving or duplicating either neighbor', a
   assert.ok(!Steering.safeParse({ ...basic, through: 0 }).success)
   await assert.rejects(revise(original, { ...basic, through: 13 }, [], writer([])), /outside/)
 })
+test('a second reviewer challenges only the changed lines, retries once and blocks a repeat miss', async (t) => {
+  const old = process.env.EXPLAIN_HOME
+  const home = await mkdtemp(join(tmpdir(), 'explain-blind-edit-'))
+  process.env.EXPLAIN_HOME = home
+  t.after(async () => {
+    if (old === undefined) delete process.env.EXPLAIN_HOME
+    else process.env.EXPLAIN_HOME = old
+    await rm(home, { recursive: true, force: true })
+  })
+  const offsets = original.media.proof.cues
+  const cue = offsets.findIndex((c) => c.section === at.section && c.beat === at.beat) + 1
+  const revised = {
+    ...replacement,
+    say: 'Nine portions cost a dollar each. One costs sixty cents. Altogether you spend nine dollars and sixty cents.',
+  }
+  const heard = {
+    about: 'A cheaper mixture.',
+    evidence: 'Two posted prices.',
+    lost: 'How much do I actually pay?',
+    prediction: 'My bill falls.',
+  }
+  const gap = { issues: [{ cue, problem: 'No amount paid.', needed: 'Show what each portion costs.' }] }
+  const fixed = { beats: [revised] }
+  const reviewer = { provider: 'compatible' as const, model: 'a-different-model' }
+  async function run(accept: boolean) {
+    const seq = [
+      answer,
+      heard,
+      gap,
+      fixed,
+      { ...heard, lost: 'I follow the calculation.' },
+      accept ? { issues: [] } : gap,
+    ]
+    const requests: string[] = []
+    const models: string[] = []
+    const source = writer(seq, requests)
+    const w: Writer = {
+      ...source,
+      reviewer,
+      request: async (req) => {
+        models.push(req.model.model ?? 'author')
+        return source.request!(req)
+      },
+    }
+    const result = await adapt(original, basic, [], w, undefined, undefined, true)
+    assert.deepEqual(models, [
+      'author',
+      reviewer.model,
+      reviewer.model,
+      'author',
+      reviewer.model,
+      reviewer.model,
+    ])
+    assert.ok(requests[1].includes(replacement.say))
+    assert.ok(!requests[1].includes(original.course.lessons[1].objective))
+    assert.ok(requests[2].includes('cues ' + cue + ' through ' + cue))
+    assert.ok(requests[3].includes('Show what each portion costs.'))
+    assert.ok(requests[4].includes(revised.say))
+    return result
+  }
+  const corrected = await run(true)
+  assert.equal(corrected.lessons[1].sections[1].beats[1].say, revised.say)
+  assert.deepEqual(corrected.lessons[1].sections[0], original.course.lessons[1].sections[0])
+  await assert.rejects(run(false), /replacement still needs/)
+})
 test('invalid storyboard triggers bounded repair before updating a section', async () => {
   const calls: string[] = []
   const good: DraftSection = { title: 'New section', beats: [replacement] }
@@ -244,6 +309,7 @@ test('a reviewed lesson rewrite auditions two takes and directs only the new aud
       { ...take, paragraphs: ['Can you predict the result?', ...take.paragraphs.slice(1)] },
       take,
       { choice: 'B', listener: 'The knobs are weighted.', repairs: [] },
+      { choice: 'A', listener: 'The weights explain the difference.', repairs: [] },
       {
         crux: winning,
         misconception: 'The moves cancel.',
@@ -251,6 +317,13 @@ test('a reviewed lesson rewrite auditions two takes and directs only the new aud
         sections: [{ title, beats: parts }],
       },
       { reconstruction: winning, prediction: 'The score rises.', changes: [] },
+      {
+        about: 'Weighted knobs',
+        evidence: 'Blue counts twice.',
+        lost: 'Nowhere',
+        prediction: 'One more object gives one more count',
+      },
+      { issues: [] },
       { shots: beats.map((b) => b.visual) },
       {
         calls: [
@@ -291,7 +364,7 @@ test('a reviewed lesson rewrite auditions two takes and directs only the new aud
 })
 
 test('manual and model generation share the source format and the optional critic can request repairs', async () => {
-  const brief: Brief = { ...source.brief, lessonCount: 1 }
+  const brief: Brief = { ...source.brief, lessonCount: 1, minutes: 6 }
   const settings = {
     brief,
     engine: 'native' as const,
@@ -304,14 +377,46 @@ test('manual and model generation share the source format and the optional criti
   const raw = rawLesson(source.lessons[0])
   const handoff = await portableDraft(settings, JSON.stringify({ ...plan, lessons: [raw] }))
   const calls: string[] = []
+  const design = {
+    ...plan.lessons[0],
+    question: 'Which bill is lower?',
+    startingAssumption: 'Only average volume matters',
+    experiment: 'Compare the bills',
+    inferenceSteps: ['Compare the chord to the curve'],
+    transfer: 'Pick two new settings',
+    technicalAssumptions: 'Algebra',
+  }
   const reviewed = await writeCourse(
     settings,
     plan,
-    writer([raw, { issues: ['Check the minimum.'] }, raw], calls),
+    writer(
+      [
+        design,
+        raw,
+        { issues: ['Check the minimum.'] },
+        raw,
+        { issues: [] },
+        {
+          about: 'Costs',
+          evidence: 'A chord',
+          lost: 'None',
+          prediction: 'A constant setting can save money',
+        },
+        { issues: [] },
+      ],
+      calls,
+    ),
     true,
   )
   assert.deepEqual(handoff, reviewed)
-  assert.ok(calls[2].includes('Check the minimum.'))
+  assert.ok(calls[3].includes('Check the minimum.'))
+  assert.ok(calls[4].includes(plan.lessons[0].objective))
+  assert.ok(!calls[5].includes(plan.lessons[0].objective))
+  const gap = { issues: ['The label says four, but the spoken example says five.'] }
+  await assert.rejects(
+    writeCourse(settings, plan, writer([design, raw, gap, raw, gap, raw, gap], []), true),
+    /Unresolved teaching problems.*spoken example says five/,
+  )
   assert.equal(reviewed.lessons[0].sections[0].id, 's1')
   const editedMovie: Movie = original.media.convexity
   assert.ok(editedMovie.duration > 60)

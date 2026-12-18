@@ -25,7 +25,7 @@ export const VoiceSchema = z.strictObject({
 export const defaultVoice: Voice = { provider: 'kokoro', id: 'af_heart', speed: 1 }
 export const Palette = z.enum(['midnight', 'chalk', 'paper'])
 export const ModelSchema = z.strictObject({
-  provider: z.enum(['codex', 'openai', 'compatible', 'anthropic', 'gemini']),
+  provider: z.enum(['codex', 'claude', 'openai', 'compatible', 'anthropic', 'gemini']),
   model: text(200).optional(),
   vision: z.boolean().optional(),
 })
@@ -54,6 +54,15 @@ export const Reference = z.strictObject({
     }, 'Use a public link'),
 })
 export const OutlineItem = z.strictObject({ title, objective: text(360) })
+const planDetail = z.string().trim().min(1).max(2000)
+export const LessonDesign = OutlineItem.extend({
+  question: planDetail,
+  startingAssumption: planDetail,
+  experiment: planDetail,
+  inferenceSteps: z.array(planDetail).min(1).max(12),
+  transfer: planDetail,
+  technicalAssumptions: planDetail,
+})
 export const Teaching = z.strictObject({
   assumes: z.array(text(120)).max(8),
   introduces: z.array(text(120)).min(1).max(12),

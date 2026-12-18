@@ -19,6 +19,7 @@ export interface Preferences {
   palette: Palette
   engine: Engine
   review: boolean
+  reviewer?: Model
   choices: Choices
   direct: boolean
   voiceAuto: boolean
@@ -58,7 +59,7 @@ export async function api<T>(url: string, body?: unknown, signal?: AbortSignal):
 }
 export const message = (e: unknown) => (e instanceof Error ? e.message : 'Something went wrong.')
 export function recommendedTeacher(status: Health) {
-  const priority = ['openai', 'gemini', 'anthropic', 'codex', 'compatible']
+  const priority = ['openai', 'gemini', 'anthropic', 'codex', 'compatible', 'claude']
   for (const provider of priority) {
     const route = status.models.find((m) => m.available && m.provider === provider)
     if (route) return route

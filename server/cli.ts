@@ -12,6 +12,18 @@ import { movieRoot, record } from '../engine/render.ts'
 import { spokenLines, useRecording } from '../engine/recording.ts'
 import { ffmpeg, pcm } from '../engine/ffmpeg.ts'
 import { audit } from '../engine/audit.ts'
+import { teach } from './teach.ts'
+import { calibrate } from './calibration.ts'
+import { exportEvidence } from './screening-evidence.ts'
+import {
+  lessonPlanPrompt,
+  prepareLessonPlan,
+  plannedPrompt,
+  plannedDraft,
+  coldReadPrompt,
+  portableReview,
+  requirePlanReviews,
+} from './lesson-plan.ts'
 import { screenLesson } from './screening.ts'
 import { repairCourse } from './choreography.ts'
 import { Department, productionGuide, stageVisuals, storyboard } from './storyboard.ts'
@@ -27,7 +39,7 @@ import { cards, publish, readCourse, seed, samplePath, quoteRevision } from './l
 import { importCourse } from './import.ts'
 import { archive } from './export.ts'
 import { hydrate, withAudio } from './portable.ts'
-import { agentOptions, chosenModel, renderer, workAt, readTimeline } from './agent.ts'
+import { agentOptions, chosenModel, chosenReviewer, renderer, workAt, readTimeline } from './agent.ts'
 import { setup } from './setup.ts'
 import { plan, writeCourse, portablePrompt, portableDraft } from './teacher.ts'
 
@@ -57,19 +69,24 @@ const usage = [
   '  stage <course.json> <new.json> --reply <patch.json>',
   '  check <course.json>',
   '  audit <course.json>',
+  '  calibrate <report.json> --provider name [--model name] [--no-images] (up to 17 text calls + optional vision, before retries)',
   '  screen <course-id> <report.json> --lesson id --provider name [--model name]',
   '  repair <course.json> <new.json> --provider name [--model name]',
   '  frames <course.json> <new-directory>',
-  '  prompt <brief.json>',
-  '  assemble <brief.json> <course.json> --reply <reply.json>',
-  '  write <brief.json> <course.json> --provider codex [--model name] [--review] [--direct] [--manim]',
+  '  lesson-plan <brief.json> [plan.json --reply design.json]',
+  '  prompt <brief.json> [--plan plan.json]',
+  '  cold-read <course.json> [--lesson id] [--plan plan.json --reply student.json [--verdict editor.json]]',
+  '  screen <course-id> <folder> --packet [--lesson id]',
+  '  assemble <brief.json> <course.json> --reply <reply.json> [--plan plan.json]',
+  '  teach <brief.json> <new-directory> --provider name [--model name] [--review-provider name --review-model name] [--calibrate] [--quality draft|hd|full] [--packet] [--voice provider --accept-voice-charge --max-characters N] [--json]',
+  '  write <brief.json> <course.json> --provider codex [--model name] [--fast] [--direct] [--manim] [--review-provider name --review-model name --review-text-only]',
   '  script <course.json> [--lesson id --section id --cue 1 --cue 2]',
   '  import-voice <course.json> <new.json> --audio file.mp3 [--lesson id --section id --cue 1 --cue 2 --label name]',
   '  quote <plan.json> [--update id --base edition] [--voice kokoro|elevenlabs|openai|gemini --voice-id id --voice-model name --speed 1]',
   '  narrate <line.txt> <take.wav> [--voice provider --accept-voice-charge --max-characters N]',
   '  produce <plan.json> <course.json> --max-images N --max-videos N --treg-budget USD [--provider codex] [--compose auto|native|remotion]',
   '  direct <course.json> <plan.json> --provider codex [--image route] [--video route] [--max-images N --max-videos N] [--direction text] [--lesson id --cue 1.2]',
-  '  render <course.json> [--quality draft|hd|full] [--voice provider --accept-voice-charge --max-characters N]',
+  '  render <course.json> [--plan plan.json] [--quality draft|hd|full] [--voice provider --accept-voice-charge --max-characters N] [--screen --provider name]',
   '  asset <image-or-video>',
   '  import <course.zip>',
   '  hydrate <unpacked-course-directory>',
@@ -112,7 +129,12 @@ async function main() {
       'max-images': { type: 'string' },
       'max-videos': { type: 'string' },
       'treg-budget': { type: 'string' },
-      review: { type: 'boolean' },
+      plan: { type: 'string' },
+      verdict: { type: 'string' },
+      packet: { type: 'boolean' },
+      screen: { type: 'boolean' },
+      fast: { type: 'boolean' },
+      calibrate: { type: 'boolean' },
       'accept-voice-charge': { type: 'boolean' },
     },
   })
@@ -197,9 +219,11 @@ async function main() {
     console.log(JSON.stringify({ out, voice, characters: line.length, words: meta.words }, null, 2))
     return
   }
+  const review = values.review ?? ((command === 'write' || command === 'teach') && !values.fast)
+  if (values.review && values.fast) throw new Error('Use either --review or --fast.')
   const settings = () =>
     DirectionSettings.parse({
-      review: !!values.review,
+      review,
       custom: !values['no-custom'],
       choices: { image: values.image, video: values.video, compose: values.compose },
       engine: renderer(values),
@@ -275,12 +299,47 @@ async function main() {
     console.log(JSON.stringify({ out, findings }, null, 2))
     return
   }
+  if (command === 'calibrate' && file) {
+    if (existsSync(file)) throw new Error('Choose a new report file.')
+    const result = await calibrate({
+      model: chosenReviewer(values) ?? chosenModel(values),
+      report: (stage) => console.error(stage),
+    })
+    await writeFile(file, JSON.stringify(result, null, 2) + '\n', { flag: 'wx', mode: 0o600 })
+    console.log(JSON.stringify({ file, model: result.model, readiness: result.readiness }, null, 2))
+    if (Object.values(result.readiness).includes('failed')) process.exitCode = 2
+    return
+  }
+  if (command === 'cold-read' && file) {
+    const c = Course.parse(await json(file))
+    const lesson = values.lesson ?? c.lessons[0].id
+    if (!values.reply && !values.verdict) {
+      console.log(coldReadPrompt(c, lesson))
+      return
+    }
+    if (!values.plan || !values.reply)
+      throw Error('Supply the original --plan and student --reply for an independent verdict.')
+    const result = await portableReview(
+      c,
+      lesson,
+      await json(values.plan),
+      await readFile(values.reply, 'utf8'),
+      values.verdict ? await readFile(values.verdict, 'utf8') : undefined,
+    )
+    console.log(result.instructions ?? JSON.stringify(result, null, 2))
+    if (result.status === 'needs-revision') process.exitCode = 2
+    return
+  }
   if (command === 'screen' && file && out) {
     if (existsSync(out)) throw new Error('Choose a new path for the review.')
     const { active } = await readCourse(file)
     const lesson = values.lesson ?? active.course.lessons[0].id
+    if (values.packet) {
+      console.log(JSON.stringify(await exportEvidence(active, lesson, out)))
+      return
+    }
     const review = await productionRun(
-      { model: chosenModel(values), report: (stage) => console.error(stage) },
+      { model: chosenReviewer(values) ?? chosenModel(values), report: (stage) => console.error(stage) },
       { command, file, edition: active.id, lesson },
       (w) => screenLesson(active, lesson, w),
     )
@@ -293,7 +352,7 @@ async function main() {
     const source = Course.parse(await json(file))
     const model = chosenModel(values)
     await productionRun(
-      { model, report: (stage) => console.error(stage) },
+      { model, reviewer: chosenReviewer(values), report: (stage) => console.error(stage) },
       { command, file, out },
       async (w) => {
         const result = await repairCourse(source, w)
@@ -363,7 +422,11 @@ async function main() {
     }
     const config = settings()
     const course = await productionRun(
-      { model: chosenModel(values), report: (stage) => console.error(stage) },
+      {
+        model: chosenModel(values),
+        reviewer: chosenReviewer(values),
+        report: (stage) => console.error(stage),
+      },
       { command, source, config, lesson: values.lesson, cues: values.cue },
       (w) => directCourse(source, w, config, selection),
     )
@@ -458,6 +521,7 @@ async function main() {
   }
   if (command === 'check' || command === 'render') {
     const course = Course.parse(await json(file === 'demo' ? samplePath : file))
+    if (values.plan) await requirePlanReviews(course, await json(values.plan))
     if (values.native || values.manim) {
       const selected = renderer(values)
       for (const l of course.lessons)
@@ -483,13 +547,33 @@ async function main() {
       course,
       { quality, speech: { remaining: cloudCharacters }, report: (stage) => console.log(stage) },
       edit,
+      values.screen
+        ? {
+            model: chosenReviewer(values) ?? chosenModel(values),
+            report: (stage) => console.log(stage),
+          }
+        : undefined,
     )
+    if (result.suggestions)
+      console.error(
+        result.active.label + '. Open the lesson review in the studio to inspect each edit.',
+      )
+    if (result.unreviewed.length)
+      console.error(
+        'No current film review for ' +
+          result.unreviewed.join(', ') +
+          '. Use screen to check the saved video.',
+      )
     console.log('Saved course ' + result.id)
     for (const lesson of course.lessons)
       console.log(join(movieRoot(result.active.media[lesson.id].id), 'video.mp4'))
     return
   }
-  if (command === 'prompt' || ((command === 'write' || command === 'assemble') && out)) {
+  if (
+    command === 'lesson-plan' ||
+    command === 'prompt' ||
+    ((command === 'write' || command === 'teach' || command === 'assemble') && out)
+  ) {
     const { sources, ...brief } = Brief.extend({ sources: Course.shape.sources }).parse(
       await json(file),
     )
@@ -500,27 +584,94 @@ async function main() {
       palette: Palette.parse('midnight'),
       engine: renderer(values),
     }
+    if (command === 'teach') {
+      if (values.fast || values.plan || values.reply || values.update || values.base)
+        throw Error(
+          'Teach starts a new course from the brief and runs all teaching reviews. Use write, assemble or render for a partial run.',
+        )
+      if (
+        (values.image && values.image !== 'off') ||
+        (values.video && values.video !== 'off') ||
+        Number(values['max-images'] ?? 0) !== 0 ||
+        Number(values['max-videos'] ?? 0) !== 0 ||
+        values['treg-budget']
+      )
+        throw Error(
+          'Teach never buys images or video. Use write --direct, quote and produce for external media.',
+        )
+      const direction = DirectionSettings.parse({
+        ...settings(),
+        choices: { image: 'off', video: 'off', compose: 'native' },
+        maxImages: 0,
+        maxVideos: 0,
+      })
+      const quality = z.enum(['draft', 'hd', 'full']).parse(values.quality)
+      const remaining = z.coerce
+        .number()
+        .int()
+        .min(0)
+        .parse(values['max-characters'] ?? 0)
+      if (prod.voice.provider !== 'kokoro') checkSpeech(prod.voice, 1)
+      const report = (stage: string) => console.error(stage)
+      const receipt = await teach(
+        prod,
+        { model: chosenModel(values), reviewer: chosenReviewer(values), report },
+        {
+          folder: out,
+          direction,
+          render: { quality, speech: { remaining }, report },
+          packet: values.packet,
+          calibrate: values.calibrate,
+        },
+      )
+      if (values.json) console.log(JSON.stringify(receipt, null, 2))
+      else {
+        console.log('Saved course ' + receipt.courseId + ' · ' + receipt.status)
+        console.log(join(out, 'index.html'))
+        console.log(join(out, 'review.html'))
+        console.log(join(out, 'manifest.json'))
+        for (const limit of receipt.reviewLimits) console.log(limit)
+        if (receipt.status !== 'screened')
+          console.log('Review the remaining findings and coverage in the report before sharing.')
+      }
+      return
+    }
+    if (command === 'lesson-plan') {
+      if (!out && !values.reply) {
+        console.log(lessonPlanPrompt(prod))
+        return
+      }
+      if (!out || !values.reply)
+        throw new Error('Supply the planning reply with --reply design.json and a new output path.')
+      const artifact = prepareLessonPlan(prod, await readFile(values.reply, 'utf8'))
+      await writeFile(out, JSON.stringify(artifact, null, 2) + '\n', { flag: 'wx', mode: 0o600 })
+      console.log(out)
+      return
+    }
     if (command === 'prompt') {
-      console.log(portablePrompt(prod))
+      console.log(values.plan ? plannedPrompt(prod, await json(values.plan)) : portablePrompt(prod))
       return
     }
     if (existsSync(out)) throw new Error('The output file already exists. Choose a new path.')
     if (command === 'assemble') {
       if (!values.reply) throw new Error('Supply the agent’s response with --reply reply.json.')
-      const draft = await portableDraft(prod, await readFile(values.reply, 'utf8'))
+      const reply = await readFile(values.reply, 'utf8')
+      const draft = values.plan
+        ? await plannedDraft(prod, await json(values.plan), reply)
+        : await portableDraft(prod, reply)
       await writeFile(out, JSON.stringify(draft, null, 2) + '\n', { flag: 'wx', mode: 0o600 })
       console.log(out)
       return
     }
     const model = chosenModel(values)
     await productionRun(
-      { model, report: (stage: string) => console.log(stage) },
-      { prod, out, settings: settings(), direct: values.direct },
+      { model, reviewer: chosenReviewer(values), report: (stage: string) => console.log(stage) },
+      { prod, out, settings: settings(), direct: values.direct, review },
       async (w) => {
         const outline = await plan(brief, w)
         const course = values.direct
-          ? await directCourse(await writeStory(prod, outline, w, !!values.review), w, settings())
-          : await writeCourse(prod, outline, w, !!values.review)
+          ? await directCourse(await writeStory(prod, outline, w, review), w, settings())
+          : await writeCourse(prod, outline, w, review)
         await save(out, course)
       },
     )

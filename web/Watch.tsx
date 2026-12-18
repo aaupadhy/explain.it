@@ -753,7 +753,7 @@ function Downloads({
         <a href={mediaUrl(movie.id, 'captions.vtt') + '?download=1'} download>
           <Subtitles /> Captions · WebVTT <Download />
         </a>
-        <a href={mediaUrl(movie.id, 'transcript.md') + '?download=1'} download>
+        <a href={'/api/courses/' + view.id + '/transcript/' + lesson.id + '?revision=' + id} download>
           <FileText /> Transcript · Markdown <Download />
         </a>
         <hr />

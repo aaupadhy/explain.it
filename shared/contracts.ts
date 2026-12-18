@@ -90,6 +90,17 @@ export interface DraftSummary {
   label?: string
 }
 export interface Screening {
+  model?: string
+  audioTranscribed?: boolean
+  observations?: {
+    cue: number
+    visible: string
+    fault: { question: string; evidence: string; instruction: string } | null
+  }[]
+  reconstruction?: string
+  practice?: { question: string; answer: string; support: number[]; gap: string }
+  coveredCues?: number
+  totalCues?: number
   edition: string
   lesson: string
   movie: string
@@ -97,6 +108,7 @@ export interface Screening {
   learned: string
   test: { prediction: string; explanation: string }
   cuts: {
+    source?: 'picture' | 'explanation' | 'speech'
     question: string
     evidence: string
     instruction: string
@@ -106,6 +118,7 @@ export interface Screening {
   }[]
 }
 export interface Job {
+  suggestions?: number
   screening?: Screening
   id: string
   state: 'queued' | 'running' | 'failed' | 'complete' | 'cancelled'

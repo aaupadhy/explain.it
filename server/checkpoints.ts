@@ -15,7 +15,16 @@ export async function productionRun<T>(
   identity: unknown,
   build: (writer: Writer) => Promise<T>,
 ) {
-  const key = digest('production-1', JSON.stringify([identity, selectedModel(w.model), w.model]))
+  const key = digest(
+    'production-2',
+    JSON.stringify([
+      identity,
+      selectedModel(w.model),
+      w.model,
+      w.reviewer,
+      w.reviewer && selectedModel(w.reviewer),
+    ]),
+  )
   const root = join(dataRoot(), 'work', key)
   const checkpoints: Checkpoints = {
     async read(step) {

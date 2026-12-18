@@ -70,6 +70,7 @@ before(async () => {
   process.env.EXPLAIN_HOME = home
   process.env.EXPLAIN_ALIGNMENT = 'off'
   process.env.DISABLE_CODEX = '1'
+  process.env.DISABLE_CLAUDE = '1'
   for (const key of [
     'ELEVENLABS_API_KEY',
     'OPENAI_API_KEY',
@@ -121,6 +122,9 @@ test('fresh install provides six movies, seeking, editable sources and an offlin
     const response = await fetch(root + mediaUrl(m.id), { headers: { Range: 'bytes=0-127' } })
     assert.equal(response.status, 206)
     assert.equal(response.headers.get('Content-Type'), 'video/mp4')
+    const markdown = await run(path + '/transcript/' + lesson.id + '?revision=' + active.id)
+    assert.equal(markdown.status, 200)
+    assert.equal(await markdown.text(), Buffer.from(unpacked['lesson-0' + (i + 1) + '.md']).toString())
     const file = unpacked['lesson-0' + (i + 1) + '.mp4']
     assert.equal(response.headers.get('Content-Range'), 'bytes 0-127/' + file.length)
     assert.deepEqual(Buffer.from(await response.arrayBuffer()), Buffer.from(file.slice(0, 128)))

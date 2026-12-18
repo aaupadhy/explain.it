@@ -13,6 +13,10 @@ export const agentOptions = {
   provider: { type: 'string' },
   model: { type: 'string' },
   'no-images': { type: 'boolean' },
+  'review-provider': { type: 'string' },
+  'review-model': { type: 'string' },
+  'review-text-only': { type: 'boolean' },
+  review: { type: 'boolean' },
   lesson: { type: 'string' },
   at: { type: 'string' },
   frame: { type: 'string' },
@@ -42,6 +46,15 @@ export const chosenModel = (values: Options) =>
     model: values.model,
     vision: values['no-images'] ? false : undefined,
   })
+export function chosenReviewer(values: Options) {
+  if (!values['review-provider'] && !values['review-model'] && !values['review-text-only']) return
+  const same = !values['review-provider'] || values['review-provider'] === values.provider
+  return ModelSchema.parse({
+    provider: values['review-provider'] ?? values.provider,
+    model: values['review-model'] ?? (same ? values.model : undefined),
+    vision: values['review-text-only'] || (same && values['no-images']) ? false : undefined,
+  })
+}
 export function renderer(values: Options): Engine {
   if (values.manim && values.native) throw new Error('Choose a single geometry renderer.')
   return values.manim ? 'manim' : values.native ? 'native' : 'auto'
@@ -202,9 +215,10 @@ export async function workAt(
     active,
     edit,
     history,
-    { model, report: (stage) => console.error(stage) },
+    { model, reviewer: chosenReviewer(values), report: (stage) => console.error(stage) },
     manual,
     direction,
+    values.review,
   )
   await writeFile(arg, JSON.stringify(draft, null, 2) + '\n', { mode: 0o600, flag: 'wx' })
   return { draft: arg, update: id, base: active.id, anchor, scope: edit.mode }

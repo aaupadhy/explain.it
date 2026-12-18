@@ -1,8 +1,17 @@
 import { z } from 'zod'
-import { Course, Visual, type Section, type Lesson, type Outline } from '../shared/schema.ts'
+import {
+  Course,
+  LessonDesign,
+  Visual,
+  type Section,
+  type Lesson,
+  type Outline,
+} from '../shared/schema.ts'
 import { animateSection } from './choreography.ts'
 import { checkSection } from '../engine/preflight.ts'
+import { earlierSpeech, type LessonContext } from './audience.ts'
 import { recordScript, stageScript } from './spoken.ts'
+import { designSequence } from './lesson-plan.ts'
 import { delivery } from './direction.ts'
 import {
   structured,
@@ -47,8 +56,9 @@ export async function writeNarrative(
   outline: Outline,
   index: number,
   w: Writer,
-  prior: unknown,
+  prior: LessonContext,
   reviewing: boolean,
+  design?: z.infer<typeof LessonDesign>,
 ) {
   const brief = prod.brief
   const context = {
@@ -56,6 +66,7 @@ export async function writeNarrative(
     syllabus: outline,
     lesson: index + 1,
     previous: prior,
+    design,
     readingTitles: prod.sources.map((s) => s.label),
   }
   const treatment = await structured(
@@ -63,6 +74,10 @@ export async function writeNarrative(
     [
       'Before scripting this lesson, find an explanation that gives the learner a discovery of their own. Quietly work out the true mechanism, then develop three genuinely different visual experiments. One should try to break the claim. One should let us change an input and predict an outcome. One should recast the question in a less obvious representation. Adapt those strategies to the subject and evidence. Evaluate each for the stated learner, factual accuracy, ability to earn the hard inference, and what the picture actually explains with the sound off.',
       'Select one. Give a concrete cold open, the hinge where intuition makes the formal statement feel inevitable, the sharpest remaining learner objection, and a payoff that revisits the opening. No script yet. Return {"candidates":[{"question":"≤280","experiment":"≤600","insight":"≤420","weakness":"≤320"},...],"pick":1,"opening":"≤420","hinge":"≤650","objection":"≤420","payoff":"≤420"}. Pick is 1, 2 or 3.',
+      design
+        ? 'The design is a checked course-wide plan. Respect the dependencies and budget. Verify each step independently, and replace a flawed example rather than copying it. The starting assumption is a potential misconception to confront, not a fact.'
+        : '',
+      'If earlier speech is available, carry its actual objects, terminology, conventions and results across the cut. Check the example against it. Explicitly introduce a different choice, sign, ordering, or example before relying on it. Resolve the question left hanging at the end of the previous lesson. Do not repeat a full explanation the learner has already heard.',
       JSON.stringify(context),
     ].join('\n'),
     concept,
@@ -84,12 +99,13 @@ export async function storyboardLesson(
   outline: Outline,
   i: number,
   w: Writer,
-  previous: unknown,
+  previous: LessonContext,
   reviewing: boolean,
+  design?: z.infer<typeof LessonDesign>,
 ) {
   const item = outline.lessons[i]
   w.report?.('Writing the spoken explanation · ' + item.title, i, outline.lessons.length)
-  const script = await writeNarrative(prod, outline, i, w, previous, reviewing)
+  const script = await writeNarrative(prod, outline, i, w, previous, reviewing, design)
   const lesson: Lesson = { ...item, id: 'l' + (i + 1), check: script.check, sections: [] }
   const sections = script.sections
   for (const [j, s] of sections.entries()) {
@@ -170,15 +186,33 @@ export async function storyboardLesson(
   return { lesson, bridge }
 }
 
-export async function writeStory(prod: Production, outline: Outline, w: Writer, reviewing: boolean) {
+export async function writeStory(
+  prod: Production,
+  outline: Outline,
+  w: Writer,
+  reviewing: boolean,
+  designs?: z.infer<typeof LessonDesign>[],
+) {
   if (outline.lessons.length !== prod.brief.lessonCount)
     throw new Error('Match the course length to the outline.')
+  if (reviewing && !designs) {
+    w.report?.('Checking prerequisites and working through the examples', 0, 1)
+    designs = (await designSequence(prod, outline, w)).lessons
+  }
   const lessons: Lesson[] = []
-  let previous: unknown
+  let previous: LessonContext
   for (const i of outline.lessons.keys()) {
-    const { lesson, bridge } = await storyboardLesson(prod, outline, i, w, previous, reviewing)
-    previous = bridge
+    const { lesson, bridge } = await storyboardLesson(
+      prod,
+      outline,
+      i,
+      w,
+      previous,
+      reviewing,
+      designs?.[i],
+    )
     lessons.push(lesson)
+    previous = { ...bridge, earlier: earlierSpeech(lessons, lessons.length) }
   }
   return Course.parse({
     format: 1,

@@ -1,6 +1,11 @@
 import { catalogSummary } from '../shared/catalog.ts'
 
+// The same obligation belongs in the plan, speech, and independent review.
+export const faithfulComparison =
+  'Honor the actual question even when another experiment would produce a similar conclusion. For a comparison, specify the baseline, which quantity the learner asked to change, and which conditions must stay fixed. Choose values that make that exact intervention feasible. Give both cases in the same units and say why the change matters. Distinguish amounts from rates and causes from coincidences.'
+
 export const delivery = [
+  faithfulComparison,
   'Teach one person sitting next to you. Use direct second person and a natural first-person guide when useful. Give the learner a reason to get invested in a specific puzzle before trying to solve it. Choose your opening to fit the actual question. Skip generic greetings, teasers, hype, repeated catchphrases and announcements of the agenda.',
   'Compress familiar material, slow down at the crux. Every sentence must change what the learner can see, predict, explain, or calculate. Define a new word when the viewer has a use for it. Distinguish an example from a proof. Make one plausible wrong prediction explicit, then let a visible change settle it. Give the viewer quiet time for their own prediction.',
   'Show the missing causal link. If one quantity improves, explain the tradeoff, condition, or limit. Use a small computation or counterexample to earn the generalization. For a child start with actions and ordinary language. For an expert get from a motivating example to formal assumptions, a real derivation, and the boundary of the result. Preserve the thread across the course. End with a new case they can now handle.',
@@ -23,7 +28,7 @@ export const direction = [
       orbit: [12, 35],
     }) +
     '. Use route:[start,end] to trace a schematic route linking visible focus parts in order, using narration time fractions. Set the camera so each is visible. Colors and separation are illustrations. This is a static reference specimen. Use drawings to animate pressure, blood flow, etc.',
-  'levelSet: gradient:[a,b] is the fixed nonzero covector, metric:[u,v] is a positive diagonal metric, optional from:[s,t] for a continuous change of metric. Shows level lines of a*v1+b*v2 and its minimum where u*v1²+v*v2²=1, with a mint ellipse, gold supporting line, and coral descent arrow. Optional math.',
+  'levelSet: gradient:[a,b] is the fixed nonzero covector, metric:[u,v] is a positive diagonal metric, optional from:[s,t] for a continuous change of metric. Shows level lines of a*v1+b*v2 and its minimum where u*v1²+v*v2²=1, with a mint ellipse, gold supporting line, and coral descent arrow. Any supplied math stays visible throughout. When the metric changes, use a formula valid for every intermediate metric or reserve the final equation for a separate cue.',
   'Optional footage belongs to the beat next to say, e.g. ' +
     JSON.stringify({
       kind: 'video',

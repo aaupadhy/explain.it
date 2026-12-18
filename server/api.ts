@@ -2,6 +2,8 @@ import express, { type Request, type Response, type NextFunction } from 'express
 import { Readable } from 'node:stream'
 import { pipeline } from 'node:stream/promises'
 import { join } from 'node:path'
+import { calibrate, readCalibration } from './calibration.ts'
+import { transcript } from '../engine/captions.ts'
 import { z } from 'zod'
 import {
   Advice,
@@ -47,6 +49,7 @@ import {
   revisionPrompt,
   writeCourse,
 } from './teacher.ts'
+import { lessonPlanPrompt, prepareLessonPlan, plannedPrompt, plannedDraft } from './lesson-plan.ts'
 import { lastScreening, screenLesson } from './screening.ts'
 import { preview } from './preview.ts'
 import { BlenderShot } from '../shared/blender.ts'
@@ -84,12 +87,14 @@ const query = author.extend({
   question: z.string().trim().min(1).max(2000),
 })
 const directing = {
+  reviewer: ModelSchema.optional(),
   direct: z.boolean().default(false),
   choices: Choices.optional(),
   review: z.boolean().default(true),
 }
 const editRequest = author.extend({ base: version, edit: Steering, ...directing })
 const renderRequest = z.strictObject({
+  screen: ModelSchema.optional(),
   course: Course,
   quality: z.enum(['draft', 'hd', 'full']).default('hd'),
   acceptVoiceCharge: z.boolean().default(false),
@@ -152,6 +157,16 @@ export function api() {
     await changeKey(req.body)
     res.json({ ok: true })
   })
+  app.post('/api/calibration/read', async (req, res) => {
+    const { model } = z.strictObject({ model: ModelSchema }).parse(req.body)
+    res.json(await readCalibration(model))
+  })
+  app.post('/api/calibration/run', async (req, res) => {
+    const { model } = z
+      .strictObject({ model: ModelSchema, acceptCharge: z.literal(true) })
+      .parse(req.body)
+    res.json(await calibrate({ model, signal: requestSignal(res) }))
+  })
   app.get('/api/status', async (_req, res) => {
     await refreshCredentials()
     const [models, ffmpeg, tools] = await Promise.all([availableModels(), ready(), inventory()])
@@ -186,6 +201,15 @@ export function api() {
     const rev = req.query.revision ? version.parse(req.query.revision) : undefined
     res.json(await readCourse(req.params.id, rev))
   })
+  app.get('/api/courses/:id/transcript/:lesson', async (req, res) => {
+    const rev = req.query.revision ? version.parse(req.query.revision) : undefined
+    const { active } = await readCourse(req.params.id, rev)
+    const lesson = active.course.lessons.find((l) => l.id === req.params.lesson)
+    if (!lesson) throw new Missing('Unknown lesson.')
+    res
+      .attachment('explain-it-' + lesson.id + '.md')
+      .send(transcript(lesson, active.media[lesson.id].cues))
+  })
   app.get('/api/courses/:id/archive', async (req, res) => {
     const { active } = await readCourse(
       req.params.id,
@@ -214,13 +238,13 @@ export function api() {
     res.json(await plan(brief, { model, signal: requestSignal(res) }))
   })
   app.post('/api/write', async (req, res) => {
-    const { settings, outline, model, review, direct, choices } = z
+    const { settings, outline, model, reviewer, review, direct, choices } = z
       .strictObject({ settings: production, outline: Outline, model: ModelSchema, ...directing })
       .parse(req.body)
     res.status(202).json(
       await startJob('Writing the course', async (signal, report) => {
         return productionRun(
-          { model, signal, report },
+          { model, reviewer, signal, report },
           { settings, outline, review, direct, choices },
           async (w) => {
             if (!direct) return { draft: await writeCourse(settings, outline, w, review) }
@@ -238,9 +262,24 @@ export function api() {
     )
   })
   app.post('/api/handoff', async (req, res) => {
-    const { settings, raw } = z
-      .strictObject({ settings: production, raw: z.string().max(1500000).optional() })
+    const { settings, stage, raw, plan } = z
+      .strictObject({
+        settings: production,
+        stage: z.enum(['plan', 'course']).optional(),
+        raw: z.string().max(1500000).optional(),
+        plan: z.unknown().optional(),
+      })
       .parse(req.body)
+    if (stage === 'plan') {
+      if (!raw) return res.json({ prompt: lessonPlanPrompt(settings) })
+      const prepared = prepareLessonPlan(settings, raw)
+      return res.json({ plan: prepared, prompt: plannedPrompt(settings, prepared) })
+    }
+    if (stage === 'course' || plan !== undefined) {
+      if (!raw) return res.json({ prompt: plannedPrompt(settings, plan) })
+      return res.json({ draft: await plannedDraft(settings, plan, raw) })
+    }
+    // Earlier studios supply neither field.
     if (raw) res.json({ draft: await portableDraft(settings, raw) })
     else res.json({ prompt: portablePrompt(settings) })
   })
@@ -273,7 +312,8 @@ export function api() {
     )
   })
   app.get('/api/courses/:id/screen/:lesson', async (req, res) => {
-    const { active } = await readCourse(req.params.id)
+    const rev = req.query.revision ? version.parse(req.query.revision) : undefined
+    const { active } = await readCourse(req.params.id, rev)
     res.json(await lastScreening(active, req.params.lesson))
   })
   app.post('/api/courses/:id/screen', async (req, res) => {
@@ -292,9 +332,8 @@ export function api() {
     )
   })
   app.post('/api/courses/:id/revise', async (req, res) => {
-    const { edit, model, base, manual, promptOnly, direct, choices, review } = editRequest.parse(
-      req.body,
-    )
+    const { edit, model, reviewer, base, manual, promptOnly, direct, choices, review } =
+      editRequest.parse(req.body)
     const { active, id } = await readCourse(req.params.id)
     checkBase(active, base)
     const history = await questions(id, active)
@@ -307,12 +346,12 @@ export function api() {
     const selected = manual ? { provider: 'compatible' as const } : ModelSchema.parse(model)
     res.status(202).json(
       await startJob('Adapting the explanation', async (signal, report) => {
-        const w = { model: selected, signal, report }
+        const w = { model: selected, reviewer, signal, report }
         const direction =
           direct && !manual
             ? DirectionSettings.parse({ choices, review, engine: edit.engine })
             : undefined
-        const draft = await adapt(active, edit, history, w, manual, direction)
+        const draft = await adapt(active, edit, history, w, manual, direction, review)
         return {
           draft,
           target: {
@@ -331,7 +370,9 @@ export function api() {
     res.json(await quoteRevision(course, edit))
   })
   app.post('/api/render', async (req, res) => {
-    const { course, quality, acceptVoiceCharge, edit, maxCharacters } = renderRequest.parse(req.body)
+    const { course, quality, acceptVoiceCharge, edit, maxCharacters, screen } = renderRequest.parse(
+      req.body,
+    )
     const { cloudCharacters } = await quoteRevision(course, edit)
     if (cloudCharacters > 0) {
       authorizeVoice(course.voice, acceptVoiceCharge)
@@ -342,7 +383,7 @@ export function api() {
       .status(202)
       .json(
         await startJob('Preparing video', (signal, report) =>
-          renderInProcess({ course, quality, edit, cloudCharacters }, signal, report),
+          renderInProcess({ course, quality, edit, cloudCharacters }, signal, report, screen),
         ),
       )
   })
@@ -402,17 +443,18 @@ export function api() {
     )
   })
   app.post('/api/direct', async (req, res) => {
-    const { course, settings, model, target } = z
+    const { course, settings, model, reviewer, target } = z
       .strictObject({
         course: Course,
         settings: DirectionSettings,
+        reviewer: ModelSchema.optional(),
         model: ModelSchema,
         target: DraftTarget.optional(),
       })
       .parse(req.body)
     res.status(202).json(
       await startJob('Planning the shots', async (signal, report) => ({
-        draft: await directCourse(course, { model, signal, report }, settings),
+        draft: await directCourse(course, { model, reviewer, signal, report }, settings),
         target,
       })),
     )

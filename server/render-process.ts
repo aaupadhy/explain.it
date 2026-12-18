@@ -1,3 +1,5 @@
+import { finishRevision, type PreparedRevision } from './library.ts'
+import type { Model } from '../shared/schema.ts'
 import { fork } from 'node:child_process'
 import type { Quality } from '../engine/render.ts'
 import type { Course } from '../shared/schema.ts'
@@ -11,10 +13,15 @@ export type RenderTask = {
 }
 export type RenderMessage =
   | { type: 'progress'; stage: string; done: number; total: number }
-  | { type: 'result'; courseId: string }
+  | { type: 'result'; prepared: PreparedRevision }
   | { type: 'error'; error: string }
 
-export async function renderInProcess(task: RenderTask, signal: AbortSignal, report: Reporter) {
+export async function renderInProcess(
+  task: RenderTask,
+  signal: AbortSignal,
+  report: Reporter,
+  screen?: Model,
+) {
   signal.throwIfAborted()
   const {
     PATH,
@@ -76,7 +83,7 @@ export async function renderInProcess(task: RenderTask, signal: AbortSignal, rep
   }
   signal.addEventListener('abort', abort, { once: true })
   try {
-    return await new Promise<{ courseId: string }>((resolve, reject) => {
+    const prepared = await new Promise<PreparedRevision>((resolve, reject) => {
       let result: RenderMessage | undefined
       child.on('message', (message: RenderMessage) => {
         if (message.type === 'progress') {
@@ -84,8 +91,8 @@ export async function renderInProcess(task: RenderTask, signal: AbortSignal, rep
         } else result = message
       })
       child.once('error', reject)
-      child.once('exit', () => {
-        if (result?.type === 'result') resolve({ courseId: result.courseId })
+      child.once('close', () => {
+        if (result?.type === 'result') resolve(result.prepared)
         else
           reject(
             new Error(
@@ -99,6 +106,13 @@ export async function renderInProcess(task: RenderTask, signal: AbortSignal, rep
         if (e) reject(e)
       })
     })
+    signal.throwIfAborted()
+    const view = await finishRevision(
+      prepared,
+      task.edit,
+      screen ? { model: screen, signal, report } : undefined,
+    )
+    return { courseId: view.id, suggestions: view.suggestions }
   } finally {
     signal.removeEventListener('abort', abort)
     if (child.connected) child.disconnect()
