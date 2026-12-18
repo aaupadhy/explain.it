@@ -8,7 +8,7 @@ metadata:
 
 # Teach with explain.it
 
-Work from the local explain.it checkout. `explain-it` below means `node bin/explain-it.mjs`. Use unique filenames under `.local/` for drafts. Before introducing a new paid provider, check whether the user's existing agent or subscription can already do that step.
+Work from the local explain.it checkout. If you have only this skill, follow the [repository entry point](https://github.com/aaupadhy/explain.it/blob/main/SKILL.md) to obtain the checkout and start the player. `explain-it` below means `node bin/explain-it.mjs`. Use unique filenames under `.local/` for drafts. Before introducing a new paid provider, check whether the user's existing agent or subscription can already do that step.
 
 ## First run
 
@@ -30,7 +30,7 @@ Write a learner brief using `examples/brief.json`. Set `lessonCount` and `minute
 - **Produce.** `explain-it check course.json` validates, `explain-it audit course.json` checks motion layouts and `explain-it frames course.json frames-dir` makes review sheets. `explain-it quote course.json` lists proposed media. Review the requests before using `produce` with explicit counts and caps. Remaining unproduced shots keep their fallback visual. Start locally with `explain-it render course.json --quality draft`. For final output use `--quality full`. For cloud narration quote with the intended `--voice` first, then use that same option and `--accept-voice-charge --max-characters N` only with explicit approval.
 - **Watch.** Verify actual video, voice, timing and captions. With a connected teacher, `explain-it screen ID review.json --lesson l1 --provider codex` reviews a completed movie. Review its evidence before using `explain-it revise ID draft.json --screening review.json --pick 1 --provider codex --direct --review`. A reviewer can be wrong.
 
-Start the local app with `node bin/explain-it.mjs studio`. Return the actual `#/watch/ID/LESSON?t=SECONDS` link relative to the reported server URL. Preserve credits. `explain-it export ID course.zip` writes an editable archive. Add `--with-audio` to keep each individual take. Use `explain-it import course.zip` to open a copy in a different library. Warn the learner that their brief, source notes and any included recordings travel with the export.
+If the studio is not already running, start `node bin/explain-it.mjs studio --json` in a persistent terminal. Return the actual `#/watch/ID/LESSON?t=SECONDS` link relative to the reported server URL. Preserve credits. `explain-it export ID course.zip` writes an editable archive. Add `--with-audio` to keep each individual take. Use `explain-it import course.zip` to open a copy in a different library. Warn the learner that their brief, source notes and any included recordings travel with the export.
 
 ## The learner got lost
 

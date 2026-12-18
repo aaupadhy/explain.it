@@ -1,6 +1,10 @@
 # Connect an agent
 
-Start with [SKILL.md](../SKILL.md). The agent that opens the checkout can be the teacher and director. This path needs no second model login.
+Give a local coding agent `https://github.com/aaupadhy/explain.it`. [SKILL.md](../SKILL.md) is the entry point. The agent that opens the checkout can be the teacher and director. This path needs no second model login.
+
+From a fresh clone, start `node bin/explain-it.mjs studio --json` in a persistent terminal. The first run installs the locked dependencies and builds the player. The JSON line reports the actual library and sample URLs when the HTTP server is listening. A repeat run reuses the matching checkout and library. Keep `EXPLAIN_PORT` and `EXPLAIN_HOME` consistent between commands. Only send local URLs to a user on the studio machine.
+
+For a setup report without starting a server, run
 
 ```sh
 node bin/explain-it.mjs setup --install --json

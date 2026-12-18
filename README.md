@@ -1,29 +1,43 @@
 # explain.it
 
-**explain.it turns one prompt into a personal video course you can interrupt.** Your agent makes the playlist. Pause at the first step that loses you, ask a question, then remake just that part of the lesson.
+**Turn one prompt into a personal video course you can interrupt.** Tell your agent what you want to learn and what you already know. It makes a playlist. Pause when a step loses you, ask a question and put the explanation into the video.
 
-In the second lesson on convex optimization, a gold line drops by four cents. If that step feels too fast, pause and ask where the number came from. The tutor sees the sentence, the diagram and the surrounding argument. Ask it to put the arithmetic into the video. The new shot splits 400 cents into 100 equal piles, then returns to the proof.
+## Give your agent this link
+
+```text
+https://github.com/aaupadhy/explain.it
+```
+
+Use a coding agent with terminal access on your computer. To jump straight into a course, send a prompt like this one.
+
+```text
+Set up https://github.com/aaupadhy/explain.it and teach me convex optimization.
+I know calculus. Start with a picture, then show me the proof.
+```
+
+**For agents** · [Start here → SKILL.md](SKILL.md). If the learner sent the repo to get started, open the local studio, return a working video link and ask what they want to learn. You can write the course yourself. No API key or separate account is required.
+
+## Try asking “Where did the four cents come from?”
+
+In lesson two, a gold line drops by four cents. Pause there and ask why. The tutor sees the diagram and the exact line you heard. Ask it to put the arithmetic into the lesson. The new shot splits 400 cents into 100 equal groups, then returns to the proof. The original cut stays available.
 
 ![A question pinned to the four-cent gap in the proof, with the answer and a button to show it in the video](docs/images/pause.png)
 
-[Try the pause locally](http://127.0.0.1:4317/#/watch/convex-optimization/proof?t=155) · [Reproduce the edit with no API keys](docs/first-edit.md) · [Agent instructions](SKILL.md) · [How lessons are made](docs/teaching.md) · [Making the launch film](scripts/launch/README.md)
-
-## Give this to your agent
-
-> Read SKILL.md in this checkout and set up explain.it. I know derivatives and matrix multiplication. Teach me why a local minimum is enough in convex optimization. Start with a picture I can argue with, then prove it. Use my existing tools. Check with me before spending anything.
-
-The agent can write the course itself. It can also use a signed-in Codex CLI, a model API or an OpenAI-compatible endpoint. The [setup guide](docs/agent-tools.md) covers project skills, MCP and private provider links. No explain.it account is needed.
+[Reproduce the edit with no API keys](docs/first-edit.md) · [Connect an agent](docs/agent-tools.md) · [How lessons are made](docs/teaching.md) · [Making the launch film](scripts/launch/README.md)
 
 ## Run it yourself
 
-Use **Node.js 22.14+**, npm, **FFmpeg** with libx264 and AAC, and **ffprobe** on your PATH. From the unpacked checkout, run
+With Git, **Node.js 22.14+** and npm, run
 
 ```sh
-node bin/explain-it.mjs setup --install
-node bin/explain-it.mjs studio
+git clone --depth 1 https://github.com/aaupadhy/explain.it.git
+cd explain.it
+npm start
 ```
 
-Open [your library](http://127.0.0.1:4317/#/library). The initial seven courses include twelve playable lessons, transcripts, source notes and practice problems. Playback needs no key or model download. The install uses the npm lockfile. FFmpeg is a separate system dependency.
+Open the printed link to [your library](http://127.0.0.1:4317/#/library) or [jump to the proof](http://127.0.0.1:4317/#/watch/convex-optimization/proof?t=150). The first start installs the locked dependencies and builds the player. Seven courses and twelve playable lessons come with the repo. Stop the server with Ctrl+C. Run `npm start` in the same directory to come back.
+
+Playback needs no provider keys, FFmpeg or model downloads. For **new video renders**, install FFmpeg with libx264, AAC and ffprobe. Run `node bin/explain-it.mjs setup` to check which tools are available. A coding agent can write lessons and respond to questions, or you can [connect a teacher in the studio](docs/models.md).
 
 1. **Choose your starting point.** Open a course or create one. Tell the teacher what you know, what you want to do, the depth you want and how much time you have. Edit the outline before writing. You can paste notes and keep source links with the course.
 2. **Check the lesson.** Read the script and inspect the drawings. Approve individual media requests and cloud narration separately. Render a draft or choose up to 1080p. First use of local speech and English timing downloads model weights.

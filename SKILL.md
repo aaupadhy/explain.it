@@ -1,14 +1,40 @@
 ---
 name: explain-it
-description: Set up explain.it for a learner or agent, discover connected tools, and turn a question into a personal, editable video course.
+description: Set up explain.it from its GitHub link and teach a personal video course. Start here when someone wants to learn a subject, watch a worked example or change a lesson.
 license: MIT
 ---
 
-# Set up explain.it
+# Start with a video
 
-If reading this file remotely, use the repository that supplied it. Obtain a local checkout of that revision under the user's normal project location. Never run a shell script piped from a network response. If the source is an archive, unpack it and use its root. If you already have the checkout, keep it.
+Use this guide for setup or learning. If the user asked only for a review, summary or code change, stick to that request. You need a terminal on the learner's machine to run the local studio. A chat-only agent can hand off the prompt in the [README](README.md) to an agent with local access.
 
-1. From the checkout, read `skills/explain-it/SKILL.md`. Run `node bin/explain-it.mjs setup --install --json`. This installs locked dependencies only if absent. The check reports local tools, missing requirements, and the available paths for teaching and production. It does not perform generation.
-2. You can write the first course yourself. Ask about the learner's background and what they want to be able to do. Use answers they already gave. Offer optional connections only when they add something to this course. Never ask for a credential in conversation or read secret files.
-3. If the user wants ongoing access from an agent project, use `setup --client codex|claude|cursor|agents --project <existing directory> --json` with the same launcher. Choose a single client. This installs the two project skills without replacing existing files. Alternatively, connect the reported `agent.mcpServers` entry to the user's client. Keep allowances at zero until explicitly approved.
-4. Follow the installed teaching skill through a first watchable result. Give the user the local link and show them how to ask about a timestamp. Do not publish anything externally without their instruction.
+## 1. Open the studio
+
+Reuse an existing checkout if available. Otherwise, work in a normal project directory and clone the public source. Keep existing files intact. No GitHub login is needed.
+
+```sh
+git clone --depth 1 https://github.com/aaupadhy/explain.it.git
+cd explain.it
+```
+
+Use Node.js 22.14 or newer and npm. If a compatible Node is already installed, select it. Run the following **in a background terminal that can keep running**. The launcher installs locked dependencies on a fresh clone, builds the player and starts a loopback server.
+
+```sh
+node bin/explain-it.mjs studio --json
+```
+
+Wait for a line with `status: "ready"`. Keep that process alive. If `reused` is true the matching server is already running and the second command exits. Use the returned URLs. A busy port belonging to another project needs a different `EXPLAIN_PORT` for **every** command. If the terminal is remote, use the client's private port forwarding or deliver a course export. A remote loopback URL won't work on the learner's machine.
+
+## 2. Give the learner something to watch
+
+- **Just the link, or no subject yet.** Send `studio.example` if present and `studio.library`. Say “Pause when you hear ‘four cents’ and ask me where it came from.” Ask one question, “What would you like to learn, and what do you already know about it?” Do not make them pick providers or configure MCP to try the lesson.
+- **A topic and enough background.** Start on their actual topic. Use the goal, pace and assumptions they already gave. Ask only for missing information that would change the teaching. If they only asked for setup, stop at a verified working link.
+- **A question about a moment.** Use the lesson and timestamp to inspect the exact edition and answer before proposing a change. Preserve the rest of the course.
+
+## 3. Teach
+
+Read [the teaching skill](skills/explain-it/SKILL.md) from this checkout. You can write the script and direct the shots yourself. Use `node bin/explain-it.mjs setup --json` to discover tools. When `canRender` is false the examples still play. For new renders, install FFmpeg with libx264, AAC and ffprobe using the platform's normal package manager and recheck setup. The first local reading may download voice and timing models.
+
+Start with the current agent, local narration and built-in animation unless the learner's request suggests other tools. Never ask for credentials in chat or read secret files. Use the private connection links from setup only for requested services. Get approval before billable calls. For persistent project skills, MCP and provider choices see [agent tools](docs/agent-tools.md).
+
+Finish with a working, tested lesson link or an exported video and a concrete moment to question. Keep the original cut available when revising a lesson.
