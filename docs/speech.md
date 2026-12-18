@@ -6,10 +6,25 @@ Sections have 1–14 cues. Each cue has 1–360 script characters. A lesson can 
 
 ## Choose a reader
 
-- **Kokoro** runs the [q8 ONNX model](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX) locally on CPU. Start with `af_heart` at speed 1. English timing uses [wav2vec2](https://huggingface.co/Xenova/wav2vec2-base-960h) to align the known script. First use downloads the weights under `~/.cache/explain-it`. Set `EXPLAIN_ALIGNMENT=off` to skip automatic timing for local synthesis. Without precise timings the renderer distributes words across the recorded duration. Some pronunciations, numbers and symbols also require this fallback. A running Kokoro inference may finish before cancellation takes effect.
+- **Kokoro** runs the [q8 ONNX model](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX) locally on CPU. Start with `af_heart` at speed 1. English timing uses [wav2vec2](https://huggingface.co/Xenova/wav2vec2-base-960h) to align the known script. First use downloads the weights under `~/.cache/explain-it`. A failed alignment model load stops the render before the scene can enter the cache. Retry when the model is available. Set `EXPLAIN_ALIGNMENT=off` to explicitly skip automatic timing for local synthesis. Without precise timings the renderer distributes words across the recorded duration. Some pronunciations, numbers and symbols also require this fallback. A running Kokoro inference may finish before cancellation takes effect.
 - **ElevenLabs** uses [speech with timestamps](https://elevenlabs.io/docs/api-reference/text-to-speech/convert-with-timestamps). A new connection selects `eleven_v4` at speed 1 unless configured otherwise. For adjustable speed choose `eleven_multilingual_v2` or `eleven_flash_v2_5`. The [model guide](https://elevenlabs.io/docs/eleven-api/guides/how-to/text-to-speech/migrate-from-openai) covers differences. An older course specifying no ElevenLabs model uses Multilingual v2. Supply your own voice ID through the studio, `--voice-id` or `ELEVENLABS_VOICE_ID`.
 - **OpenAI and Gemini** use the Realtime and Google speech adapters in `engine/cloud-speech.ts`. The project defaults are listed in [the environment template](../.env.example). They return audio one line at a time. Always listen for a reading that paraphrases the script. Captions follow the written words.
 - **Your own take** can cover one line or an uninterrupted series of lines in a lesson. Record only material you have permission to use. This workflow imports a performance and does not train a voice.
+
+## Check the finished recording
+
+The video player, caption file and Markdown transcript derive their words from the same spoken cues. Agreement among them checks timing and authorship. A voice model can still drop a word or pronounce a number incorrectly.
+
+For an independent check, install [whisper.cpp](https://github.com/ggml-org/whisper.cpp) with `whisper-cli` available on your path. Choose a local model for the language being taught. English-only weights suit English recordings. Use a multilingual model for other languages.
+
+```sh
+export EXPLAIN_WHISPER_MODEL=/absolute/path/to/ggml-small.en.bin
+node bin/explain-it.mjs screen gears .local/gear-evidence --lesson gears --packet
+```
+
+Restart the studio with the variable set to enable this check there. During screening, FFmpeg decodes the delivered audio and Whisper transcribes it locally. If a disputed phrase comes from a segment crossing a cut, the harness transcribes the isolated cue again before attributing that phrase to it. The evidence file includes timed segments. Without this setting, reports explicitly say audio was not transcribed. An invalid path or failed transcription stops the requested check. Language models reviewing the film receive the transcript and recognition evidence, not the raw audio.
+
+An additional reviewer request checks time-matched excerpts from the script and the local transcription. The reviewer must quote both before flagging a suspected misreading, or show that an entire spoken cue lacked an overlapping segment. These findings link to the original sound. Listen to the original when the texts differ. Speech recognition can render a spoken amount as digits or miss a technical word. Use the audio to judge pauses, delivery and pronunciation. For a private review, use `--packet` and keep the folder local. It may contain course notes, learner details and frames.
 
 ## Preview and approve
 

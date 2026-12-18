@@ -90,3 +90,20 @@ Use the same alternative spoken drafts, skeptical review and shot planning as a 
 - Give a learner one GitHub link. Put the agent handoff first, offer an example prompt and make the same instructions discoverable from the checkout. Keep account setup optional.
 - Start the studio from a clean clone with a single command. Report an actual playback link and the local rendering requirements to the agent. Test a first run, repeat use, missing render tools and port conflicts. Keep the server on loopback.
 - Check all objects being published for credentials, personal data, size and media provenance. Publish the MIT project and its credited examples. Verify anonymous access and repeat the quickstart from the public clone with an empty library.
+
+## Comprehension and synchronization
+
+- Reproduce the complaint from the watched edition. Compare the audible narration, time-coded transcript, captions and actual frames. Ask cold viewers to explain the lesson before showing them its objective, and distinguish individual observations from proof that a student learned it.
+- Rework the gears demonstration around one question, one apparatus, one visible count and a prediction. Keep names, direction, start marks and framing consistent. Use the actual reading to time the changes. Keep the old edition recoverable. Review the equal-time comparison in the fresh-install trial too.
+- Give every authoring path an explicit planning step and a way to challenge the spoken explanation as a learner. Blind the first read to the intended answer. Separate model capabilities from assumed learner knowledge. Keep connection choice, review coverage and any additional provider calls visible.
+- Check the material that actually plays. Pair words with rendered frames across the whole lesson, include holds and transitions, and pinpoint mismatches. Separate spoken transcripts from teaching notes and exercises. Preserve a no-key path for a host agent, with an evidence bundle it can inspect and a way to act on review findings.
+- Retest a real lesson from a clean library and a deliberate mismatch, review corrected footage with a fresh student, and verify rendering, revisions, import, export, captions, local playback and release artifacts.
+
+### Unseen-course test
+
+- Freeze a new learner request about recovering a damaged binary message, with three short lessons. Use a clean library, the connected writer and reviewer, local speech and the ordinary production CLI. Run from the original brief through final playback without changing generated files or seeding a solution.
+- Ask a fresh adversarial reader to reconstruct the argument, try a different case and compare the words, sound and picture across the actual cuts. Keep scores and errors separate from the writer's opinion.
+- Reproduce any failures, change the general pipeline, and repeat from the same brief in an empty library. Preserve evidence of unsuccessful runs. Do not turn the test into a topic-specific template.
+- Make the same run available to a new agent in one command. Keep a private, auditable record of the plan, the actual media and the independent checks. Carry forward what the learner actually heard. When a reviewer locates a specific gap, make bounded repairs and recheck the changed material. Report unresolved problems, unavailable checks and the selected model faithfully.
+- Keep a long internal assessment from discarding a course while continuing to enforce the published cue and exercise limits. Test repeated model loads, long recordings with silence, a shared recognition segment and a deliberately misread number.
+- Check how these findings travel through the rest of the studio. An unrelated edit or a restore should keep reviews that still apply. A changed example, audience or prerequisite should invalidate dependent judgments. A missing visual, audio or independent check must remain visible to the next person or agent.

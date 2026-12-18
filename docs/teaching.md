@@ -59,9 +59,88 @@ node bin/explain-it.mjs render examples/screening/eclipse-first.json --quality d
 node bin/explain-it.mjs render examples/screening/eclipse-revised.json --quality draft
 ```
 
+## Before the first frame
+
+Treat the learner’s goal as a test. “I want to understand gears” can become “If the small gear makes six turns, can I predict how far the larger gear turns and explain why?” A good answer names the invariant. A tooth entering a gap advances the second wheel by exactly one tooth spacing. A ratio alone leaves that inference to the viewer.
+
+In the studio, edit the course outline before writing. With review enabled, the regular writer plans a lesson’s question, assumed knowledge, experiment, reasoning and transfer case. The directed path develops three candidate approaches, compares two spoken takes, then stages the winner. In both paths a fresh model context gets the transcript and learner background without the answer key. A separate judge compares the resulting explanation and prediction with the goal. A blocking finding gets a bounded rewrite and another check. A repeated failure stops the draft. Reviewed local edits face the same test with the surrounding transcript and a focus on the changed lines.
+
+The CLI uses review by default for `write`. Choose `--direct` for the full visual production path, `--fast` to skip the additional checks or `--review` to check `revise`. For work by your current agent, follow the [plan and cold read](../skills/explain-it/SKILL.md#make-a-first-lesson). An author who already knows the intended answer can easily supply a missing step without noticing.
+
+## Generate and check a course
+
+```sh
+node bin/explain-it.mjs teach brief.json new-course \
+  --provider claude --model claude-opus-5-5 \
+  --quality full --calibrate --packet --json
+```
+
+Use [a brief](../examples/brief.json) with the learner’s goal, background, desired depth, lesson count and minutes per lesson. Duration is a target. Choose a connected provider and a new folder. The example uses fresh calls to the same model for review. To use a second connected model, add `--review-provider` and `--review-model` with its provider and model name. The manifest records that choice. Allow for a long run. A multi-lesson course can take over an hour and make dozens of calls. The reviewer and teacher receive the relevant course material, including sampled frames if vision is enabled.
+
+- **Plan.** Read `outline.json` and `plan.json`. The second spells out the experiment, missing inference, technical assumptions and application for each lesson. A separate call sets aside two new problems per lesson before scripting. The author, animator and repair calls never see those test items.
+- **Write.** The writer tries different explanations and a listener reconstructs what they heard. The listener receives the learner background and up to 48,000 characters of actual earlier speech. Section titles, teacher notes and exercise solutions stay hidden. A repair cites the exact line inside its section and can change the words, staging and exercise.
+- **Screen.** The reviewer tries the on-screen practice problem before seeing its solution. A vision reviewer compares six decoded frames per cue against the timed words. For a separate check of the soundtrack, [configure local speech recognition](speech.md#check-the-finished-recording). A matching caption track alone says nothing about pronunciation.
+- **Repair.** One automatic revision per flagged lesson can patch the animation program, narration, pause or exercise. Locked footage and recordings are protected. The harness renders and screens the new cut, then compares the alternatives in both orders before adopting a change. If it cannot verify an improvement, the original findings stay open. The next lesson is reviewed against the version actually selected.
+- **Test the result.** Read `unseen-test.json` and `unseen-results.json` after delivery. Fresh model calls try the same multiple-choice problems before and after seeing the script. Answers cite exact lines. For each newly correct answer, another reading removes just the lines that answer cited. A judge with no answer key checks whether the method is supported and whether the problem was already worked through in the lecture or its practice. The examiner gets the objective and reasoning steps. It does not see the planned exercise. A correct pretest, or an answer that survives removal, offers little evidence of what the script taught. A disputed key deserves inspection. The report flags lessons without a single supported result on a new case. One model trial cannot establish human learning. For long courses, earlier context is limited to 48,000 characters of whole spoken cues spread across previous lessons. The manifest records which earlier lessons were shortened.
+
+Open `index.html` to play the films and `review.html` to see the reviewer’s reasoning, any unresolved moments linked to the video, and what the practice tests established. `manifest.json` records the course ID, actual model settings, video and source hashes, coverage, decisions and open findings. Inspect `lesson-01-review.json` and equivalent files for other lessons. The `--packet` option additionally exports each lesson’s blind reading, exercise and frame panels for another agent. The working folder ends in `.partial-…` until the run completes. A stopped job leaves evidence there. Run again with the same brief in a new destination to reuse available checkpoints. Check any billable provider usage before retrying.
+
+`--calibrate` runs the [reviewer controls](#calibrate-a-reviewer) first. Otherwise the manifest uses a saved matching result or reports no calibration. Use a vision-capable reviewer to check images. Local Kokoro speech is the default. For cloud speech, select a voice provider and explicitly supply `--accept-voice-charge --max-characters N`. This single character allowance covers the initial reading and any automatic revision in this run. For image or video generation, use the separately quoted [production workflow](models.md#who-makes-each-shot).
+
+Read the status before sharing a course. `needs-review` means an open issue, a failed reviewer control or insufficient evidence on a new problem. `text-only` means the reviewer could not inspect all the pictures. `limited-review` means the writer and reviewer used the same model, calibration or a soundtrack check was missing, or earlier material was shortened. `screened` means the automated checks finished without those limitations. None of these states measures a human learner's understanding. The manifest's `reviewLimits` lists every applicable limitation, even when another issue takes priority.
+
+When editing an existing course, a saved review travels with a lesson only while its movie, learner, practice, preceding lessons and next objective still match. Restoring a version restores the reviews recorded on that version. A missing review means you should screen the delivered movie. For an agent working without a provider, use the evidence packet below.
+
+## Review with your own agent
+
+One agent can run this sequence without a provider key. Start a fresh conversation for the student and give it only the output of the first `cold-read`. A second reader should try to disprove the explanation from the student's account. Save their replies in `student.json` and `editor.json`. Both prompts describe the JSON to return.
+
+```sh
+node bin/explain-it.mjs lesson-plan brief.json
+node bin/explain-it.mjs lesson-plan brief.json plan.json --reply design.json
+node bin/explain-it.mjs prompt brief.json --plan plan.json
+node bin/explain-it.mjs assemble brief.json course.json --plan plan.json --reply script.json
+node bin/explain-it.mjs cold-read course.json --lesson l1
+node bin/explain-it.mjs cold-read course.json --lesson l1 --plan plan.json --reply student.json
+node bin/explain-it.mjs cold-read course.json --lesson l1 --plan plan.json --reply student.json --verdict editor.json
+```
+
+Repeat the last three commands for each lesson. Use the final staged course. For each inference, the editor must quote the exact spoken line that teaches it. The editor also attempts the practice problem without its answer. A missing step returns `needs-revision` and exit code 2. Repair the lesson, then get a new reading and verdict. Use the same `EXPLAIN_HOME` throughout.
+
+```sh
+node bin/explain-it.mjs check course.json --plan plan.json
+node bin/explain-it.mjs render course.json --plan plan.json --quality draft
+```
+
+With `--plan`, both commands require a recorded acceptance for every current lesson before synthesis. Changing a lesson invalidates its previous acceptance. The harness verifies the input version, cue numbers, and quotations. The host supplies the judgment and must tell the learner who reviewed it. Bare `render` remains available for existing courses and unreviewed experiments. This review addresses the script. Check the resulting pictures and audio separately.
+
+## Calibrate a reviewer
+
+Select the reviewer in Studio settings. It can be the teacher in a fresh context or a different provider and model. With permission to use the model, run the settings check or use a new output path and a supported model ID.
+
+```sh
+node bin/explain-it.mjs calibrate .local/check.json --provider codex --model MODEL_ID
+```
+
+Eight transcript examples test missing reasoning, prerequisites for two audiences, whether the demonstration answers the question asked, and whether an explanation uses the same reference point as the preceding lesson. Two pictured readings test whether the same reviewer catches a mismatch without reporting one on the matching dial. A separate call sees just the reviewer’s notes, classifies each diagnosis, and quotes the words that support it. Flagging an unrelated issue fails the probe. Inspect those quotes, since the same model makes this judgment. A run uses up to 17 text requests and, with vision enabled, one image request. Validation retries may increase usage. The CLI exits with status 2 for a failed check. Use `--no-images` for text-only models. A skipped picture check gives no evidence about vision.
+
+Look at the missed cases and false alarms. Try a different reviewer if needed. Results are saved locally by resolved model, provider, vision setting and protocol. A compatible endpoint also contributes to the cache key. Pin a Codex model ID to retain its result. The checks use small synthetic inputs. They do not establish factual accuracy, guarantee quality, or silently substitute another model. On connected writes, `--review-provider NAME --review-model ID` chooses the independent reviewer. `--review-text-only` disables images for it.
+
 ## Inspect a film as a skeptical learner
 
-The built-in `screen` pass can review a timed transcript and selected frames with a vision-enabled teacher. It cannot hear a clipped consonant or see every frame. Use [the editing workflow](agent-tools.md) with a learner or a separate agent. Give the reviewer the starting knowledge and the finished clip. Withhold the intended explanation until they have said what they think happened.
+Check the last frame of a pause as carefully as the middle of a sentence. An early version of the renderer let the next cue start during a prediction pause. A scanner example showed the answer, 9%, then returned to the unanswered question. A cue now owns its entire pause. The local progress `p` reaches 1 while the story clock `t` stays inside the current range until the next cue begins.
+
+The renderer checks the timed caption text against the authored lines. Markdown transcripts include section headings, timestamps and spoken lines. Exercises and teaching notes stay separate. A matching transcript can still accompany a wrong diagram, a rushed leap or a mispronounced word.
+
+To inspect a saved lesson with your own agent, run this inside the checkout after starting the studio. Pick a new folder each time.
+
+```sh
+node bin/explain-it.mjs screen gears .local/gears-check --lesson gears --packet
+```
+
+Give the fresh reader just `1-listener.txt`. Ask them to attempt `1b-practice.txt` without the key and cite where they learned the method. After their teach-back and answer, open `2-evidence.json` with the cue panels. Six stills per cue include the start, intermediate states and final hold. The samples come from the actual MP4. Use the word timing when available. Spot-check the motion between samples at normal speed. A local [Whisper pass](speech.md#check-the-finished-recording) can supply independent evidence from the soundtrack.
+
+With an approved model, use `screen ID report.json --lesson LESSON --provider codex` or opt into review when rendering. A vision review uses three text requests and one image request per group of up to six cues, before retries. Enabling local speech recognition adds a separate text request per screened lesson. Each group sees the end of the previous one. A text-only reviewer sees no stills. Review can run on every changed lesson with `render course.json --screen --provider codex`. Additional calls may cost money. If the reviewer fails or you cancel before publishing, the active edition stays in place. A finished film with unresolved suggestions is marked **Needs review**. Open the review in the player to inspect and revise it.
 
 - At what second did the argument first require a fact the learner didn't have?
 - Pause before the reveal. What will change? What stays fixed? If the diagram is doing work, the answer should be more precise after seeing it.

@@ -17,6 +17,19 @@ I know calculus. Start with a picture, then show me the proof.
 
 **For agents** · [Start here → SKILL.md](SKILL.md). If the learner sent the repo to get started, open the local studio, return a working video link and ask what they want to learn. You can write the course yourself. No API key or separate account is required.
 
+## Generate a whole course
+
+If you already have a signed-in coding CLI, start with a [short learner brief](examples/brief.json). Run the following from the checkout with Node 22.14 or newer and FFmpeg installed.
+
+```sh
+node bin/explain-it.mjs setup --install --json
+node bin/explain-it.mjs teach examples/brief.json my-course --provider claude
+```
+
+Use `--provider codex` for a ChatGPT login. The run uses the selected model many times and counts against its allowance. Narration is local by default. The command never buys images or footage.
+
+Open `my-course/index.html` for the playlist. Each film comes with captions, a transcript and a practice problem. Open `my-course/review.html` to jump to disputed moments and see what a fresh listener could explain. Agents can read the same run’s status and limitations in `manifest.json`. The [unattended workflow](docs/teaching.md#generate-and-check-a-course) explains how the harness tests a new case, repairs a cut and decides which version to keep.
+
 ## Try asking “Where did the four cents come from?”
 
 In lesson two, a gold line drops by four cents. Pause there and ask why. The tutor sees the diagram and the exact line you heard. Ask it to put the arithmetic into the lesson. The new shot splits 400 cents into 100 equal groups, then returns to the proof. The original cut stays available.
@@ -45,6 +58,18 @@ Playback needs no provider keys, FFmpeg or model downloads. For **new video rend
 4. **Keep a copy.** Download MP4, captions, transcript or a course ZIP. The ZIP with separate voice tracks keeps the original readings editable on another machine. Use **Import course** to open it without synthesizing anything.
 
 A model connection is optional. With no teacher connected, use the prompt and reply workflow with your own agent. A local voice can read the result. A prompt for new material **does** need an author.
+
+## Will the lesson make sense?
+
+Before writing, decide what the learner should be able to explain. Your own agent can [review a draft without a key](docs/teaching.md#review-with-your-own-agent) and require evidence for each step before rendering. In reviewed mode, a fresh listener gets the words and the learner’s background without the answer key. A judge compares that account with the goal. If the crucial step is missing, the writer has to revise it and try again.
+
+After rendering, you can [screen the actual film](docs/teaching.md#inspect-a-film-as-a-skeptical-learner). The reviewer attempts the practice problem without the solution and checks the pictures against the timed narration. A finding links back to the relevant part of the movie. A local [audio check](docs/speech.md#check-the-finished-recording) can help distinguish a missing word from a misleading picture. To inspect the bundled gears example with your own agent, run this after starting the studio.
+
+```sh
+node bin/explain-it.mjs screen gears .local/gears-check --lesson gears --packet
+```
+
+Give the agent the listener file first, then the practice question, then the evidence and stills. This path makes no model calls. Connected reviewers are optional. You can [check a reviewer’s strengths and mistakes](docs/teaching.md#calibrate-a-reviewer) in settings.
 
 ## Let the director choose
 
