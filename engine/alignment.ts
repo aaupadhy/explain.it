@@ -104,6 +104,8 @@ export function alignTranscript(
   const ends = new Int32Array(tokens.length)
   const matched = new Set<number>()
   for (let f = frames - 1; f >= 0; f--) {
+    const start = column(f)
+    if ((start > 0 && k === start) || (start + stride < states && k === start + stride - 1)) return
     if (k % 2) {
       const i = k >> 1
       starts[i] = f
@@ -189,6 +191,15 @@ async function load() {
   }
 }
 let network: ReturnType<typeof load> | undefined
+function getNetwork() {
+  if (!network) {
+    network = load().catch((error) => {
+      network = undefined
+      throw error
+    })
+  }
+  return network
+}
 export async function recordingWords(
   file: string,
   duration: number,
@@ -199,27 +210,26 @@ export async function recordingWords(
     throw new Error(
       'A recording should run from 0.2 seconds to 13 minutes. Split longer recordings by section.',
     )
-  const recognize = await (network ??= load())
+  const recognize = await getNetwork()
   return recognize(file, duration, script, signal)
 }
-let unavailable = false
 export async function localTiming(dir: string, samples: number, text: string, signal?: AbortSignal) {
+  signal?.throwIfAborted()
   const duration = samples / rate
-  if (duration > 45 || duration < 0.2 || unavailable) return
+  if (duration > 45 || duration < 0.2 || process.env.EXPLAIN_ALIGNMENT === 'off') return
   try {
     const timing = await cached(join(dir, alignmentVersion), async () => {
       signal?.throwIfAborted()
-      const recognize = await (network ??= load())
+      const recognize = await getNetwork()
       signal?.throwIfAborted()
       return { words: await recognize(join(dir, 'sound.pcm'), duration, text, signal) }
     })
     return timing.words
-  } catch (error) {
+  } catch (cause) {
     signal?.throwIfAborted()
-    unavailable = true
-    console.warn(
-      'Local word timing is unavailable. Using measured cue duration.',
-      error instanceof Error ? error.message.slice(0, 170) : '',
+    throw new Error(
+      'Could not align words to the recording. Retry with the timing model available or set EXPLAIN_ALIGNMENT=off for approximate timing.',
+      { cause },
     )
   }
 }

@@ -54,7 +54,7 @@ const engineVersion = (sections: Section[], voice: Voice) => {
     (voice.provider === 'elevenlabs' ? '-passage-1' : '') +
     (usesAlignment(voice) ? '-' + alignmentVersion : '') +
     (timed ? '-timed-plates-2' : '') +
-    (beats.some((b) => b.visual.kind === 'motion') ? '-motion-1' : '') +
+    (beats.some((b) => b.visual.kind === 'motion') ? '-motion-2' : '') +
     (beats.some((b) => wantsManim(b.visual)) ? '-' + manimVersion : '') +
     (beats.some(
       (b) => b.visual.kind === 'levelSet' || /[\u2070-\u209f]/u.test(JSON.stringify(b.visual)),

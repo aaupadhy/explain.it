@@ -120,7 +120,7 @@ export async function useRecording(beats: Beat[], file: string, label: string, s
   const lines = beats.map((b) => b.say)
   const text = lines.join('\n')
   const raw = await readFile(file)
-  const key = digest('read-1', alignmentVersion, text, raw)
+  const key = digest('read-2', alignmentVersion, text, raw)
   const take = await cached(join(dataRoot(), 'recording-index', key), async () => {
     const work = await mkdtemp(join(tmpdir(), 'explain-voice-'))
     try {

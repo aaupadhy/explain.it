@@ -272,9 +272,17 @@ export async function animatedStage(
     JSON.stringify(timing(say, seconds, input.words)) +
     ';\n'
   const code = '\n;(function(){\n' + program.source + '\n})();\nJSON.stringify(commands)'
+  // A cue owns its first story instant, never the first instant of the
+  // next cue. This also holds for a long silent tail. Keep p exactly 1 so
+  // local animation can settle; limit only the shared story clock.
+  const [from, to] = range
+  const towardStart = Math.sign(from - to)
+  const end = to + towardStart * Math.max(Number.MIN_VALUE, Math.abs(to) * Number.EPSILON)
+  const limit = from < to ? Math.max(from, end) : Math.min(from, end)
   const primitives = (now: number) => {
-    const p = clamp(now / seconds),
-      t = mix(range[0], range[1], p)
+    const p = clamp(now / seconds)
+    const instant = mix(from, to, p)
+    const t = from < to ? Math.min(instant, limit) : Math.max(instant, limit)
     let value: unknown
     // QuickJS polls from the interpreter loop. Bound work separately from
     // wall time so a preempted, otherwise cheap frame can still finish.
