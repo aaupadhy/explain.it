@@ -5,6 +5,8 @@ dist/
 !.env.example
 .explain/
 .local/
+learner-memory.json
+learner-memory.json.*
 coverage/
 *.tsbuildinfo
 .DS_Store

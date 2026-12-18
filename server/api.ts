@@ -9,7 +9,6 @@ import {
   Advice,
   AnchorSchema,
   AssetId,
-  Brief,
   Course,
   Engine,
   ModelSchema,
@@ -21,6 +20,8 @@ import {
   describeError,
 } from '../shared/schema.ts'
 import type { Edition } from '../shared/contracts.ts'
+import { BriefInput } from '../shared/memory.ts'
+import { readMemory, writeMemory, personalBrief } from './memory.ts'
 import { movieRoot } from '../engine/render.ts'
 import { ready } from '../engine/ffmpeg.ts'
 import { importAsset, assetFile, getAsset, maxBytes } from '../engine/assets.ts'
@@ -68,13 +69,17 @@ import { estimate, produce } from './produce.ts'
 import { changeKey, keyStatus, refreshCredentials } from './credentials.ts'
 import { DraftTarget } from './drafts.ts'
 
+const learnerInput = { brief: BriefInput, useMemory: z.boolean().optional() }
 const production = z.strictObject({
-  brief: Brief,
+  ...learnerInput,
   voice: VoiceSchema,
   palette: Palette,
   sources: z.array(Reference).max(20).default([]),
   engine: Engine.default('auto'),
 })
+async function resolveSettings({ brief, useMemory, ...options }: z.infer<typeof production>) {
+  return { ...options, brief: await personalBrief(brief, useMemory) }
+}
 const version = z.string().uuid()
 const author = z.strictObject({
   model: ModelSchema.optional(),
@@ -152,6 +157,12 @@ export function api() {
       throw new Error('Use an explain.it course ZIP up to 2 GiB.')
     const id = await importCourse(req, requestSignal(res))
     res.status(201).json({ id })
+  })
+  app.get('/api/memory', async (_req, res) => {
+    res.json(await readMemory())
+  })
+  app.post('/api/memory', async (req, res) => {
+    res.json(await writeMemory(req.body))
   })
   app.post('/api/credentials', async (req, res) => {
     await changeKey(req.body)
@@ -234,13 +245,24 @@ export function api() {
     res.json(await preview(req.body, requestSignal(res)))
   })
   app.post('/api/plan', async (req, res) => {
-    const { brief, model } = z.strictObject({ brief: Brief, model: ModelSchema }).parse(req.body)
-    res.json(await plan(brief, { model, signal: requestSignal(res) }))
+    const { brief, model, useMemory } = z
+      .strictObject({ ...learnerInput, model: ModelSchema })
+      .parse(req.body)
+    res.json(await plan(await personalBrief(brief, useMemory), { model, signal: requestSignal(res) }))
   })
   app.post('/api/write', async (req, res) => {
-    const { settings, outline, model, reviewer, review, direct, choices } = z
+    const {
+      settings: input,
+      outline,
+      model,
+      reviewer,
+      review,
+      direct,
+      choices,
+    } = z
       .strictObject({ settings: production, outline: Outline, model: ModelSchema, ...directing })
       .parse(req.body)
+    const settings = await resolveSettings(input)
     res.status(202).json(
       await startJob('Writing the course', async (signal, report) => {
         return productionRun(
@@ -262,7 +284,12 @@ export function api() {
     )
   })
   app.post('/api/handoff', async (req, res) => {
-    const { settings, stage, raw, plan } = z
+    const {
+      settings: input,
+      stage,
+      raw,
+      plan,
+    } = z
       .strictObject({
         settings: production,
         stage: z.enum(['plan', 'course']).optional(),
@@ -270,6 +297,7 @@ export function api() {
         plan: z.unknown().optional(),
       })
       .parse(req.body)
+    const settings = await resolveSettings(input)
     if (stage === 'plan') {
       if (!raw) return res.json({ prompt: lessonPlanPrompt(settings) })
       const prepared = prepareLessonPlan(settings, raw)

@@ -56,6 +56,13 @@ export async function onboarding(provider?: ConnectionId) {
       animation: 'native',
       firstUse: 'Local speech and alignment models may download on first use.',
     },
+    learningMemory: {
+      policy:
+        'Saved learning preferences fill omitted brief fields and can appear in prompts and course exports. Only save preferences the learner has approved. Never store questions, source material or secrets as defaults.',
+      inspect: cli + ' memory show',
+      skip: 'Use --no-memory on each brief-based command, or useMemory: false with MCP.',
+      manage: 'Studio settings → Learning memory',
+    },
     teachers: models.filter((m) => m.available).map((m) => m.provider),
     narration: tools.voices.filter((t) => t.available).map((v) => v.provider),
     media: tools.routes.filter((r) => r.available).map((r) => r.id),
@@ -147,12 +154,23 @@ export async function setup(options: {
   const client = selected as keyof typeof clients
   const report = await onboarding(options.connect as ConnectionId | undefined)
   const installed = options.project ? await installSkills(options.project, client) : []
+  // Pin the same library and studio for MCP clients launched outside this shell.
+  const env = {
+    ...(process.env.EXPLAIN_HOME && { EXPLAIN_HOME: resolve(process.env.EXPLAIN_HOME) }),
+    ...(process.env.EXPLAIN_PORT && { EXPLAIN_PORT: String(studioAddress().port) }),
+  }
   const agent = {
     skill: join(root, 'skills', 'explain-it', 'SKILL.md'),
     client,
     installed,
     install: [...runtime, 'setup', '--client', client, '--project', '<project-directory>'],
-    mcpServers: { 'explain-it': { command: runtime[0], args: [launcher, 'mcp'] } },
+    mcpServers: {
+      'explain-it': {
+        command: runtime[0],
+        args: [launcher, 'mcp'],
+        ...(Object.keys(env).length && { env }),
+      },
+    },
   }
   if (options.json) {
     console.log(JSON.stringify({ ...report, agent }, null, 2))

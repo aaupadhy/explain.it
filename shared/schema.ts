@@ -396,6 +396,7 @@ export const Advice = z.strictObject({
     .max(5),
   takeaway: text(480),
   change: text(500),
+  preference: text(220).optional(),
 })
 export const AnchorSchema = z.strictObject({
   lesson: code,

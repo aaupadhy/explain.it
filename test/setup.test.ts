@@ -58,6 +58,10 @@ test('an external agent installs the skills, checks a private link, and builds i
     assert.equal(first.connections[0].connect, 'http://127.0.0.1:5317/#/connect/elevenlabs')
     assert.equal(first.connections[0].key, 'empty')
     assert.deepEqual(first.agent.mcpServers['explain-it'].args, [launch, 'mcp'])
+    assert.deepEqual(first.agent.mcpServers['explain-it'].env, {
+      EXPLAIN_HOME: env.EXPLAIN_HOME,
+      EXPLAIN_PORT: env.EXPLAIN_PORT,
+    })
     const skills = first.agent.installed as string[]
     assert.equal(skills.length, 2)
     assert.ok(skills.every((v) => v.startsWith(join(room, '.agents', 'skills'))))

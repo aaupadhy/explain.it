@@ -1,3 +1,5 @@
+import { BriefInput, LearnerMemory } from '../shared/memory.ts'
+import { readMemory, writeMemory, personalBrief } from './memory.ts'
 import { existsSync } from 'node:fs'
 import { onboarding } from './setup.ts'
 import { providers } from '../shared/connections.ts'
@@ -8,7 +10,6 @@ import { parseArgs } from 'node:util'
 import { readFile } from 'node:fs/promises'
 import { z } from 'zod'
 import {
-  Brief,
   Course,
   Visual,
   MotionScript,
@@ -149,8 +150,32 @@ server.registerTool(
       })
     }),
 )
+server.registerTool(
+  'read_learner_memory',
+  {
+    description:
+      'Read the local preferences the learner approved. Only inspect them when needed for the learner’s request.',
+    inputSchema: z.strictObject({}),
+  },
+  async () => safe(async () => result(await readMemory())),
+)
+server.registerTool(
+  'update_learner_memory',
+  {
+    description:
+      'Replace local learner defaults using the current version. Only save details the learner approved for future prompts, provider requests and course exports. Send empty defaults to forget them.',
+    inputSchema: LearnerMemory,
+  },
+  async (a) => safe(async () => result(await writeMemory(a))),
+)
 const learner = {
-  brief: Brief,
+  brief: BriefInput,
+  useMemory: z
+    .boolean()
+    .optional()
+    .describe(
+      'By default, saved learner preferences fill omitted fields in prompts and course exports. Set false to skip them for this course.',
+    ),
   sources: Course.shape.sources,
   palette: Palette.default('midnight'),
   engine: Engine.default('auto'),
@@ -159,12 +184,13 @@ server.registerTool(
   'lesson_plan',
   {
     description:
-      'Get planning instructions, then supply your JSON reply to validate the plan. No model calls.',
+      'Get planning instructions, then supply your JSON reply to validate the plan. Saved preferences fill omitted fields unless useMemory is false. No model calls.',
     inputSchema: z.strictObject({ ...learner, reply: z.string().min(1).max(1000000).optional() }),
   },
   async ({ reply, ...a }) =>
     safe(async () => {
-      const prod = { ...a, voice: defaultVoice }
+      const { useMemory, brief, ...rest } = a
+      const prod = { ...rest, brief: await personalBrief(brief, useMemory), voice: defaultVoice }
       return result(reply ? prepareLessonPlan(prod, reply) : { instructions: lessonPlanPrompt(prod) })
     }),
 )
@@ -194,7 +220,7 @@ server.registerTool(
   'course_prompt',
   {
     description:
-      'Get the course authoring contract for this learner. Use the current agent as the teacher. No model calls.',
+      'Get the course authoring contract. Saved preferences fill omitted fields unless useMemory is false. No model calls.',
     inputSchema: z.strictObject({
       ...learner,
       plan: z.union([lessonPlan, z.string().max(1000000)]).optional(),
@@ -202,7 +228,8 @@ server.registerTool(
   },
   async ({ plan, ...a }) =>
     safe(async () => {
-      const prod = { ...a, voice: defaultVoice }
+      const { useMemory, brief, ...rest } = a
+      const prod = { ...rest, brief: await personalBrief(brief, useMemory), voice: defaultVoice }
       return result({ instructions: plan ? plannedPrompt(prod, plan) : portablePrompt(prod) })
     }),
 )
@@ -210,7 +237,7 @@ server.registerTool(
   'assemble_course',
   {
     description:
-      'Validate a draft JSON string written from course_prompt, assign lesson IDs and save a renderable local draft.',
+      'Validate a script from course_prompt, assign lesson IDs and save a renderable local draft. Saved preferences enter the brief and exports unless overridden or useMemory is false.',
     inputSchema: z.strictObject({
       ...learner,
       plan: z.union([lessonPlan, z.string().max(1000000)]).optional(),
@@ -219,7 +246,8 @@ server.registerTool(
   },
   async ({ reply, plan, ...a }) =>
     safe(async () => {
-      const prod = { ...a, voice: defaultVoice }
+      const { useMemory, brief, ...rest } = a
+      const prod = { ...rest, brief: await personalBrief(brief, useMemory), voice: defaultVoice }
       const course = plan ? await plannedDraft(prod, plan, reply) : await portableDraft(prod, reply)
       return result(await keepDraft({ course }))
     }),

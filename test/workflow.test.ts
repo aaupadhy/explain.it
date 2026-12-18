@@ -180,6 +180,36 @@ test('API limits external writes, media traversal, secrets and unconfirmed credi
     400,
   )
 })
+test('a tutor suggestion stays with the question until the learner accepts it', async () => {
+  const coursePath = '/api/courses/two-knobs'
+  const { active } = await data<CourseView>(coursePath)
+  const cue = active.media.l1.cues[0]
+  const request = {
+    base: active.id,
+    anchor: { lesson: 'l1', section: cue.section, beat: cue.beat, seconds: cue.start },
+    question: 'Please always show an example before using symbols.',
+  }
+  const preference = 'Start each formula with a worked numerical example.'
+  const reply = await data<Question>(coursePath + '/ask', {
+    ...request,
+    manual: JSON.stringify({ ...advice, preference }),
+  })
+  assert.equal(reply.answer.preference, preference)
+  assert.deepEqual(await data('/api/memory'), { version: null, defaults: {} })
+  const followUp = await data<{ prompt: string }>(coursePath + '/ask', {
+    ...request,
+    question: 'How does that work?',
+    promptOnly: true,
+  })
+  assert.ok(followUp.prompt.includes(request.question))
+  assert.ok(!followUp.prompt.includes(preference))
+  const handoff = await data<{ prompt: string }>('/api/handoff', {
+    stage: 'plan',
+    settings: { brief: { topic: 'Shadows' }, voice: active.course.voice, palette: 'midnight' },
+  })
+  assert.ok(!handoff.prompt.includes(request.question))
+  assert.ok(!handoff.prompt.includes(preference))
+})
 test('ask at a rounded timestamp, add a clip, publish only one movie, reject stale work and restore', async () => {
   const before = await data<CourseView>(path)
   const base = before.active.id

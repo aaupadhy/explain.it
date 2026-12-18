@@ -5,7 +5,9 @@ import { Readable } from 'node:stream'
 import { pipeline } from 'node:stream/promises'
 import { join } from 'node:path'
 import { z } from 'zod'
-import { Brief, Course, Palette, VoiceSchema, defaultVoice, describeError } from '../shared/schema.ts'
+import { BriefInput, LearnerDefaults } from '../shared/memory.ts'
+import { forgetMemory, readMemory, writeMemory, personalBrief } from './memory.ts'
+import { Course, Palette, VoiceSchema, defaultVoice, describeError } from '../shared/schema.ts'
 import { dataRoot, json, save } from '../engine/files.ts'
 import { contactSheets } from '../engine/contact.ts'
 import { movieRoot, record } from '../engine/render.ts'
@@ -96,6 +98,9 @@ const usage = [
   '  revise <course-id> [draft.json] --lesson id --at seconds --change "direction" [--scope beat|insert|section|lesson|remaining|course] [--provider name | --reply reply.json]',
   '  render <draft.json> --update <course-id> --base <revision-id> [--label "edit summary"]',
   '  export <course-id> <file.zip> [--with-audio]',
+  '  memory show | set <file.json> | forget | unset <field>',
+  '  Use --no-memory with lesson-plan, prompt, assemble, teach or write to ignore saved preferences.',
+  '  Otherwise omitted learner fields may be included in prompts, provider requests and exports.',
   '  schema',
 ].join('\n')
 async function main() {
@@ -117,6 +122,7 @@ async function main() {
       connect: { type: 'string' },
       json: { type: 'boolean' },
       help: { type: 'boolean' },
+      'no-memory': { type: 'boolean' },
       credit: { type: 'string' },
       quality: { type: 'string', default: 'hd' },
       direct: { type: 'boolean' },
@@ -142,6 +148,24 @@ async function main() {
   if (values.help || command === 'help') {
     console.log(usage)
     return
+  }
+  if (command === 'memory') {
+    if (file === 'show' && positionals.length === 2) {
+      console.log(JSON.stringify(await readMemory(), null, 2))
+      return
+    }
+    const report = ({ version, defaults }: Awaited<ReturnType<typeof readMemory>>) =>
+      console.log(JSON.stringify({ version, fields: Object.keys(defaults) }))
+    if (file === 'forget' && positionals.length === 2) return report(await forgetMemory())
+    if (positionals.length !== 3 || !out || (file !== 'set' && file !== 'unset'))
+      throw new Error('Use memory show, set <file.json>, forget, or unset <field>.')
+    const { version, defaults } = await readMemory()
+    if (file === 'set') Object.assign(defaults, LearnerDefaults.parse(await json(out)))
+    else {
+      if (!Object.hasOwn(LearnerDefaults.shape, out)) throw new Error('Unknown memory field.')
+      delete defaults[out as keyof LearnerDefaults]
+    }
+    return report(await writeMemory({ version, defaults }))
   }
   if (command === 'setup' || (command === 'doctor' && values.json)) return setup(values)
   const selectVoice = async (current = defaultVoice) => {
@@ -574,9 +598,10 @@ async function main() {
     command === 'prompt' ||
     ((command === 'write' || command === 'teach' || command === 'assemble') && out)
   ) {
-    const { sources, ...brief } = Brief.extend({ sources: Course.shape.sources }).parse(
+    const { sources, ...rawBrief } = BriefInput.extend({ sources: Course.shape.sources }).parse(
       await json(file),
     )
+    const brief = await personalBrief(rawBrief, !values['no-memory'])
     const prod = {
       brief,
       voice: await selectVoice(),
