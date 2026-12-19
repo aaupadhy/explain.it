@@ -7,6 +7,7 @@ export async function inspectMotion(
   section: Pick<Section, 'program' | 'beats'>,
   palette: Palette,
   signal?: AbortSignal,
+  observe?: (cue: number, progress: number, labels: string[]) => void,
 ) {
   const out: Finding[] = []
   for (const [i, beat] of section.beats.entries()) {
@@ -27,13 +28,15 @@ export async function inspectMotion(
     for (let tick = 1; tick <= 12; tick++) {
       signal?.throwIfAborted()
       const progress = tick / 12
+      if (observe && tick % 3 === 0) observe(i + 1, progress, stage.labels(progress * 10))
+      if (seen.size >= 5) continue
       for (const issue of stage.inspect(progress * 10)) {
         if (seen.has(issue.detail)) continue
         seen.add(issue.detail)
         out.push({ ...issue, cue: i + 1, progress: Number(progress.toFixed(3)) })
         if (seen.size >= 5) break
       }
-      if (seen.size >= 5) break
+      if (seen.size >= 5 && !observe) break
     }
   }
   return out

@@ -256,15 +256,18 @@ test('one film by default, with an editable shared construction, timed shots and
   assert.equal(Brief.parse({ topic: 'A question' }).lessonCount, 1)
   const { folder, run } = await environment(t)
   const program = {
-    source: "point(300+450*t,450,'gold');tex('length',800,160,54)",
+    source:
+      "point(300+450*t,450,'gold');tex('length',800,160,54);text(String(Math.round(t*100)),800,700)",
     formulas: { length: ['x(t)=t', 'gold'] },
   }
+  const visible: string[][] = []
   const { courseId } = await run(async (r) => {
     const data = JSON.parse(r.prompt.split('\n').at(-1)!)
     if (!data.lesson) return JSON.stringify(plan)
     if (data.lesson === 2) return complete(r)
     if (data.cues) {
       assert.deepEqual(data.sections[0].program, program)
+      for (const frame of data.sections[0].samples) visible.push(frame.labels)
       return JSON.stringify({ explanation: 'Two continuous positions.', edits: [], unresolved: [] })
     }
     return JSON.stringify({
@@ -284,6 +287,9 @@ test('one film by default, with an editable shared construction, timed shots and
   const course = (await readCourse(courseId)).active.course
   const section = course.lessons[0].sections[0]
   assert.deepEqual(section.program, program)
+  assert.equal(visible.length, 8)
+  assert.ok(visible[0].includes('25'))
+  assert.ok(visible[5].includes('150'))
   assert.deepEqual(
     section.beats.map((b) => b.visual),
     [
