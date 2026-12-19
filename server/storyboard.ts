@@ -27,6 +27,7 @@ export const Staging = z.strictObject({
 export function productionGuide(topic: z.infer<typeof Department>) {
   const overview = [
     'Choose a contiguous run of cues in one section. Inspect the surrounding frames first. The patch has lesson and section IDs, one-based first, and cues containing visual plus optional spatial. Replace pictures only. The original draft remains available.',
+    'For math, default to a minimal dark blackboard unless requested otherwise. Make the proof visible through a continuous construction with stable object identity, axes, scale, color and topology across synchronized cues; show the assumptions, derivation and a discriminating edge case.',
     'Keep one stable object across a reasoning sequence. Demonstrate the hard step. Give the learner enough information to make a prediction and wait before revealing it. Track cause and effect with geometry. Use commissioned media for things that need real detail. Verify claims against sources and watch the result.',
     'Use read_storyboard (CLI storyboard) to select a section, then stage_visuals (CLI stage). A draft can be staged several times before rendering. Never paste keys, external URLs, base64, file paths or executable commands into a draft.',
   ].join('\n')

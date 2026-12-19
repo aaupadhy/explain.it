@@ -349,6 +349,11 @@ export async function saveQuestion(id: string, question: Omit<Question, 'id' | '
 const examples = fileURLToPath(new URL('../examples/', import.meta.url))
 export const samplePath = join(examples, 'convex-optimization.json')
 export const showcase = [
+  {
+    id: 'optimizer',
+    source: join(examples, 'optimizer.json'),
+    preview: join(examples, 'preview', 'optimizer'),
+  },
   { id: 'convex-optimization', source: samplePath, preview: join(examples, 'preview') },
   {
     id: 'redwood',

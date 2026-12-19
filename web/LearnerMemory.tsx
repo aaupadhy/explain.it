@@ -135,7 +135,7 @@ function Editor(props: EditorProps) {
               <div className="pair">
                 {(['lessonCount', 'minutes'] as const).map((key) => (
                   <label key={key}>
-                    {key === 'lessonCount' ? 'Lessons' : 'Minutes per lesson'}
+                    {key === 'lessonCount' ? 'Videos' : 'Minutes per video'}
                     <input
                       type="number"
                       min={1}

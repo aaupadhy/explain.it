@@ -69,10 +69,10 @@ test(
     assert.equal(report.reused, false)
     assert.equal(report.canRender, false)
     assert.equal(report.studio.library, url + '#/library')
-    assert.equal(report.studio.example, url + '#/watch/convex-optimization/proof?t=150')
+    assert.equal(report.studio.example, url + '#/watch/optimizer/l1')
     assert.equal((await fetch(report.studio.library)).status, 200)
-    const proof = await (await fetch(url + 'api/courses/convex-optimization')).json()
-    const movie = proof.active.media.proof
+    const example = await (await fetch(url + 'api/courses/optimizer')).json()
+    const movie = example.active.media.l1
     const first = await fetch(url + 'media/' + movie.id + '/video.mp4', {
       headers: { Range: 'bytes=0-127' },
     })

@@ -49,16 +49,7 @@ type TeachingPlan = {
   }[]
 }
 
-const initial: Brief = {
-  topic: '',
-  background: '',
-  goal: '',
-  preferences: '',
-  notes: '',
-  rigor: 'balanced',
-  lessonCount: 4,
-  minutes: 3,
-}
+const initial: Brief = { ...Brief.omit({ topic: true }).parse({}), topic: '' }
 function Syllabus({ outline, change }: { outline: Outline; change: (o: Outline) => void }) {
   const t = outline.teaching
   const lesson = (i: number, values: Partial<Outline['lessons'][number]>) =>
@@ -72,7 +63,7 @@ function Syllabus({ outline, change }: { outline: Outline; change: (o: Outline) 
   return (
     <div className="stack syllabus">
       <label>
-        Course title
+        Title
         <input
           maxLength={96}
           value={outline.title}
@@ -80,7 +71,7 @@ function Syllabus({ outline, change }: { outline: Outline; change: (o: Outline) 
         />
       </label>
       <label>
-        What you’ll learn
+        The question and the payoff
         <textarea
           maxLength={480}
           rows={2}
@@ -92,7 +83,7 @@ function Syllabus({ outline, change }: { outline: Outline; change: (o: Outline) 
         <section className="teaching stack compact">
           <h3>
             <BookOpen />
-            How I’ll teach this
+            Where to start
           </h3>
           <p>
             <strong>Assumes </strong>
@@ -154,7 +145,7 @@ function Syllabus({ outline, change }: { outline: Outline; change: (o: Outline) 
         </section>
       )}
       <label>
-        Thread across lessons
+        Running example and notation
         <textarea
           rows={3}
           maxLength={900}
@@ -162,7 +153,7 @@ function Syllabus({ outline, change }: { outline: Outline; change: (o: Outline) 
           onChange={(e) => change({ ...outline, thread: e.target.value })}
         />
       </label>
-      <h2>Lesson plan</h2>
+      <h2>Video outline</h2>
       {outline.lessons.map((l, i) => (
         <div className="outline-row" key={i}>
           <div className="outline-index">{String(i + 1).padStart(2, '0')}</div>
@@ -170,7 +161,7 @@ function Syllabus({ outline, change }: { outline: Outline; change: (o: Outline) 
             <input
               aria-label={'Lesson ' + (i + 1) + ' title'}
               value={l.title}
-              placeholder="Lesson title"
+              placeholder="Video title"
               maxLength={76}
               onChange={(e) => lesson(i, { title: e.target.value })}
             />
@@ -179,7 +170,7 @@ function Syllabus({ outline, change }: { outline: Outline; change: (o: Outline) 
               maxLength={360}
               aria-label={'Lesson ' + (i + 1) + ' outcome'}
               value={l.objective}
-              placeholder="What should you be able to do?"
+              placeholder="What should the animation explain?"
               onChange={(e) => lesson(i, { objective: e.target.value })}
             />
           </div>
@@ -231,7 +222,7 @@ export function Create() {
     const draft = read<Partial<Brief>>('brief', {})
     // Previous versions persisted every field even on an untouched, empty form.
     const untouched = (Object.keys(initial) as (keyof Brief)[]).every(
-      (key) => draft[key] === initial[key],
+      (key) => draft[key] === initial[key] || (key === 'lessonCount' && draft[key] === 4),
     )
     return untouched ? {} : draft
   })
@@ -415,20 +406,21 @@ export function Create() {
       </div>
       <header className="create-head">
         <div className="eyebrow">
-          <span className="signal" /> {outline ? 'Course plan' : manual ? 'Chat handoff' : 'New course'}
+          <span className="signal" />{' '}
+          {outline ? 'Outline' : manual ? 'Chat handoff' : 'New explanation'}
         </div>
         <h1>
           {job
-            ? 'Writing your lessons'
+            ? 'Writing the script'
             : outline
-              ? 'Shape your syllabus'
+              ? 'Shape the explanation'
               : manual
-                ? 'Bring your own teacher'
-                : 'What do you want to learn?'}
+                ? 'Work with your agent'
+                : 'What are you curious about?'}
         </h1>
         {outline && !job && (
           <p>
-            Check the starting point and adjust any lesson.{' '}
+            Check the starting point and adjust the argument.{' '}
             {settings.direct
               ? 'The director will propose shots for your approval.'
               : 'You’ll get a script with built-in visuals.'}
@@ -443,10 +435,10 @@ export function Create() {
             <>
               {teachingPlan ? (
                 <div className="stack compact">
-                  <h2>Teaching plan</h2>
+                  <h2>Explanation plan</h2>
                   <p>
-                    Check how each lesson moves from your starting point to a new application. The next
-                    prompt uses this plan to write the course.
+                    Check the assumptions and the reasoning. Your agent will use this plan to write the
+                    script.
                   </p>
                   {teachingPlan.lessons.map((lesson, i) => (
                     <section className="box stack compact" key={i}>
@@ -476,13 +468,10 @@ export function Create() {
                       )}
                     </section>
                   ))}
-                  <h2>Write the course</h2>
+                  <h2>Write the script</h2>
                 </div>
               ) : (
-                <p>
-                  First, create a teaching plan so you can check the reasoning before the lessons are
-                  written.
-                </p>
+                <p>First, ask your agent to plan the argument so you can check it before writing.</p>
               )}
               <Handoff
                 key={teachingPlan ? 'course' : 'plan'}
@@ -499,7 +488,7 @@ export function Create() {
                 <span>Topic or question</span>
                 <textarea
                   className="topic"
-                  placeholder="How does convex optimization actually work?"
+                  placeholder="My optimizer stopped with a nonzero gradient. Is it done?"
                   rows={2}
                   value={brief.topic}
                   maxLength={600}
@@ -525,7 +514,7 @@ export function Create() {
               <ErrorLine error={memoryError} />
               <Level background={brief.background} rigor={brief.rigor} update={change} />
               <label>
-                What should you be able to do afterwards?
+                What would you like to understand in depth?
                 <textarea
                   rows={2}
                   value={brief.goal}
@@ -536,7 +525,7 @@ export function Create() {
               </label>
               <div className="pair">
                 <label>
-                  Lessons
+                  Number of videos
                   <div className="range-box">
                     <input
                       type="range"
@@ -549,7 +538,7 @@ export function Create() {
                   </div>
                 </label>
                 <label>
-                  Minutes per lesson
+                  Minutes per video
                   <div className="range-box">
                     <input
                       type="range"
@@ -687,7 +676,7 @@ export function Create() {
                 <TeacherChoice />
                 {working ? (
                   <>
-                    <Busy>Designing the course…</Busy>
+                    <Busy>Planning the explanation…</Busy>
                     <button className="text-button" onClick={() => controller.current?.abort()}>
                       Cancel
                     </button>
@@ -698,7 +687,7 @@ export function Create() {
                     onClick={() => (outline ? void write() : void plan())}
                     disabled={!brief.topic.trim() || (!memory && !memoryError)}
                   >
-                    {outline ? 'Write lessons' : settings.model ? 'Plan course' : 'Get prompt'}
+                    {outline ? 'Write script' : settings.model ? 'Plan explanation' : 'Get prompt'}
                     <ArrowRight />
                   </button>
                 )}
@@ -706,7 +695,7 @@ export function Create() {
               <p className="fine">
                 {settings.model
                   ? 'Your selected teacher receives this brief. Planning and writing use your provider’s allowance.'
-                  : 'Use any chat subscription. First check a teaching plan, then use it to write the course.'}{' '}
+                  : 'Send the prompt to your agent, then check its plan before it writes the script.'}{' '}
                 You’ll review the script before rendering.
               </p>
             </div>

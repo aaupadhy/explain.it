@@ -1,9 +1,9 @@
 {
-  "topic": "Convex optimization",
-  "background": "I can differentiate polynomials and multiply matrices. Optimization proofs are new to me.",
-  "goal": "Fit a constrained model and prove whether I found the best solution.",
+  "topic": "Convex optimization. Can I prove my optimizer is done even when the gradient is nonzero?",
+  "background": "I work with numerical code. I know gradients, dot products and one-variable calculus.",
+  "goal": "Turn one gradient evaluation and a linear minimization into a bound on the remaining error. Derive it and show exactly where convexity matters.",
   "rigor": "technical",
-  "preferences": "Start with a picture, then give the actual proof. Use error on a tiny regression problem throughout.",
-  "lessonCount": 4,
-  "minutes": 3
+  "preferences": "Start from a two-dimensional resource allocation. Keep a single diagram alive on a dark field. Show the geometry before introducing notation. Include an explicit counterexample.",
+  "lessonCount": 1,
+  "minutes": 6
 }

@@ -1,0 +1,741 @@
+{
+  "format": 1,
+  "title": "Convex optimization · When can your optimizer stop?",
+  "summary": "A geometric proof of the Frank–Wolfe gap and an exact line search on a two-job power budget.",
+  "thread": "A four-unit power allocation, a target outside the triangle, and a tangent price that gives every rival the benefit of the doubt.",
+  "brief": {
+    "topic": "Convex optimization. Can I prove my optimizer is done even when the gradient is nonzero?",
+    "background": "I work with numerical code. I know gradients, dot products and one-variable calculus.",
+    "goal": "Turn one gradient evaluation and a linear minimization into a bound on the remaining error. Derive it and show exactly where convexity matters.",
+    "preferences": "Start from a two-dimensional resource allocation. Keep a single diagram alive on a dark field. Show the geometry before introducing notation. Include an explicit counterexample.",
+    "notes": "Use the Frank–Wolfe gap in Jaggi §2, equations (2) and (3). Example: project demand (4,3) onto nonnegative allocations summing to at most 4. Use half squared distance. At (2,2) the linear oracle points to (4,0), the quarter step is optimal. Distinguish error in objective from distance.",
+    "rigor": "technical",
+    "lessonCount": 1,
+    "minutes": 6
+  },
+  "voice": {
+    "provider": "kokoro",
+    "id": "af_heart",
+    "speed": 1
+  },
+  "palette": "midnight",
+  "sources": [
+    {
+      "label": "Martin Jaggi, Revisiting Frank-Wolfe (2013), section 2",
+      "url": "https://proceedings.mlr.press/v28/jaggi13.pdf"
+    }
+  ],
+  "lessons": [
+    {
+      "title": "When can your optimizer stop?",
+      "objective": "Bound remaining objective error with a linear minimization and explain why the certificate works, including at a boundary.",
+      "id": "l1",
+      "sections": [
+        {
+          "title": "A downhill arrow at the answer",
+          "program": {
+            "source": "const i=Math.floor(t), u=(a,b)=>win(a,b,p)\nconst on=(w,a=.25,d=.12)=>{const q=words.includes(w)?at(w):a;return u(Math.max(0,q-.035),Math.min(.998,q+d))}\nconst title=(s,x=1180,y=188,z=53,k='ink',a=1)=>text(s,x,y,z,k,a,'center','serif')\nconst X=x=>160+134*x,Y=y=>693-134*y,P=(x,y)=>[X(x),Y(y)],R=1170\nconst G='gold',M='mint',B='blue',W='ink',S='soft',C='coral',V='violet'\nconst a=[2,2],b=[4,0],opt=[2.5,1.5],want=[4,3]\nconst tag=(v,k,r=11,o=1)=>point(...P(...v),k,r,o)\nfunction segment(v,w,k,th=4,o=1,d=0){line(...P(...v),...P(...w),k,th,o,d)}\nfunction base(o=1,f=1){\n for(let j=0;j<=8;j++){\n  const h=j/2\n  segment([h,0],[h,4.22],S,1.4,(j%2?.1:.19)*o)\n  segment([0,h],[4.4,h],S,1.4,(j%2?.1:.19)*o)\n  if(!(j%2)){text(h,X(h),Y(0)+37,30,S,o);if(j)text(h,X(0)-35,Y(h),30,S,o)}\n }\n arrow(X(0)-5,Y(0),X(4.58),Y(0),S,3,o)\n arrow(X(0),Y(0)+5,X(0),Y(4.4),S,3,o)\n title('Job 1',X(2),Y(0)+90,35,W,o)\n title('Job 2',X(0),Y(4.4)-40,35,W,o)\n area([P(0,0),P(0,4),P(4,0)],B,.17*f*o)\n segment([0,4],[4,0],B,5,o*f)\n}\nfunction target(o=1){\n tag(want,W,10,o)\n text('(4, 3)',X(4),Y(3)-49,35,W,o)\n}\nfunction contour(v,o=1){\n const r=Math.hypot(4-v[0],3-v[1])\n const lo=Math.PI-Math.asin(Math.min(1,1.13/r)), hi=Math.PI+Math.acos(-Math.min(1,.54/r))\n path(sample(h=>P(4+r*Math.cos(h),3+r*Math.sin(h)),lo,hi),M,3,.72*o)\n}\nfunction descent(v,o=1,f=.78){\n arrow(...P(...v),...P(mix(v[0],4,f),mix(v[1],3,f)),G,7,o)\n}\nfunction price(q,o=1){\n const low=Math.max(0,(q-4.2)/2),high=Math.min(4.46,q/2)\n segment([low,q-2*low],[high,q-2*high],G,4,o)\n}\nconst h=x=>2.5-2*x+4*x*x, A=x=>161+596*x, H=y=>700-y*115\nfunction plot(stop=1,opacity=1){\n for(let j=0;j<=4;j++){\n  line(A(0),H(j),A(1.09),H(j),S,j?1.4:3,(j?.23:1)*opacity)\n  text(j,A(0)-35,H(j),30,S,opacity)\n }\n arrow(A(0),H(0),A(0),H(5.04),S,3,opacity)\n title('Loss',A(0),84,39,W,opacity)\n for(let j=0;j<=4;j++){\n  line(A(j/4),H(0),A(j/4),H(0)+10,S,3,opacity)\n  text(['0','¼','½','¾','1'][j],A(j/4),H(0)+45,32,W,opacity)\n }\n title('Fraction of the trip',A(.5),808,36,S,opacity)\n path(sample(x=>[A(x),H(h(x))],0,stop),M,6,opacity)\n point(A(0),H(2.5),B,10,opacity)\n if(stop===1)point(A(1),H(4.5),V,10,opacity)\n}\nfunction sec(z,k=G,o=1,end=1){\n const m=-2+4*z\n line(A(0),H(2.5),A(end),H(2.5+m*end),k,4.5,o)\n}\nfunction cursor(s,o=1){\n line(A(s),H(0),A(s),H(h(s)),M,2,.6*o,8)\n point(A(s),H(h(s)),M,11,o)\n}\n\nif(i===0){\n base()\n for(let j=0;j<6;j++){const v=2.5-.23*j;contour([v,v-1],.13+.06*(5-j))}\n contour(opt,.94)\n tag(opt,M)\n descent(opt,on('arrow',.27),.85*win(.12,.42,p))\n title('Can we stop?',R,348,75)\n tex('gradient',R,488,63,on('still',.55))\n}else{\n base(1,i===1?0:i===2?u(.05,.29):1)\n if(i===1){\n  const r=on('four'),s=on('three',.5)\n  segment([4,0],[4,3],W,2,r,9)\n  segment([0,3],[4,3],W,2,s,9)\n  target(s)\n  title('Demand')\n  tex('demand',R,316,60,s)\n  const o=on('only')\n  title('Available power',R,503,46,B,o)\n  tex('budget',R,604,55,o)\n }else if(i===2){\n  target()\n  const v=[[.5,.6],[1,2],[3,1],[1.5,2.5]]\n  const q=Math.min(2.999,p*3),j=Math.floor(q)\n  tag(v[j].map((x,l)=>mix(x,v[j+1][l],smooth(q-j))),M)\n  title('Feasible allocations')\n  tex('positive',R,339,55,on('negative'))\n  tex('budget',R,484,59,on('diagonal'))\n  segment([0,4],[4,0],B,7,on('diagonal'))\n }else{\n  const v=i===3?[1+u(.12,.82),1+u(.12,.82)]:a\n  if(i===3)contour(v,u(.05,.3))\n  segment(v,want,M,4,.9,9)\n  target()\n  tag(v,M)\n  if(i===3){\n   title('How close?')\n   tex('cost',R,357,56,on('half'))\n   tex('loss',R,534,46,on('squared'))\n  }else{\n   const r=i>4?1:on('short'),s=i>4?1:on('one on')\n   segment(a,[4,2],B,4,r)\n   segment([4,2],want,B,4,s)\n   text('2',X(3),Y(2)+42,37,B,r)\n   text('1',X(4)+36,Y(2.5),37,B,s)\n   tex('pair',X(2)-100,Y(2)+50,44)\n   if(i===4){\n    title('An even split')\n    tex('loss',R,320,45)\n    tex('plug',R,463,51,on('Square'))\n    tex('half',R,607,58,on('My loss'))\n   }else{\n    title('How much better?',R,264,60)\n    tex('unknown',R,425,61,on('best'))\n    tex('meaning',R,565,42,on('ceiling'))\n   }\n  }\n }\n}",
+            "formulas": {
+              "meaning": [
+                "f^\\star=\\min_{y\\in D} f(y)",
+                "ink"
+              ],
+              "gradient": [
+                "\\nabla f\\ne 0",
+                "gold"
+              ],
+              "demand": [
+                "d=(4,3)",
+                "ink"
+              ],
+              "budget": [
+                "x_1+x_2\\le 4",
+                "blue"
+              ],
+              "positive": [
+                "D:\\quad x_1\\ge0,\\quad x_2\\ge0",
+                "blue"
+              ],
+              "cost": [
+                "f(x)=\\tfrac12\\|x-d\\|^2",
+                "mint"
+              ],
+              "loss": [
+                "\\tfrac12[(x_1-4)^2+(x_2-3)^2]",
+                "ink"
+              ],
+              "pair": [
+                "(2,2)",
+                "mint"
+              ],
+              "plug": [
+                "\\tfrac12(2^2+1^2)",
+                "ink"
+              ],
+              "half": [
+                "f(x)=2.5",
+                "mint"
+              ],
+              "unknown": [
+                "2.5-f^\\star\\le\\;?",
+                "ink"
+              ]
+            }
+          },
+          "beats": [
+            {
+              "say": "The solver says it's done. But look at that arrow. That's the direction of steepest descent, and it's still quite long. Would you trust the solver?",
+              "visual": {
+                "headline": "A solver with a downhill direction",
+                "kind": "motion",
+                "range": [
+                  0,
+                  1
+                ]
+              },
+              "hold": 1.6
+            },
+            {
+              "say": "Let me give you the actual problem. Two jobs want four and three units of power. That's the white dot. I only have four units to split between them.",
+              "visual": {
+                "headline": "Demand and capacity",
+                "kind": "motion",
+                "range": [
+                  1,
+                  2
+                ]
+              }
+            },
+            {
+              "say": "So I can pick any point in this blue triangle. I can't give a job negative power, and the diagonal is where I spend the entire budget.",
+              "visual": {
+                "headline": "Feasible allocations",
+                "kind": "motion",
+                "range": [
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "say": "I want to get as close as I can to the white dot. I'll charge half the squared distance. That half is just there to make the derivative cleaner.",
+              "visual": {
+                "headline": "Half the squared distance",
+                "kind": "motion",
+                "range": [
+                  3,
+                  4
+                ]
+              }
+            },
+            {
+              "say": "Imagine I stop at two units each. I'm short by two on the first job, and one on the second. Square those shortfalls, add them, and halve the result. My loss is two and a half.",
+              "visual": {
+                "headline": "The even split",
+                "kind": "motion",
+                "range": [
+                  4,
+                  5
+                ]
+              }
+            },
+            {
+              "say": "Here's the question I care about. Without knowing the best possible loss, can I put a ceiling on how much better any solution could be?",
+              "visual": {
+                "headline": "How much could we save?",
+                "kind": "motion",
+                "range": [
+                  5,
+                  6
+                ]
+              }
+            }
+          ],
+          "id": "s1"
+        },
+        {
+          "title": "What convexity buys you",
+          "program": {
+            "source": "const i=Math.floor(t), u=(a,b)=>win(a,b,p)\nconst on=(w,a=.25,d=.12)=>{const q=words.includes(w)?at(w):a;return u(Math.max(0,q-.035),Math.min(.998,q+d))}\nconst title=(s,x=1180,y=188,z=53,k='ink',a=1)=>text(s,x,y,z,k,a,'center','serif')\nconst X=x=>160+134*x,Y=y=>693-134*y,P=(x,y)=>[X(x),Y(y)],R=1170\nconst G='gold',M='mint',B='blue',W='ink',S='soft',C='coral',V='violet'\nconst a=[2,2],b=[4,0],opt=[2.5,1.5],want=[4,3]\nconst tag=(v,k,r=11,o=1)=>point(...P(...v),k,r,o)\nfunction segment(v,w,k,th=4,o=1,d=0){line(...P(...v),...P(...w),k,th,o,d)}\nfunction base(o=1,f=1){\n for(let j=0;j<=8;j++){\n  const h=j/2\n  segment([h,0],[h,4.22],S,1.4,(j%2?.1:.19)*o)\n  segment([0,h],[4.4,h],S,1.4,(j%2?.1:.19)*o)\n  if(!(j%2)){text(h,X(h),Y(0)+37,30,S,o);if(j)text(h,X(0)-35,Y(h),30,S,o)}\n }\n arrow(X(0)-5,Y(0),X(4.58),Y(0),S,3,o)\n arrow(X(0),Y(0)+5,X(0),Y(4.4),S,3,o)\n title('Job 1',X(2),Y(0)+90,35,W,o)\n title('Job 2',X(0),Y(4.4)-40,35,W,o)\n area([P(0,0),P(0,4),P(4,0)],B,.17*f*o)\n segment([0,4],[4,0],B,5,o*f)\n}\nfunction target(o=1){\n tag(want,W,10,o)\n text('(4, 3)',X(4),Y(3)-49,35,W,o)\n}\nfunction contour(v,o=1){\n const r=Math.hypot(4-v[0],3-v[1])\n const lo=Math.PI-Math.asin(Math.min(1,1.13/r)), hi=Math.PI+Math.acos(-Math.min(1,.54/r))\n path(sample(h=>P(4+r*Math.cos(h),3+r*Math.sin(h)),lo,hi),M,3,.72*o)\n}\nfunction descent(v,o=1,f=.78){\n arrow(...P(...v),...P(mix(v[0],4,f),mix(v[1],3,f)),G,7,o)\n}\nfunction price(q,o=1){\n const low=Math.max(0,(q-4.2)/2),high=Math.min(4.46,q/2)\n segment([low,q-2*low],[high,q-2*high],G,4,o)\n}\nconst h=x=>2.5-2*x+4*x*x, A=x=>161+596*x, H=y=>700-y*115\nfunction plot(stop=1,opacity=1){\n for(let j=0;j<=4;j++){\n  line(A(0),H(j),A(1.09),H(j),S,j?1.4:3,(j?.23:1)*opacity)\n  text(j,A(0)-35,H(j),30,S,opacity)\n }\n arrow(A(0),H(0),A(0),H(5.04),S,3,opacity)\n title('Loss',A(0),84,39,W,opacity)\n for(let j=0;j<=4;j++){\n  line(A(j/4),H(0),A(j/4),H(0)+10,S,3,opacity)\n  text(['0','¼','½','¾','1'][j],A(j/4),H(0)+45,32,W,opacity)\n }\n title('Fraction of the trip',A(.5),808,36,S,opacity)\n path(sample(x=>[A(x),H(h(x))],0,stop),M,6,opacity)\n point(A(0),H(2.5),B,10,opacity)\n if(stop===1)point(A(1),H(4.5),V,10,opacity)\n}\nfunction sec(z,k=G,o=1,end=1){\n const m=-2+4*z\n line(A(0),H(2.5),A(end),H(2.5+m*end),k,4.5,o)\n}\nfunction cursor(s,o=1){\n line(A(s),H(0),A(s),H(h(s)),M,2,.6*o,8)\n point(A(s),H(h(s)),M,11,o)\n}\n\nif(i===6){\n base()\n target()\n tag(a,B)\n const s=on('everything')\n tag(b,V,12,s)\n const r=u(.38,.94)\n segment(a,[2+2*r,2-2*r],V,6)\n tag([2+2*r,2-2*r],M,10,on('Slide'))\n title('One trip')\n tex('from',R,303,50)\n tex('to',R,408,50,s)\n tex('segment',R,562,45,on('Slide'))\n text('t = '+r.toFixed(2),R,677,43,M,on('fraction'))\n}else if(i===7){\n const r=u(.28,.92)\n plot(r)\n cursor(r)\n const J=(x,y)=>[946+115*x,643-115*y]\n const z=J(2+2*r,2-2*r)\n title('Allocation',R,96,45)\n for(let j=0;j<=4;j++){\n   line(...J(j,0),...J(j,4.23),S,j===0?3:1.4,j===0?.82:.23)\n   line(...J(0,j),...J(4.23,j),S,j===0?3:1.4,j===0?.82:.23)\n   text(j,...J(j,-.34),32,W)\n   if(j)text(j,...J(-.32,j),32,W)\n }\n area([J(0,0),J(0,4),J(4,0)],B,.18)\n path([J(0,4),J(4,0)],B,4)\n path([J(2,2),z],V,6)\n line(...z,...J(4,3),M,4,.9,8)\n point(...J(4,3),W)\n point(...J(2,2),B)\n point(...J(4,0),V)\n point(...z,M,12)\n text('t = '+r.toFixed(2),R,752,40,M)\n text('Loss = '+h(r).toFixed(2),R,805,39,M)\n}else if(i===8){\n const z=on('Second',.42,.1)\n if(z<1){\n  base(1-z);target(1-z)\n  const c=[.48,2.85],d=[3.1,.28],r=u(.18,.47)\n  segment(c,d,M,4,1-z)\n  tag(c,B,11,1-z);tag(d,V,11,1-z)\n  tag([mix(c[0],d[0],r),mix(c[1],d[1],r)],M,10,1-z)\n  title('Convex set',R,292,59,B,1-z)\n  tex('inside',R,460,47,1-z)\n }\n if(z>0){\n  plot(1,z)\n  title('Convex loss',R,210,57,M,z)\n  const w=on('chord')\n  sec(1,G,w)\n  tex('ineq',R,394,39,w)\n  tex('bounds',R,534,43,w)\n  const r=mix(.13,.8,u(.66,1))\n  line(A(r),H(h(r)),A(r),H(2.5+2*r),W,3,w,7)\n  point(A(r),H(h(r)),M,10,w)\n }\n}else if(i===9){\n plot()\n title('Why this loss bends up',R,165,47)\n tex('phi',R,262,49)\n tex('quad',R,365,46,on('path'))\n tex('single',R,485,43,on('Differentiate'))\n tex('second',R,610,46,on('second'))\n tex('bend',R,735,41,on('squared length'))\n const r=mix(.02,.97,u(.16,.97)),m=8*r-2\n const f=s=>[A(s),H(h(r)+m*(s-r))]\n line(...f(Math.max(0,r-.26)),...f(Math.min(1.03,r+.26)),G,5)\n point(...f(r),G)\n}else{\n plot()\n const z=i===10?1-.5*u(.24,.53):i===11?.5:i===12?.5*(1-u(.08,.52)):0\n sec(1,S,i===10?.72:.50)\n if(i>=11)text('Rival',A(1),H(4.5)-48,35,V)\n sec(z,G,1,i===12?mix(.53,1,u(.53,.85)):i===11?.53:i===10?mix(1,.53,u(.24,.53)):1)\n point(A(0),H(2.5),B)\n if(i<13){\n  const s=i===12?1-u(.30,.53):1\n  cursor(z,s);text('t',A(z)+23,H(h(z))+42,36,W,s)\n }\n if(i===10){\n  title('Pin the left endpoint',R,198,51)\n  tex('ineq',R,346,39)\n  const k=on('tilts')\n  text('Chord slope',R,501,36,S,k)\n  text((4*z-2).toFixed(2),R,594,59,G,k)\n  const r=u(.5,.8)\n  line(A(.5),H(3.5),A(.5),H(3.5-r),W,3,1,7)\n }else if(i===11||i===12){\n  title(i===11?'Compare the two slopes':'Take the limit',R,156,50)\n  tex('ineq',R,295,45)\n  const r=i===12?u(.25,.52):0\n  tex('short',R,450,47,(i===11?on('subtract'):1)*(1-r))\n  tex('limit',R,450,46,r)\n  tex('pos',R,604,45,i===11?on('positive'):1-r)\n  if(i===12) text('Slope   '+(4*z-2).toFixed(2).replace('-','−'),A(.51),H(.19),34,G,1-u(.45,.55))\n  tex('lower',R,602,43,i===12?on('overshoot',.72):0)\n }else{\n  title('The first-order bound',R,144,49)\n  tex('phi',R,256,49)\n  tex('displacement',R,334,42,on('position'))\n  tex('chain',R,433,45,on('chain'))\n  tex('lower',R,535,46,on('starting height'))\n  tex('support',R,665,42,on('lower bound'))\n  line(A(1),H(.5),A(1),H(4.5),W,2,.75,8)\n  point(A(1),H(.5),G)\n }\n}",
+            "formulas": {
+              "single": [
+                "(\\tfrac12(a+bt)^2)^{\\prime\\prime}=b^2",
+                "ink"
+              ],
+              "bend": [
+                "2^2+(-2)^2=8",
+                "mint"
+              ],
+              "displacement": [
+                "z^\\prime(t)=y-x",
+                "violet"
+              ],
+              "from": [
+                "x=(2,2)",
+                "blue"
+              ],
+              "to": [
+                "y=(4,0)",
+                "violet"
+              ],
+              "segment": [
+                "z(t)=x+t(y-x)",
+                "ink"
+              ],
+              "phi": [
+                "\\phi(t)=f(z(t))",
+                "mint"
+              ],
+              "inside": [
+                "x,y\\in D\\implies z(t)\\in D",
+                "blue"
+              ],
+              "ineq": [
+                "\\phi(t)\\le(1-t)\\phi(0)+t\\phi(1)",
+                "ink"
+              ],
+              "bounds": [
+                "0\\le t\\le 1",
+                "ink"
+              ],
+              "quad": [
+                "\\tfrac12\\|x-d+t(y-x)\\|^2",
+                "ink"
+              ],
+              "second": [
+                "\\phi^{\\prime\\prime}(t)=\\|y-x\\|^2\\ge0",
+                "gold"
+              ],
+              "short": [
+                "\\frac{\\phi(t)-\\phi(0)}{t}\\le\\phi(1)-\\phi(0)",
+                "gold"
+              ],
+              "pos": [
+                "0<t\\le 1",
+                "ink"
+              ],
+              "limit": [
+                "\\phi^\\prime(0)\\le\\phi(1)-\\phi(0)",
+                "gold"
+              ],
+              "lower": [
+                "\\phi(0)+\\phi^\\prime(0)\\le\\phi(1)",
+                "ink"
+              ],
+              "chain": [
+                "\\phi^\\prime(0)=\\nabla f(x)\\cdot(y-x)",
+                "gold"
+              ],
+              "support": [
+                "f(x)+\\nabla f(x)\\cdot(y-x)\\le f(y)",
+                "ink"
+              ]
+            }
+          },
+          "beats": [
+            {
+              "say": "Pick a rival allocation. I'll try giving everything to the first job. Slide from our current point toward that corner. Call the fraction of the trip we've made, t.",
+              "visual": {
+                "headline": "Trace the edge",
+                "kind": "motion",
+                "range": [
+                  6,
+                  7
+                ]
+              }
+            },
+            {
+              "say": "Let's draw that trip twice. On the right, watch our allocation move along the edge. On the left, I'll plot the loss at exactly the same instant. Notice how it dips at first, even though the far end is worse.",
+              "visual": {
+                "headline": "Loss along the edge",
+                "kind": "motion",
+                "range": [
+                  7,
+                  8
+                ]
+              }
+            },
+            {
+              "say": "Two facts make this a convex optimization problem. First, the whole straight trip between any two allowed points stays allowed. Second, the loss curve lies on or below the straight chord joining its endpoints, for every such trip.",
+              "visual": {
+                "headline": "Two convexity conditions",
+                "kind": "motion",
+                "range": [
+                  8,
+                  9
+                ]
+              }
+            },
+            {
+              "say": "For squared distance, here's where the bend comes from. Along the path, each shortfall changes at a constant rate. Differentiate half its square twice, and you get that rate squared. Add the two jobs together. The second derivative is the squared length of the displacement vector, so the slope can't decrease.",
+              "visual": {
+                "headline": "Curvature of a squared distance",
+                "kind": "motion",
+                "range": [
+                  9,
+                  10
+                ]
+              }
+            },
+            {
+              "say": "Now pin the left end of the chord. Move its other end halfway back along the curve. See how the line tilts down? The point we grabbed was below the old chord, so the new slope can only be smaller.",
+              "visual": {
+                "headline": "Pivot the chord",
+                "kind": "motion",
+                "range": [
+                  10,
+                  11
+                ]
+              }
+            },
+            {
+              "say": "In symbols, subtract the starting height and divide by the fraction travelled. That fraction is positive. The slope of the short chord is at most the rise over the entire trip, whose run is one.",
+              "visual": {
+                "headline": "Compare slopes",
+                "kind": "motion",
+                "range": [
+                  11,
+                  12
+                ]
+              }
+            },
+            {
+              "say": "Shrink that fraction toward zero. For a differentiable loss, the left side becomes the initial slope. So even if I extend the tangent all the way to the far end, it can't overshoot the final loss.",
+              "visual": {
+                "headline": "A tangent survives the limit",
+                "kind": "motion",
+                "range": [
+                  12,
+                  13
+                ]
+              }
+            },
+            {
+              "say": "Our position changes by the displacement vector per unit of t. So by the chain rule, the initial slope is the gradient at our starting point dotted with that displacement. Add back the starting height. We've got a lower bound on the cost of reaching that rival.",
+              "visual": {
+                "headline": "The first-order inequality",
+                "kind": "motion",
+                "range": [
+                  13,
+                  14
+                ]
+              },
+              "hold": 1.3
+            }
+          ],
+          "id": "s2"
+        },
+        {
+          "title": "The most optimistic rival",
+          "program": {
+            "source": "const i=Math.floor(t), u=(a,b)=>win(a,b,p)\nconst on=(w,a=.25,d=.12)=>{const q=words.includes(w)?at(w):a;return u(Math.max(0,q-.035),Math.min(.998,q+d))}\nconst title=(s,x=1180,y=188,z=53,k='ink',a=1)=>text(s,x,y,z,k,a,'center','serif')\nconst X=x=>160+134*x,Y=y=>693-134*y,P=(x,y)=>[X(x),Y(y)],R=1170\nconst G='gold',M='mint',B='blue',W='ink',S='soft',C='coral',V='violet'\nconst a=[2,2],b=[4,0],opt=[2.5,1.5],want=[4,3]\nconst tag=(v,k,r=11,o=1)=>point(...P(...v),k,r,o)\nfunction segment(v,w,k,th=4,o=1,d=0){line(...P(...v),...P(...w),k,th,o,d)}\nfunction base(o=1,f=1){\n for(let j=0;j<=8;j++){\n  const h=j/2\n  segment([h,0],[h,4.22],S,1.4,(j%2?.1:.19)*o)\n  segment([0,h],[4.4,h],S,1.4,(j%2?.1:.19)*o)\n  if(!(j%2)){text(h,X(h),Y(0)+37,30,S,o);if(j)text(h,X(0)-35,Y(h),30,S,o)}\n }\n arrow(X(0)-5,Y(0),X(4.58),Y(0),S,3,o)\n arrow(X(0),Y(0)+5,X(0),Y(4.4),S,3,o)\n title('Job 1',X(2),Y(0)+90,35,W,o)\n title('Job 2',X(0),Y(4.4)-40,35,W,o)\n area([P(0,0),P(0,4),P(4,0)],B,.17*f*o)\n segment([0,4],[4,0],B,5,o*f)\n}\nfunction target(o=1){\n tag(want,W,10,o)\n text('(4, 3)',X(4),Y(3)-49,35,W,o)\n}\nfunction contour(v,o=1){\n const r=Math.hypot(4-v[0],3-v[1])\n const lo=Math.PI-Math.asin(Math.min(1,1.13/r)), hi=Math.PI+Math.acos(-Math.min(1,.54/r))\n path(sample(h=>P(4+r*Math.cos(h),3+r*Math.sin(h)),lo,hi),M,3,.72*o)\n}\nfunction descent(v,o=1,f=.78){\n arrow(...P(...v),...P(mix(v[0],4,f),mix(v[1],3,f)),G,7,o)\n}\nfunction price(q,o=1){\n const low=Math.max(0,(q-4.2)/2),high=Math.min(4.46,q/2)\n segment([low,q-2*low],[high,q-2*high],G,4,o)\n}\nconst h=x=>2.5-2*x+4*x*x, A=x=>161+596*x, H=y=>700-y*115\nfunction plot(stop=1,opacity=1){\n for(let j=0;j<=4;j++){\n  line(A(0),H(j),A(1.09),H(j),S,j?1.4:3,(j?.23:1)*opacity)\n  text(j,A(0)-35,H(j),30,S,opacity)\n }\n arrow(A(0),H(0),A(0),H(5.04),S,3,opacity)\n title('Loss',A(0),84,39,W,opacity)\n for(let j=0;j<=4;j++){\n  line(A(j/4),H(0),A(j/4),H(0)+10,S,3,opacity)\n  text(['0','¼','½','¾','1'][j],A(j/4),H(0)+45,32,W,opacity)\n }\n title('Fraction of the trip',A(.5),808,36,S,opacity)\n path(sample(x=>[A(x),H(h(x))],0,stop),M,6,opacity)\n point(A(0),H(2.5),B,10,opacity)\n if(stop===1)point(A(1),H(4.5),V,10,opacity)\n}\nfunction sec(z,k=G,o=1,end=1){\n const m=-2+4*z\n line(A(0),H(2.5),A(end),H(2.5+m*end),k,4.5,o)\n}\nfunction cursor(s,o=1){\n line(A(s),H(0),A(s),H(h(s)),M,2,.6*o,8)\n point(A(s),H(h(s)),M,11,o)\n}\n\nif(i===14||i===15){\n const r=i===14?u(.02,.74):1, turn=i===15?u(.16,.46):0\n const pan=i===14?u(.08,.28):1,theta=.39+.47*r\n const view=(x,y,z)=>{\n   \n   const cx=mix(776,462,pan)\n   const zoom=mix(1.34,1,pan)\n   // Tilt the same coordinate plane toward the viewer, then turn its axes upright.\n   const a=theta*(1-turn)\n   const ax=Math.cos(a)*(x-2)-Math.sin(a)*(y-2),ay=Math.sin(a)*(x-2)+Math.cos(a)*(y-2)\n   return [mix(cx,X(2),turn)+134*zoom*ax,mix(471,Y(2),turn)-mix(52,134,turn)*zoom*ay-43*(z-2.5)*(1-turn)]\n }\n const F=(x,y)=>.5*((x-4)**2+(y-3)**2),L=(x,y)=>8.5-2*x-y\n const q=i===14?on('flat'):1,fade=1-turn\n if(turn>0){base(turn);target(turn)}\n const showLoss=i===14?1:1-u(0,.16)\n for(let j=0;j<=18;j++){\n  const a=.9+j/6\n  path(sample(y=>view(a,y,F(a,y)),.9,3.9,30),M,2,.60*showLoss)\n  path(sample(x=>view(x,a,F(x,a)),.9,3.9,30),M,2,.60*showLoss)\n }\n area([[.9,.9],[3.9,.9],[3.9,3.9],[.9,3.9]].map(([x,y])=>view(x,y,L(x,y))),G,.11*q*fade)\n for(let j=0;j<=9;j++){\n  const a=.9+j/3\n  path([view(a,.9,L(a,.9)),view(a,3.9,L(a,3.9))],G,2,.59*q*fade)\n  path([view(.9,a,L(.9,a)),view(3.9,a,L(3.9,a))],G,2,.59*q*fade)\n }\n if(i===14){\n  const s=u(.4,.88),x=2+1.7*s,y=2-1.02*s\n  path(sample(v=>view(2+1.7*v,2-1.02*v,F(2+1.7*v,2-1.02*v)),0,s),M,5,q)\n  line(...view(2,2,2.5),...view(x,y,L(x,y)),G,5,q)\n  line(...view(x,y,L(x,y)),...view(x,y,F(x,y)),W,3,q,6)\n  point(...view(x,y,F(x,y)),M,9,q);point(...view(x,y,L(x,y)),G,9,q)\n  point(...view(2,2,2.5),W,11)\n  title('All directions at once',1190,174,49,W,pan)\n  tex('linear',1190,332,42,q*pan)\n  tex('under',1190,464,51,on('Every rival'))\n  title('Loss',1185,602,43,M,pan)\n  title('Tangent price',1185,672,43,G,q*pan)\n }else{\n  const z=u(.02,.19)\n  const left=mix(1.05,.9,turn),right=mix(2.55,3,turn)\n  const last=mix(left,right,z)\n  line(...view(left,6-2*left,2.5),...view(last,6-2*last,2.5),G,6,z)\n  point(...view(2,2,2.5),B,11)\n  title('One line, one price',R,168,55)\n  tex('slice',R,296,48,z)\n  tex('grad',R,421,46,on('gradient'))\n  tex('subtract',R,531,44,on('minus'))\n  tex('arrow',R,661,50,on('gold'))\n  descent(a,on('gold'),.59)\n }\n}else{\n if(i!==19){base();target()}\n const s=i===16?u(.43,.87):1\n {\n  if(i!==19)for(let j=2;j<=10;j++)price(j,.13)\n  if(i===16){\n   const k=6+1.67*s\n   price(k);descent(a,1,.59)\n   title('Which corner wins?',R,183,53)\n   tex('numeric',R,334,46)\n   tex('linearShort',R,449,51,on('first job'))\n   const z=on('Slide')\n   title('Lower price',R,606,45,G,z)\n   line(1022,733,1320,733,S,3,z);point(1022+298*s,733,G,8,z)\n   text((8.5-k).toFixed(2),R,666,34,G,z)\n  }else{\n   if(i!==19){price(8);tag(b,V,11)}\n   if(i===17){\n    title('The optimistic choice',R,177,50)\n    tex('linearShort',R,297,49)\n    tex('corner',R,422,53,on('first job'))\n    tex('delta',R,554,47,on('starting point'))\n    const v=u(.52,.78),w=u(.74,.94)\n    segment(a,[2+2*v,2],G,5)\n    segment([4,2],[4,2-2*w],G,5,w)\n    text('+2',X(3),Y(2)-42,35,G,v);text('−2',X(4)+42,Y(1),35,G,w)\n   }else if(i===18){\n    title('Price the trade',R,164,54)\n    tex('delta',R,285,47)\n    tex('dot',R,407,49,on('drops'))\n    tex('min',R,548,49,on('cheapest'))\n    tex('bound',R,678,48,on('minimum'))\n    const q=6+2*u(.04,.46);price(q,.65)\n   }else if(i===19){\n    title('The Frank–Wolfe gap',R,164,51,W,on('called',.66))\n    tex('interval',R,308,54)\n    tex('error',R,444,46,on(\"That's two\"))\n    tex('gap',R,585,42,on('difference'))\n    tex('gapgrad',R,698,41,on('cancels'))\n    const y=l=>741-186*l\n    title('Loss',352,104,48)\n    arrow(355,y(0),355,y(3.08),S,3)\n    const r=u(.06,.26)\n    line(355,y(2.5),355,y(2.5-2*r),M,12)\n    for(const [v,k] of [[2.5,M],[.5,G]]){\n     point(355,y(v),k)\n     text(v,292,y(v),41,k)\n    }\n    title('Our split',504,y(2.5),41,M)\n    title('Lower bound',541,y(.5),41,G)\n    tex('where',546,y(1.5),47,r)\n    line(162,y(.5),162,y(2.5),W,3,r)\n    for(const v of [.5,2.5])line(150,y(v),175,y(v),W,3,r)\n    text('2',118,y(1.5),48,W,r)\n   }else{\n    const r=u(.09,.61)\n    segment(a,[2+2*r,2-2*r],V,6)\n    title('Take the whole step?',R,332,55)\n    tex('fullstep',R,476,52)\n   }\n  }\n }\n if(i!==19)tag(a,B)\n}",
+            "formulas": {
+              "slice": [
+                "L(y)=2.5",
+                "gold"
+              ],
+              "where": [
+                "f^\\star\\;?",
+                "mint"
+              ],
+              "linear": [
+                "L(y)=f(x)+\\nabla f(x)\\cdot(y-x)",
+                "gold"
+              ],
+              "under": [
+                "L(y)\\le f(y)",
+                "ink"
+              ],
+              "grad": [
+                "\\nabla f(x)=x-d",
+                "ink"
+              ],
+              "subtract": [
+                "(2,2)-(4,3)=(-2,-1)",
+                "ink"
+              ],
+              "arrow": [
+                "-\\nabla f(x)=(2,1)",
+                "gold"
+              ],
+              "numeric": [
+                "2.5-2(y_1-2)-(y_2-2)",
+                "ink"
+              ],
+              "linearShort": [
+                "L(y)=8.5-2y_1-y_2",
+                "gold"
+              ],
+              "corner": [
+                "y=(4,0)",
+                "violet"
+              ],
+              "delta": [
+                "y-x=(2,-2)",
+                "violet"
+              ],
+              "dot": [
+                "-2(2)-1(-2)=-2",
+                "gold"
+              ],
+              "min": [
+                "\\min_{y\\in D}L(y)=2.5-2=0.5",
+                "gold"
+              ],
+              "bound": [
+                "f^\\star\\ge 0.5",
+                "mint"
+              ],
+              "interval": [
+                "0.5\\le f^\\star\\le 2.5",
+                "ink"
+              ],
+              "error": [
+                "f(x)-f^\\star\\le 2.5-0.5=2",
+                "mint"
+              ],
+              "gap": [
+                "G(x)=f(x)-\\min_{y\\in D}L(y)",
+                "gold"
+              ],
+              "gapgrad": [
+                "=\\max_{y\\in D}\\nabla f(x)\\cdot(x-y)",
+                "gold"
+              ],
+              "fullstep": [
+                "(2,2)\\longrightarrow(4,0)",
+                "violet"
+              ]
+            }
+          },
+          "beats": [
+            {
+              "say": "What if we tried all the rivals at once? Lay a flat plane tangent to the loss surface. Follow any straight path from the point of contact, and the plane gives exactly the tangent line we just drew. Every rival gets an optimistic price.",
+              "visual": {
+                "headline": "A plane beneath the loss",
+                "kind": "motion",
+                "range": [
+                  14,
+                  15
+                ]
+              }
+            },
+            {
+              "say": "Slice that plane horizontally. The cut is a straight line. Seen from above, it's a line of equal price. Back at two units each, the gradient is our position minus the target. Negative two, negative one. The gold arrow points the other way, toward lower prices.",
+              "visual": {
+                "headline": "Which way is downhill?",
+                "kind": "motion",
+                "range": [
+                  15,
+                  16
+                ]
+              }
+            },
+            {
+              "say": "An extra unit for the first job knocks two off the tangent price. For the second job, it knocks off just one. Slide the line in the direction of the arrow. We're asking for cheaper and cheaper prices. Which point in the triangle will be the last to touch the line?",
+              "visual": {
+                "headline": "Sweep the feasible set",
+                "kind": "motion",
+                "range": [
+                  16,
+                  17
+                ]
+              },
+              "hold": 2
+            },
+            {
+              "say": "The right corner. Every unit should go to the first job, if you believe the plane. From our starting point, that's two units more for the first job, and two fewer for the second.",
+              "visual": {
+                "headline": "A linear minimizer",
+                "kind": "motion",
+                "range": [
+                  17,
+                  18
+                ]
+              }
+            },
+            {
+              "say": "So the price drops by four, then gives back two. That's a net drop of two. Even the cheapest point on the plane costs half a unit. The true minimum has to be at least that high.",
+              "visual": {
+                "headline": "Price the exchange",
+                "kind": "motion",
+                "range": [
+                  18,
+                  19
+                ]
+              }
+            },
+            {
+              "say": "The most we could save is two and a half minus a half. That's two. This difference between our loss and the cheapest tangent price is called the Frank Wolfe gap. The starting loss cancels, leaving just the biggest drop predicted by the gradient. One linear minimization gives us a guarantee.",
+              "visual": {
+                "headline": "The Frank–Wolfe gap",
+                "kind": "motion",
+                "range": [
+                  19,
+                  20
+                ]
+              },
+              "hold": 1.1
+            },
+            {
+              "say": "There's a trap here. That corner minimizes the plane. Would you actually move all the way there?",
+              "visual": {
+                "headline": "Take the full step?",
+                "kind": "motion",
+                "range": [
+                  20,
+                  21
+                ]
+              },
+              "hold": 1.8
+            }
+          ],
+          "id": "s3"
+        },
+        {
+          "title": "One step and a certificate",
+          "program": {
+            "source": "const i=Math.floor(t), u=(a,b)=>win(a,b,p)\nconst on=(w,a=.25,d=.12)=>{const q=words.includes(w)?at(w):a;return u(Math.max(0,q-.035),Math.min(.998,q+d))}\nconst title=(s,x=1180,y=188,z=53,k='ink',a=1)=>text(s,x,y,z,k,a,'center','serif')\nconst X=x=>160+134*x,Y=y=>693-134*y,P=(x,y)=>[X(x),Y(y)],R=1170\nconst G='gold',M='mint',B='blue',W='ink',S='soft',C='coral',V='violet'\nconst a=[2,2],b=[4,0],opt=[2.5,1.5],want=[4,3]\nconst tag=(v,k,r=11,o=1)=>point(...P(...v),k,r,o)\nfunction segment(v,w,k,th=4,o=1,d=0){line(...P(...v),...P(...w),k,th,o,d)}\nfunction base(o=1,f=1){\n for(let j=0;j<=8;j++){\n  const h=j/2\n  segment([h,0],[h,4.22],S,1.4,(j%2?.1:.19)*o)\n  segment([0,h],[4.4,h],S,1.4,(j%2?.1:.19)*o)\n  if(!(j%2)){text(h,X(h),Y(0)+37,30,S,o);if(j)text(h,X(0)-35,Y(h),30,S,o)}\n }\n arrow(X(0)-5,Y(0),X(4.58),Y(0),S,3,o)\n arrow(X(0),Y(0)+5,X(0),Y(4.4),S,3,o)\n title('Job 1',X(2),Y(0)+90,35,W,o)\n title('Job 2',X(0),Y(4.4)-40,35,W,o)\n area([P(0,0),P(0,4),P(4,0)],B,.17*f*o)\n segment([0,4],[4,0],B,5,o*f)\n}\nfunction target(o=1){\n tag(want,W,10,o)\n text('(4, 3)',X(4),Y(3)-49,35,W,o)\n}\nfunction contour(v,o=1){\n const r=Math.hypot(4-v[0],3-v[1])\n const lo=Math.PI-Math.asin(Math.min(1,1.13/r)), hi=Math.PI+Math.acos(-Math.min(1,.54/r))\n path(sample(h=>P(4+r*Math.cos(h),3+r*Math.sin(h)),lo,hi),M,3,.72*o)\n}\nfunction descent(v,o=1,f=.78){\n arrow(...P(...v),...P(mix(v[0],4,f),mix(v[1],3,f)),G,7,o)\n}\nfunction price(q,o=1){\n const low=Math.max(0,(q-4.2)/2),high=Math.min(4.46,q/2)\n segment([low,q-2*low],[high,q-2*high],G,4,o)\n}\nconst h=x=>2.5-2*x+4*x*x, A=x=>161+596*x, H=y=>700-y*115\nfunction plot(stop=1,opacity=1){\n for(let j=0;j<=4;j++){\n  line(A(0),H(j),A(1.09),H(j),S,j?1.4:3,(j?.23:1)*opacity)\n  text(j,A(0)-35,H(j),30,S,opacity)\n }\n arrow(A(0),H(0),A(0),H(5.04),S,3,opacity)\n title('Loss',A(0),84,39,W,opacity)\n for(let j=0;j<=4;j++){\n  line(A(j/4),H(0),A(j/4),H(0)+10,S,3,opacity)\n  text(['0','¼','½','¾','1'][j],A(j/4),H(0)+45,32,W,opacity)\n }\n title('Fraction of the trip',A(.5),808,36,S,opacity)\n path(sample(x=>[A(x),H(h(x))],0,stop),M,6,opacity)\n point(A(0),H(2.5),B,10,opacity)\n if(stop===1)point(A(1),H(4.5),V,10,opacity)\n}\nfunction sec(z,k=G,o=1,end=1){\n const m=-2+4*z\n line(A(0),H(2.5),A(end),H(2.5+m*end),k,4.5,o)\n}\nfunction cursor(s,o=1){\n line(A(s),H(0),A(s),H(h(s)),M,2,.6*o,8)\n point(A(s),H(h(s)),M,11,o)\n}\n\nif(i<=23){\n plot()\n text('2.50',A(.115),H(2.5)-46,36,B)\n text('4.50',A(1),H(4.5)-46,36,V)\n if(i===21){\n  sec(0)\n  line(A(1),H(.5),A(1),H(4.5),W,3,.7,8)\n  point(A(1),H(.5),G)\n  title('The whole step',R,191,55)\n  tex('truth',R,311,58,on('loss'))\n  tex('cheap',R,458,58,on('plane'))\n  title('The cost of curvature',R,635,44,M,on('optimistic'))\n  const r=u(.39,.95)\n  area([...sample(x=>[A(x),H(h(x))],0,r),[A(r),H(2.5-2*r)],[A(0),H(2.5)]],M,.16)\n }else if(i===22){\n  const r=u(.12,.8)\n  cursor(r)\n  title('Price a fraction of the move',R,168,44)\n  tex('trip',R,292,47,on('first job'))\n  tex('shorts',R,428,40,on('Substitute'))\n  tex('quad',R,573,49,on('squared'))\n }else{\n  title('Where is the bottom?',R,154,49)\n  tex('quad',R,277,49)\n  tex('diff',R,382,50,on('derivative'))\n  const r=.25*u(.04,.47)\n  const f=x=>[A(x),H(h(r)+(8*r-2)*(x-r))]\n  line(...f(0),...f(r+.39),G,5)\n  cursor(r)\n  tex('quarter',R,504,53,on('quarter'))\n  tex('opt',R,650,48,on('shift'))\n  text('2.25',A(.25)+58,H(2.25)+60,37,M,on('quarter'))\n }\n}else{\n base();target()\n const r=i===24?u(0,.3):1\n const v=[2+.5*r,2-.5*r]\n contour(v,.94)\n if(i===24){\n  tag(a,B,9,1-r)\n  segment(v,[4,v[1]],W,3,.55,8)\n  segment([4,v[1]],want,W,3,.55,8)\n  title('Equal shortfalls',R,203,54,W,on('Both'))\n  tex('opt',R,331,51)\n  tex('inward',R,474,46,on('exactly'))\n  tex('price',R,625,45,on('same value'))\n }else{\n  for(let j=1;j<8;j++)segment([0,j/2],[j/2,0],G,2,.17)\n  if(i===25){\n   const q=4-1.2*pulse(.28,.78,p)\n   segment([0,q],[q,0],G,5)\n   const x=1.92+1.58*Math.cos(2*Math.PI*p)\n   tag([x*q/4,(4-x)*q/4],V,10)\n   title('The entire edge ties',R,176,51)\n   tex('price',R,316,47)\n   tex('floor',R,454,47,on('unused'))\n   text('Power used   '+q.toFixed(2),R,601,37,B)\n   text('Tangent price   '+(2.25+1.5*(4-q)).toFixed(2),R,675,38,G)\n  }else{\n   segment([0,4],[4,0],G,5)\n   if(i===26){\n    title('A certificate',R,150,59)\n    tex('sandwich',R,294,46)\n    tex('zero',R,437,57,on('zero'))\n    tex('inward',R,570,46,on('gradient'))\n    tex('outward',R,681,46,on('negative'))\n    const q=u(.1,.55)\n    tag([4*q,4-4*q],G,10,.88)\n   }else{\n    title('Bound versus actual gain',R,158,48)\n    tex('gain',R,298,51)\n    tex('early',R,420,52,on('earlier'))\n    tex('tol',R,583,45,on('tolerance'))\n    title('Error in loss',R,700,41,M,on('guarantee'))\n   }\n  }\n }\n if(i===26)arrow(...P(...v),...P(1.4,.4),V,6,on('gradient'))\n descent(v,i===26?on('negative'):1);tag(v,M)\n}",
+            "formulas": {
+              "inward": [
+                "\\nabla f(x)=(-1.5,-1.5)",
+                "violet"
+              ],
+              "outward": [
+                "-\\nabla f(x)=(1.5,1.5)",
+                "gold"
+              ],
+              "truth": [
+                "f(4,0)=4.5",
+                "mint"
+              ],
+              "cheap": [
+                "L(4,0)=0.5",
+                "gold"
+              ],
+              "trip": [
+                "z(t)=(2+2t,2-2t)",
+                "ink"
+              ],
+              "shorts": [
+                "\\tfrac12[(2-2t)^2+(1+2t)^2]",
+                "ink"
+              ],
+              "quad": [
+                "\\phi(t)=2.5-2t+4t^2",
+                "mint"
+              ],
+              "diff": [
+                "\\phi^\\prime(t)=-2+8t",
+                "gold"
+              ],
+              "quarter": [
+                "t=\\tfrac14",
+                "gold"
+              ],
+              "opt": [
+                "x=(2.5,1.5)",
+                "mint"
+              ],
+              "grad": [
+                "\\nabla f(x)=(-1.5,-1.5)",
+                "gold"
+              ],
+              "price": [
+                "L(y)=2.25+1.5(4-y_1-y_2)",
+                "gold"
+              ],
+              "floor": [
+                "L(y)\\ge2.25\\quad(y\\in D)",
+                "ink"
+              ],
+              "sandwich": [
+                "2.25\\le f^\\star\\le2.25",
+                "ink"
+              ],
+              "zero": [
+                "G(x)=0",
+                "mint"
+              ],
+              "gain": [
+                "2.5-2.25=0.25",
+                "mint"
+              ],
+              "early": [
+                "G(2,2)=2",
+                "gold"
+              ],
+              "tol": [
+                "f(x)-f^\\star\\le G(x)\\le\\varepsilon",
+                "ink"
+              ]
+            }
+          },
+          "beats": [
+            {
+              "say": "The loss would climb from two and a half to four and a half. The plane was right about which way to start, but wildly optimistic about how far to go.",
+              "visual": {
+                "headline": "An expensive corner",
+                "kind": "motion",
+                "range": [
+                  21,
+                  22
+                ]
+              }
+            },
+            {
+              "say": "Let's price a partial move instead. Give the first job two plus twice t, and the second two minus twice t. Substitute those into the loss. The squared shortfalls give us this quadratic.",
+              "visual": {
+                "headline": "Loss on a line",
+                "kind": "motion",
+                "range": [
+                  22,
+                  23
+                ]
+              }
+            },
+            {
+              "say": "Its derivative is negative two plus eight t. It vanishes one quarter of the way along. So I'll shift half a unit of power. We're now at two and a half, one and a half.",
+              "visual": {
+                "headline": "The quarter step",
+                "kind": "motion",
+                "range": [
+                  23,
+                  24
+                ]
+              }
+            },
+            {
+              "say": "Look at the downhill arrow now. Both jobs are short by exactly one and a half. So in our new tangent plane, a unit of power has the same value wherever I put it.",
+              "visual": {
+                "headline": "Equal marginal value",
+                "kind": "motion",
+                "range": [
+                  24,
+                  25
+                ]
+              }
+            },
+            {
+              "say": "Trading power does nothing to the linear price. Leaving any power unused makes that price higher. The entire diagonal ties for cheapest, and we're already on it.",
+              "visual": {
+                "headline": "All budget splits tie on the plane",
+                "kind": "motion",
+                "range": [
+                  25,
+                  26
+                ]
+              }
+            },
+            {
+              "say": "The two shortfalls give a loss of two and a quarter. And that's also the cheapest tangent price. That makes our gap zero. Even the optimistic plane can't beat us. The actual loss can't either. That's a global proof, with a nonzero gradient. Its negative, the downhill arrow, points straight out of the triangle.",
+              "visual": {
+                "headline": "Zero gap, nonzero gradient",
+                "kind": "motion",
+                "range": [
+                  26,
+                  27
+                ]
+              }
+            },
+            {
+              "say": "We saved only a quarter. Our earlier bound of two was deliberately generous. In a bigger problem, if the gap falls below your tolerance, you can stop. That's a guarantee on loss, not on distance to the answer.",
+              "visual": {
+                "headline": "What the bound measures",
+                "kind": "motion",
+                "range": [
+                  27,
+                  28
+                ]
+              }
+            }
+          ],
+          "id": "s4"
+        },
+        {
+          "title": "Break the proof",
+          "program": {
+            "source": "const i=Math.floor(t), u=(a,b)=>win(a,b,p)\nconst on=(w,a=.25,d=.12)=>{const q=words.includes(w)?at(w):a;return u(Math.max(0,q-.035),Math.min(.998,q+d))}\nconst title=(s,x=1180,y=188,z=53,k='ink',a=1)=>text(s,x,y,z,k,a,'center','serif')\nconst X=x=>160+134*x,Y=y=>693-134*y,P=(x,y)=>[X(x),Y(y)],R=1170\nconst G='gold',M='mint',B='blue',W='ink',S='soft',C='coral',V='violet'\nconst a=[2,2],b=[4,0],opt=[2.5,1.5],want=[4,3]\nconst tag=(v,k,r=11,o=1)=>point(...P(...v),k,r,o)\nfunction segment(v,w,k,th=4,o=1,d=0){line(...P(...v),...P(...w),k,th,o,d)}\nfunction base(o=1,f=1){\n for(let j=0;j<=8;j++){\n  const h=j/2\n  segment([h,0],[h,4.22],S,1.4,(j%2?.1:.19)*o)\n  segment([0,h],[4.4,h],S,1.4,(j%2?.1:.19)*o)\n  if(!(j%2)){text(h,X(h),Y(0)+37,30,S,o);if(j)text(h,X(0)-35,Y(h),30,S,o)}\n }\n arrow(X(0)-5,Y(0),X(4.58),Y(0),S,3,o)\n arrow(X(0),Y(0)+5,X(0),Y(4.4),S,3,o)\n title('Job 1',X(2),Y(0)+90,35,W,o)\n title('Job 2',X(0),Y(4.4)-40,35,W,o)\n area([P(0,0),P(0,4),P(4,0)],B,.17*f*o)\n segment([0,4],[4,0],B,5,o*f)\n}\nfunction target(o=1){\n tag(want,W,10,o)\n text('(4, 3)',X(4),Y(3)-49,35,W,o)\n}\nfunction contour(v,o=1){\n const r=Math.hypot(4-v[0],3-v[1])\n const lo=Math.PI-Math.asin(Math.min(1,1.13/r)), hi=Math.PI+Math.acos(-Math.min(1,.54/r))\n path(sample(h=>P(4+r*Math.cos(h),3+r*Math.sin(h)),lo,hi),M,3,.72*o)\n}\nfunction descent(v,o=1,f=.78){\n arrow(...P(...v),...P(mix(v[0],4,f),mix(v[1],3,f)),G,7,o)\n}\nfunction price(q,o=1){\n const low=Math.max(0,(q-4.2)/2),high=Math.min(4.46,q/2)\n segment([low,q-2*low],[high,q-2*high],G,4,o)\n}\nconst h=x=>2.5-2*x+4*x*x, A=x=>161+596*x, H=y=>700-y*115\nfunction plot(stop=1,opacity=1){\n for(let j=0;j<=4;j++){\n  line(A(0),H(j),A(1.09),H(j),S,j?1.4:3,(j?.23:1)*opacity)\n  text(j,A(0)-35,H(j),30,S,opacity)\n }\n arrow(A(0),H(0),A(0),H(5.04),S,3,opacity)\n title('Loss',A(0),84,39,W,opacity)\n for(let j=0;j<=4;j++){\n  line(A(j/4),H(0),A(j/4),H(0)+10,S,3,opacity)\n  text(['0','¼','½','¾','1'][j],A(j/4),H(0)+45,32,W,opacity)\n }\n title('Fraction of the trip',A(.5),808,36,S,opacity)\n path(sample(x=>[A(x),H(h(x))],0,stop),M,6,opacity)\n point(A(0),H(2.5),B,10,opacity)\n if(stop===1)point(A(1),H(4.5),V,10,opacity)\n}\nfunction sec(z,k=G,o=1,end=1){\n const m=-2+4*z\n line(A(0),H(2.5),A(end),H(2.5+m*end),k,4.5,o)\n}\nfunction cursor(s,o=1){\n line(A(s),H(0),A(s),H(h(s)),M,2,.6*o,8)\n point(A(s),H(h(s)),M,11,o)\n}\n\nif(i<30){\n const Y=y=>336-y*329\n arrow(A(0),Y(-1.17),A(0),Y(.51),S,3)\n arrow(A(0)-8,Y(0),A(1.11),Y(0),S,3)\n text('0',A(0)-35,Y(0),34,W);text('1',A(1),Y(0)-42,34,W);text('−1',A(0)-42,Y(-1),34,W)\n title('Loss',A(0),109,39)\n title('t',A(1.13),Y(0)+44,38)\n tex('domain',A(.5),760,44)\n const flip=i===28?u(.06,.41):1\n const curve=x=>Y((.44-1.44*flip)*x*x)\n path(sample(x=>[A(x),curve(x)],0,1),C,6)\n const r=i===28?on('flat'):1\n line(A(0),Y(0),A(r),Y(0),G,5,r)\n point(A(0),Y(0),B)\n title('Remove convexity',R,175,54)\n tex('negative',R,295,56,i===29?1:on('negative'))\n tex('flat',R,422,49,r)\n if(i===29){\n  const q=u(.1,.57)\n  point(A(q),curve(q),C)\n  line(A(q),Y(0),A(q),curve(q),W,3,.65,7)\n  line(A(0),Y(-1),A(1),Y(-1),S,2,on('negative'),8)\n  tex('false',R,551,54)\n  tex('under',R,678,52,on('negative'))\n  title('Upper bound',A(.55),242,40,G,on('below'))\n }\n}else{\n base();target();contour(opt)\n const r=u(.1,.62),x=1+3*r\n segment([0,x],[x,0],G,5)\n descent(opt,.92);tag(opt,M)\n title('When can you stop?',R,181,55)\n tex('gap',R,331,46,on('every feasible'))\n tex('cert',R,499,49,on('minimize'))\n tex('end',R,648,52,on(\"beat yours\"))\n}",
+            "formulas": {
+              "domain": [
+                "0\\le t\\le1",
+                "ink"
+              ],
+              "negative": [
+                "f(t)=-t^2",
+                "coral"
+              ],
+              "flat": [
+                "L(t)=0",
+                "gold"
+              ],
+              "false": [
+                "G(0)=0",
+                "gold"
+              ],
+              "under": [
+                "f(1)=-1<0",
+                "coral"
+              ],
+              "gap": [
+                "G(x)=f(x)-\\min_{y\\in D}L(y)",
+                "gold"
+              ],
+              "cert": [
+                "0\\le f(x)-f^\\star\\le G(x)",
+                "ink"
+              ],
+              "end": [
+                "G(x)=0\\implies f(x)=f^\\star",
+                "mint"
+              ]
+            }
+          },
+          "beats": [
+            {
+              "say": "One last test. Keep the interval from zero to one, but turn the curve upside down. Minimize negative t squared, starting at zero. The tangent is flat. What's the gap?",
+              "visual": {
+                "headline": "Remove convexity",
+                "kind": "motion",
+                "range": [
+                  28,
+                  29
+                ]
+              },
+              "hold": 1.8
+            },
+            {
+              "say": "Zero. Yet moving right by one drops the loss to negative one. The curve slipped below its tangent. Without convexity, the whole certificate just fell apart.",
+              "visual": {
+                "headline": "A false certificate",
+                "kind": "motion",
+                "range": [
+                  29,
+                  30
+                ]
+              }
+            },
+            {
+              "say": "So when your solver stops, try giving every feasible rival the benefit of the doubt. For a smooth convex loss on a closed, bounded convex region, minimize the tangent plane. If even that price can't beat yours, you're done.",
+              "visual": {
+                "headline": "When to stop",
+                "kind": "motion",
+                "range": [
+                  30,
+                  31
+                ]
+              },
+              "hold": 1.3
+            }
+          ],
+          "id": "s5"
+        }
+      ],
+      "check": {
+        "question": "At the feasible split (3,1), use the same target and budget. What is the Frank–Wolfe gap? Does that equal the remaining improvement?",
+        "answer": "The gradient is (−1,−2). The cheapest linear allocation is (0,4), a displacement of (−3,3). The predicted change is 3−6=−3, so the gap is 3. The actual loss is 2.5 and the proven minimum is 2.25, so the improvement available is only 0.25.",
+        "hint": "Which job is further from its target now?"
+      }
+    }
+  ]
+}

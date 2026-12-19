@@ -41,6 +41,7 @@ const lessonShape =
   sectionShape +
   '],"check":{"question":"transfer problem without solution","hint":"one small clue","answer":"worked answer with reasoning"}}'
 export const visuals = [
+  'For mathematical arguments, default to a minimal dark blackboard unless the viewer requests another style. Make the proof visible as one evolving construction: preserve object identity, axes, scale, color and topology across synchronized cues, and show each consequential transformation legibly.',
   'Every cue needs a concrete visual that demonstrates exactly what is being said. Keep objects and scale stable across related cues. Animate relationships and consequences. Avoid generic text slides, repeated layouts, placeholders, and unrelated decorative math. Use drawing for a mechanism, flow for a sequence, bars for true quantities, equations for proof. Do not force math into a nonmath topic.',
   'A section holds 1–14 beats. One beat = one change or insight, 12–35 spoken words, at most 360 characters. Write "say" for the ear. Spell out symbols and fractions in speech. Keep compact TeX on screen, never in speech. Optional hold adds seconds of silence AFTER that beat, use 2–4 for thinking time. Ask for a prediction before a reveal, not while displaying the answer.',
   'Every visual has kind and headline (≤62 chars), optionally note (≤115 chars). Each kind adds ONLY the fields below. Use valid JSON, escape TeX backslashes twice and omit dollar delimiters around displayed math. Use standard TeX base and ams notation. No packages, links or macros.',

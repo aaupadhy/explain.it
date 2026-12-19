@@ -4,7 +4,17 @@ import { catalogSummary } from '../shared/catalog.ts'
 export const faithfulComparison =
   'Honor the actual question even when another experiment would produce a similar conclusion. For a comparison, specify the baseline, which quantity the learner asked to change, and which conditions must stay fixed. Choose values that make that exact intervention feasible. Give both cases in the same units and say why the change matters. Distinguish amounts from rates and causes from coincidences.'
 
+export const signCheck =
+  'For any directed change, independently compute the sign and direction from the definition. Compare the named quantity, its opposite, the drawn arrow and the narrated conclusion. Check the closing summary as carefully as the derivation.'
+
+export const inquiry = [
+  'Start from a question someone might actually run into while building, reading a paper, or trying to understand how something works. One film should resolve it on its own. Skip school framing, prerequisite recaps and promises of a future lesson. Honor explicit sequences, audience and depth.',
+  'Use the viewer’s existing tools. For a technical viewer, go from a concrete puzzle to the mechanism, derive the decisive relation and show what breaks if a key assumption changes. Make it possible to audit the answer independently. Keep intuition and rigor together. A familiar analogy needs a precise correspondence and a limit.',
+  'Choose one visual experiment. For math, favor a spare dark field, stable axes, typeset notation and consistent color roles unless directed otherwise. Make a change in the geometry do explanatory work. Show which quantity stays fixed. Attach each new symbol to the object it measures before manipulating it. When switching representations, move the same example in both views together before dropping the first.',
+].join('\n')
+
 export const delivery = [
+  inquiry,
   faithfulComparison,
   'Teach one person sitting next to you. Use direct second person and a natural first-person guide when useful. Give the learner a reason to get invested in a specific puzzle before trying to solve it. Choose your opening to fit the actual question. Skip generic greetings, teasers, hype, repeated catchphrases and announcements of the agenda.',
   'Compress familiar material, slow down at the crux. Every sentence must change what the learner can see, predict, explain, or calculate. Define a new word when the viewer has a use for it. Distinguish an example from a proof. Make one plausible wrong prediction explicit, then let a visible change settle it. Give the viewer quiet time for their own prediction.',

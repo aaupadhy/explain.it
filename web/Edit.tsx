@@ -50,12 +50,12 @@ export function Level({
           onClick={() =>
             update({
               background:
-                'I’m in fifth grade. I know whole numbers, fractions and simple pictures. Start from everyday examples and explain new words as we go.',
+                'I’m new to this subject. I want the intuition first. Give me a concrete example and build up the notation as needed.',
               rigor: 'intuitive',
             })
           }
         >
-          Fifth grader
+          New to this
         </button>
         <button
           onClick={() =>
@@ -72,12 +72,12 @@ export function Level({
           onClick={() =>
             update({
               background:
-                'I have a PhD in mathematics. Assume graduate analysis, linear algebra and proof fluency. Motivate the topic briefly, then make the hypotheses and subtle cases precise.',
+                'I read technical papers. Assume calculus, linear algebra and comfort with proofs. Reconstruct the argument, state the assumptions and show a limiting case.',
               rigor: 'technical',
             })
           }
         >
-          Math PhD
+          Researcher
         </button>
       </div>
       <fieldset className="depth">

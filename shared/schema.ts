@@ -36,7 +36,7 @@ export const Brief = z.strictObject({
   preferences: z.string().max(1800).default(''),
   notes: z.string().max(24000).default(''),
   rigor: z.enum(['intuitive', 'balanced', 'technical']).default('balanced'),
-  lessonCount: z.number().int().min(1).max(12).default(4),
+  lessonCount: z.number().int().min(1).max(12).default(1),
   minutes: z.number().int().min(1).max(12).default(3),
 })
 export const Reference = z.strictObject({

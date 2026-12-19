@@ -1,6 +1,6 @@
 {
   "name": "explain-it-studio",
-  "description": "A local-first harness for making and revising personal video courses.",
+  "description": "Make a technical explainer or series with your agent and remake any passage locally.",
   "license": "MIT",
   "version": "0.1.0",
   "private": true,

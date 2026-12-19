@@ -1,6 +1,6 @@
 ---
 name: explain-it
-description: Build, watch, question, and revise personal video lessons with explain.it. Use for a generated course, an animated explanation, provider setup, a learner stuck at a timestamp, or changing the assumed background, depth, voice, or visual direction.
+description: Make and revise visual explanations of technical questions with explain.it. Use for a generated course, an animated explanation, provider setup, a learner stuck at a timestamp, or changing the assumed background, depth, voice, or visual direction.
 license: MIT
 metadata:
   compatibility: Node.js 22.14 or newer, FFmpeg and FFprobe for rendering. The first local narration may download model weights. Optional provider accounts, ManimGL, Blender and Remotion.
@@ -9,6 +9,12 @@ metadata:
 # Teach with explain.it
 
 Work from the local explain.it checkout. If you have only this skill, follow the [repository entry point](https://github.com/aaupadhy/explain.it/blob/main/SKILL.md) to obtain the checkout and start the player. `explain-it` below means `node bin/explain-it.mjs`. Use unique filenames under `.local/` for drafts. Before introducing a new paid provider, check whether the user's existing agent or subscription can already do that step.
+
+## Follow the question
+
+Default to a single self-contained film for the question at hand. Use the requested length, saved preferences and explicit series requests. Start from what this person already knows. Someone debugging a solver may need a proof, someone reading a paper may want one missing step animated. Ask about background only if it would change the explanation. Keep depth independent of credentials.
+
+For technical questions, show a real puzzle, vary one thing, derive the result and try to break it. Tie each symbol to what it measures. When a proof depends on geometry, make that geometry move. Favor a dark field, stable axes, restrained color and typeset math. Use `guide motion` for custom word-timed constructions. Keep a new problem available on the side. Let the film end on the insight.
 
 ## First run
 

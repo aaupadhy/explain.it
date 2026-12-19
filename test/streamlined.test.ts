@@ -251,3 +251,75 @@ test('a failed receipt write identifies the saved course so an agent can recover
   assert.ok(message.includes('#/watch/' + saved[0].id))
   assert.ok((await stat(join(folder, 'index.html'))).size > 0)
 })
+
+test('one film by default, with an editable shared construction, timed shots and a critic', async (t) => {
+  assert.equal(Brief.parse({ topic: 'A question' }).lessonCount, 1)
+  const { folder, run } = await environment(t)
+  const program = {
+    source: "point(300+450*t,450,'gold');tex('length',800,160,54)",
+    formulas: { length: ['x(t)=t', 'gold'] },
+  }
+  const { courseId } = await run(async (r) => {
+    const data = JSON.parse(r.prompt.split('\n').at(-1)!)
+    if (!data.lesson) return JSON.stringify(plan)
+    if (data.lesson === 2) return complete(r)
+    if (data.cues) {
+      assert.deepEqual(data.sections[0].program, program)
+      return JSON.stringify({ explanation: 'Two continuous positions.', edits: [], unresolved: [] })
+    }
+    return JSON.stringify({
+      sections: [
+        {
+          title: 'Move',
+          program,
+          cues: [
+            { say: first.say, shot: 'Start' },
+            { say: second.say, shot: 'Continue' },
+          ],
+        },
+      ],
+      check: draft(1).check,
+    })
+  })
+  const course = (await readCourse(courseId)).active.course
+  const section = course.lessons[0].sections[0]
+  assert.deepEqual(section.program, program)
+  assert.deepEqual(
+    section.beats.map((b) => b.visual),
+    [
+      { kind: 'motion', headline: 'Start', range: [0, 1] },
+      { kind: 'motion', headline: 'Continue', range: [1, 2] },
+    ],
+  )
+  assert.ok((await stat(join(folder, 'lesson-01.mp4'))).size > 0)
+})
+
+test('a missing or broken construction is repaired before synthesis', async () => {
+  const { writeScript } = await import('../server/lesson-script.ts')
+  let attempt = 0
+  await writeScript(
+    {
+      model: { provider: 'compatible' },
+      request: async ({ prompt }) => {
+        attempt++
+        if (attempt === 2) assert.match(prompt, /needs a shared section program/)
+        if (attempt === 3) assert.match(prompt, /Missing spoken phrase/)
+        const source = attempt === 2 ? "point(100,at('absent'))" : 'point(100,200)'
+        return JSON.stringify({
+          sections: [
+            {
+              title: 'Move',
+              program: attempt === 1 ? undefined : { source },
+              cues: [{ say: first.say, shot: 'Slide' }],
+            },
+          ],
+          check: draft(1).check,
+        })
+      },
+    },
+    Brief.parse({ topic: 'Motion' }),
+    plan,
+    0,
+  )
+  assert.equal(attempt, 3)
+})

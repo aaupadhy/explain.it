@@ -101,6 +101,7 @@ test('fresh install provides six movies, seeking, editable sources and an offlin
     'gears',
     'heart',
     'levers',
+    'optimizer',
     'redwood',
     'two-knobs',
     'two-metrics',

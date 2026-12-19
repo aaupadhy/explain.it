@@ -6,7 +6,7 @@ import { type Edition, type Screening } from '../shared/contracts.ts'
 import type { Brief } from '../shared/schema.ts'
 import { type Evidence, pictureBatches, screeningInput } from './screening-evidence.ts'
 import { structured, type Writer } from './writer.ts'
-import { faithfulComparison } from './direction.ts'
+import { faithfulComparison, signCheck } from './direction.ts'
 import { inspectSpeech } from './speech-review.ts'
 import { audioEvidence } from './audio-evidence.ts'
 import { selectedModel, visionEnabled } from './models.ts'
@@ -84,7 +84,8 @@ export async function inspectPictures(
   return structured(
     { ...w, system, model: w.reviewer ?? w.model, images: bridge ? [bridge, ...images] : images },
     [
-      'Inspect the actual delivered movie for the learner. Each numbered image shows one cue at six times, in reading order. Compare what is visible with the words reached by each sample. Give the value, identity or action you actually observe. Check claims, units, arithmetic, direction, what moves or stays fixed, early answers, missing transitions, misleading camera resets and readable labels. In particular, do visible numbers stop at the values the voice names, or are they still interpolating? Does each analogy keep its mapping when we change representation? Do not invent missing motion between samples. You have no direct audio.',
+      signCheck,
+      'Inspect the actual delivered movie for the learner. For a visual proof, check assumptions, legibility, scale and the continuity of the construction. Would an edge case contradict the claim? Each numbered image shows one cue at six times, in reading order. Compare what is visible with the words reached by each sample. Give the value, identity or action you actually observe. Check claims, units, arithmetic, direction, what moves or stays fixed, early answers, missing transitions, misleading camera resets and readable labels. In particular, do visible numbers stop at the values the voice names, or are they still interpolating? Does each analogy keep its mapping when we change representation? Do not invent missing motion between samples. You have no direct audio.',
       bridge
         ? 'The first, unnumbered frame is the end of the previous batch. Use it to judge the transition. Do not include it in observations.'
         : '',

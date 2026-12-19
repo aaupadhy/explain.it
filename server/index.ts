@@ -20,7 +20,7 @@ async function start() {
   const studio = {
     url,
     library,
-    ...(samples && { example: url + '#/watch/convex-optimization/proof?t=150' }),
+    ...(samples && { example: url + '#/watch/optimizer/l1' }),
   }
   function announce(reused: boolean, canRender: boolean) {
     const next = canRender
@@ -29,7 +29,7 @@ async function start() {
     if (json) console.log(JSON.stringify({ status: 'ready', reused, studio, canRender, next }))
     else {
       console.log('explain.it ' + (reused ? 'is already running at ' : 'is ready at ') + library)
-      if (studio.example) console.log('Try a pause in lesson two at ' + studio.example)
+      if (studio.example) console.log('Watch the optimizer example at ' + studio.example)
       if (!canRender) console.log(next)
     }
   }

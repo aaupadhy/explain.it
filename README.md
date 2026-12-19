@@ -1,6 +1,18 @@
 # explain.it
 
-**Turn one prompt into a personal video course you can interrupt.** Tell your agent what you want to learn and what you already know. It makes a playlist. Pause when a step loses you, ask a question and put the explanation into the video.
+**What if 3Blue1Brown made a video just for you?**
+
+Ask the question you got stuck on while reading a paper, debugging an algorithm or following a hunch. Tell your coding agent which parts you already know. explain.it helps it make a narrated video that builds the intuition, works through the math and shows where the argument breaks.
+
+Pause on the exact line that lost you. Ask _“Why is that a lower bound? Draw the tangent and let me see it.”_ Your agent can remake just that passage. The original cut stays in your local library.
+
+[![A gold tangent beneath a convex loss curve, with the first-order bound derived beside it](docs/images/optimizer.jpg)](examples/preview/optimizer/l1.mp4)
+
+**[When can your optimizer stop?](examples/preview/optimizer/l1.mp4) · 6 min 50 sec**
+
+The gradient still points downhill. Why does the solver say it’s done? Follow one power allocation from a moving point to a proof of optimality. At 4:30, predict what happens if you take the entire suggested step.
+
+[Editable source](examples/optimizer.json) · [The math behind it](https://proceedings.mlr.press/v28/jaggi13.pdf)
 
 ## Give your agent this link
 
@@ -8,16 +20,26 @@
 https://github.com/aaupadhy/explain.it
 ```
 
-Use a coding agent with terminal access on your computer. To jump straight into a course, send a prompt like this one.
+Use a coding agent with terminal access on your computer. Give it the link alone for a sample, or go straight to the question.
 
 ```text
-Set up https://github.com/aaupadhy/explain.it and teach me convex optimization.
-I know calculus. Start with a picture, then show me the proof.
+Use https://github.com/aaupadhy/explain.it to make me a video.
+My optimizer stopped with a nonzero gradient. How can I tell if it's done?
+I know calculus and dot products. Animate a constrained example, derive
+the bound, and show me what goes wrong without convexity.
 ```
 
 **For agents** · [Start here → SKILL.md](SKILL.md). If the learner sent the repo to get started, open the local studio, return a working video link and ask what they want to learn. You can write the course yourself. No API key or separate account is required.
 
-## Generate a whole course
+## One question or a whole series
+
+Start with one video. For a longer investigation, ask for a playlist. Each part can build on the same example, with its own editable timeline. A few other starting points for engineers, researchers and curious people:
+
+- _I know attention. Show me what changes in the memory traffic when FlashAttention tiles the computation. Derive the running softmax update._
+- _Take me inside a differential. Keep one wheel still, trace the teeth in 3D and derive the relationship between the three shaft speeds._
+- _I’ve pasted the proof. Animate the step between equations six and seven. Which assumption would I have to break to get a different result?_
+
+## Generate from the terminal
 
 The default `teach` command makes one shared plan, writes each lesson with its pictures and gives a second model call one chance to fix concrete mistakes. You can watch each MP4 as it finishes. If another lesson fails, the completed movies stay in your folder.
 
@@ -28,13 +50,13 @@ node bin/explain-it.mjs setup --install --json
 node bin/explain-it.mjs teach examples/brief.json my-course --provider claude
 ```
 
-Use `--provider codex` for a ChatGPT login. A three-lesson course usually takes seven model requests. Invalid responses can trigger retries. These requests use the selected account’s allowance. Narration is local by default. The command never buys images or footage.
+Use `--provider codex` for a ChatGPT login. One video normally uses three model requests. Each additional video adds two. Invalid responses can trigger retries. These requests use the selected account’s allowance. Narration is local by default. The command never buys images or footage.
 
-In your output folder, open `index.html` to watch the playlist and try the practice problems. Read `review.html` for the script edits and outstanding issues. Each MP4 comes with captions and a transcript. **Check the movies before sharing.** Give a fresh agent the MP4s, then ask it to solve a new problem and cite what it saw and heard. `manifest.json` records the limits of the automated checks. See [the workflow](docs/teaching.md#generate-and-check-a-course) for review options.
+In your output folder, open `index.html` to watch. Each video has an optional problem for testing the argument on a new case. Read `review.html` for the script edits and outstanding issues. Each MP4 comes with captions and a transcript. **Check the movies before sharing.** Give a fresh agent the MP4s, then ask it to solve a new problem and cite what it saw and heard. `manifest.json` records the limits of the automated checks. See [the workflow](docs/teaching.md#generate-and-check-a-course) for review options.
 
 ## Try asking “Where did the four cents come from?”
 
-In lesson two, a gold line drops by four cents. Pause there and ask why. The tutor sees the diagram and the exact line you heard. Ask it to put the arithmetic into the lesson. The new shot splits 400 cents into 100 equal groups, then returns to the proof. The original cut stays available.
+In the bundled convex optimization series, a gold line in the second video drops by four cents. Pause there and ask why. The tutor sees the diagram and the exact line you heard. Ask it to put the arithmetic into the lesson. The new shot splits 400 cents into 100 equal groups, then returns to the proof. The original cut stays available.
 
 ![A question pinned to the four-cent gap in the proof, with the answer and a button to show it in the video](docs/images/pause.png)
 
@@ -50,7 +72,7 @@ cd explain.it
 npm start
 ```
 
-Open the printed link to [your library](http://127.0.0.1:4317/#/library) or [jump to the proof](http://127.0.0.1:4317/#/watch/convex-optimization/proof?t=150). The first start installs the locked dependencies and builds the player. Seven courses and twelve playable lessons come with the repo. Stop the server with Ctrl+C. Run `npm start` in the same directory to come back.
+Open the printed link to [your library](http://127.0.0.1:4317/#/library) or [watch the optimizer example](http://127.0.0.1:4317/#/watch/optimizer/l1). The first start installs the locked dependencies and builds the player. The repo includes thirteen playable videos. Stop the server with Ctrl+C. Run `npm start` in the same directory to come back.
 
 Playback needs no provider keys, FFmpeg or model downloads. For **new video renders**, install FFmpeg with libx264, AAC and ffprobe. Run `node bin/explain-it.mjs setup` to check which tools are available. A coding agent can write lessons and respond to questions, or you can [connect a teacher in the studio](docs/models.md).
 

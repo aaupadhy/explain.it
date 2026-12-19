@@ -1,0 +1,412 @@
+WEBVTT
+
+00:00:00.460 --> 00:00:02.161
+The solver says it's done.
+
+00:00:02.161 --> 00:00:05.603
+But look at that arrow. That's the direction of steepest descent,
+
+00:00:05.603 --> 00:00:08.805
+and it's still quite long. Would you trust the solver?
+
+00:00:11.067 --> 00:00:13.128
+Let me give you the actual problem.
+
+00:00:13.128 --> 00:00:16.029
+Two jobs want four and three units of power.
+
+00:00:16.029 --> 00:00:20.272
+That's the white dot. I only have four units to split between them.
+
+00:00:20.914 --> 00:00:23.861
+So I can pick any point in this blue triangle.
+
+00:00:23.861 --> 00:00:26.206
+I can't give a job negative power,
+
+00:00:26.206 --> 00:00:29.413
+and the diagonal is where I spend the entire budget.
+
+00:00:30.087 --> 00:00:33.072
+I want to get as close as I can to the white dot.
+
+00:00:33.072 --> 00:00:35.316
+I'll charge half the squared distance.
+
+00:00:35.316 --> 00:00:38.322
+That half is just there to make the derivative cleaner.
+
+00:00:39.007 --> 00:00:41.492
+Imagine I stop at two units each.
+
+00:00:41.492 --> 00:00:43.415
+I'm short by two on the first job,
+
+00:00:43.415 --> 00:00:46.440
+and one on the second. Square those shortfalls,
+
+00:00:46.440 --> 00:00:48.444
+add them, and halve the result.
+
+00:00:48.444 --> 00:00:50.247
+My loss is two and a half.
+
+00:00:50.900 --> 00:00:53.041
+Here's the question I care about.
+
+00:00:53.041 --> 00:00:55.363
+Without knowing the best possible loss,
+
+00:00:55.363 --> 00:00:58.805
+can I put a ceiling on how much better any solution could be?
+
+00:00:59.847 --> 00:01:01.790
+Pick a rival allocation.
+
+00:01:01.790 --> 00:01:04.394
+I'll try giving everything to the first job.
+
+00:01:04.394 --> 00:01:07.198
+Slide from our current point toward that corner.
+
+00:01:07.198 --> 00:01:09.822
+Call the fraction of the trip we've made, t.
+
+00:01:10.487 --> 00:01:12.430
+Let's draw that trip twice.
+
+00:01:12.430 --> 00:01:15.915
+On the right, watch our allocation move along the edge.
+
+00:01:15.915 --> 00:01:19.741
+On the left, I'll plot the loss at exactly the same instant.
+
+00:01:19.741 --> 00:01:21.444
+Notice how it dips at first,
+
+00:01:21.444 --> 00:01:23.547
+even though the far end is worse.
+
+00:01:24.200 --> 00:01:27.825
+Two facts make this a convex optimization problem.
+
+00:01:27.825 --> 00:01:31.490
+First, the whole straight trip between any two allowed points stays
+
+00:01:31.490 --> 00:01:33.292
+allowed. Second,
+
+00:01:33.292 --> 00:01:36.917
+the loss curve lies on or below the straight chord joining its
+
+00:01:36.917 --> 00:01:39.280
+endpoints, for every such trip.
+
+00:01:39.913 --> 00:01:43.175
+For squared distance, here's where the bend comes from.
+
+00:01:43.175 --> 00:01:46.897
+Along the path, each shortfall changes at a constant rate.
+
+00:01:46.897 --> 00:01:48.858
+Differentiate half its square twice,
+
+00:01:48.858 --> 00:01:50.779
+and you get that rate squared.
+
+00:01:50.779 --> 00:01:52.600
+Add the two jobs together.
+
+00:01:52.600 --> 00:01:55.422
+The second derivative is the squared length of the displacement
+
+00:01:55.422 --> 00:01:58.063
+vector, so the slope can't decrease.
+
+00:01:58.760 --> 00:02:00.942
+Now pin the left end of the chord.
+
+00:02:00.942 --> 00:02:03.824
+Move its other end halfway back along the curve.
+
+00:02:03.824 --> 00:02:05.866
+See how the line tilts down?
+
+00:02:05.866 --> 00:02:08.288
+The point we grabbed was below the old chord,
+
+00:02:08.288 --> 00:02:10.730
+so the new slope can only be smaller.
+
+00:02:11.407 --> 00:02:15.130
+In symbols, subtract the starting height and divide by the fraction
+
+00:02:15.130 --> 00:02:18.152
+travelled. That fraction is positive.
+
+00:02:18.152 --> 00:02:21.555
+The slope of the short chord is at most the rise over the entire
+
+00:02:21.555 --> 00:02:23.697
+trip, whose run is one.
+
+00:02:24.334 --> 00:02:26.676
+Shrink that fraction toward zero.
+
+00:02:26.676 --> 00:02:31.021
+For a differentiable loss, the left side becomes the initial slope.
+
+00:02:31.021 --> 00:02:34.666
+So even if I extend the tangent all the way to the far end,
+
+00:02:34.666 --> 00:02:36.988
+it can't overshoot the final loss.
+
+00:02:37.653 --> 00:02:41.795
+Our position changes by the displacement vector per unit of t.
+
+00:02:41.795 --> 00:02:45.236
+So by the chain rule, the initial slope is the gradient at our
+
+00:02:45.236 --> 00:02:48.277
+starting point dotted with that displacement.
+
+00:02:48.277 --> 00:02:50.097
+Add back the starting height.
+
+00:02:50.097 --> 00:02:53.638
+We've got a lower bound on the cost of reaching that rival.
+
+00:02:55.980 --> 00:02:58.324
+What if we tried all the rivals at once?
+
+00:02:58.324 --> 00:03:01.368
+Lay a flat plane tangent to the loss surface.
+
+00:03:01.368 --> 00:03:04.271
+Follow any straight path from the point of contact,
+
+00:03:04.271 --> 00:03:08.197
+and the plane gives exactly the tangent line we just drew.
+
+00:03:08.197 --> 00:03:10.780
+Every rival gets an optimistic price.
+
+00:03:11.434 --> 00:03:13.595
+Slice that plane horizontally.
+
+00:03:13.595 --> 00:03:15.317
+The cut is a straight line.
+
+00:03:15.317 --> 00:03:18.380
+Seen from above, it's a line of equal price.
+
+00:03:18.380 --> 00:03:21.622
+Back at two units each, the gradient is our position minus the
+
+00:03:21.622 --> 00:03:23.724
+target. Negative two,
+
+00:03:23.724 --> 00:03:26.827
+negative one. The gold arrow points the other way,
+
+00:03:26.827 --> 00:03:28.588
+toward lower prices.
+
+00:03:29.254 --> 00:03:33.497
+An extra unit for the first job knocks two off the tangent price.
+
+00:03:33.497 --> 00:03:36.720
+For the second job, it knocks off just one.
+
+00:03:36.720 --> 00:03:39.363
+Slide the line in the direction of the arrow.
+
+00:03:39.363 --> 00:03:42.325
+We're asking for cheaper and cheaper prices.
+
+00:03:42.325 --> 00:03:45.788
+Which point in the triangle will be the last to touch the line?
+
+00:03:48.394 --> 00:03:51.760
+The right corner. Every unit should go to the first job,
+
+00:03:51.760 --> 00:03:54.606
+if you believe the plane. From our starting point,
+
+00:03:54.606 --> 00:03:56.870
+that's two units more for the first job,
+
+00:03:56.870 --> 00:03:58.713
+and two fewer for the second.
+
+00:03:59.347 --> 00:04:02.530
+So the price drops by four, then gives back two.
+
+00:04:02.530 --> 00:04:04.311
+That's a net drop of two.
+
+00:04:04.311 --> 00:04:07.614
+Even the cheapest point on the plane costs half a unit.
+
+00:04:07.614 --> 00:04:10.197
+The true minimum has to be at least that high.
+
+00:04:10.793 --> 00:04:13.995
+The most we could save is two and a half minus a half.
+
+00:04:13.995 --> 00:04:17.757
+That's two. This difference between our loss and the cheapest tangent
+
+00:04:17.757 --> 00:04:20.479
+price is called the Frank Wolfe gap.
+
+00:04:20.479 --> 00:04:22.340
+The starting loss cancels,
+
+00:04:22.340 --> 00:04:25.902
+leaving just the biggest drop predicted by the gradient.
+
+00:04:25.902 --> 00:04:28.763
+One linear minimization gives us a guarantee.
+
+00:04:30.460 --> 00:04:33.726
+There's a trap here. That corner minimizes the plane.
+
+00:04:33.726 --> 00:04:36.030
+Would you actually move all the way there?
+
+00:04:38.827 --> 00:04:42.231
+The loss would climb from two and a half to four and a half.
+
+00:04:42.231 --> 00:04:44.693
+The plane was right about which way to start,
+
+00:04:44.693 --> 00:04:47.997
+but wildly optimistic about how far to go.
+
+00:04:48.634 --> 00:04:51.016
+Let's price a partial move instead.
+
+00:04:51.016 --> 00:04:53.518
+Give the first job two plus twice t,
+
+00:04:53.518 --> 00:04:55.859
+and the second two minus twice t.
+
+00:04:55.859 --> 00:04:57.881
+Substitute those into the loss.
+
+00:04:57.881 --> 00:05:00.663
+The squared shortfalls give us this quadratic.
+
+00:05:01.320 --> 00:05:04.442
+Its derivative is negative two plus eight t.
+
+00:05:04.442 --> 00:05:06.843
+It vanishes one quarter of the way along.
+
+00:05:06.843 --> 00:05:09.244
+So I'll shift half a unit of power.
+
+00:05:09.244 --> 00:05:11.805
+We're now at two and a half, one and a half.
+
+00:05:12.447 --> 00:05:14.368
+Look at the downhill arrow now.
+
+00:05:14.368 --> 00:05:17.509
+Both jobs are short by exactly one and a half.
+
+00:05:17.509 --> 00:05:19.250
+So in our new tangent plane,
+
+00:05:19.250 --> 00:05:22.672
+a unit of power has the same value wherever I put it.
+
+00:05:23.333 --> 00:05:26.275
+Trading power does nothing to the linear price.
+
+00:05:26.275 --> 00:05:29.496
+Leaving any power unused makes that price higher.
+
+00:05:29.496 --> 00:05:32.118
+The entire diagonal ties for cheapest,
+
+00:05:32.118 --> 00:05:33.638
+and we're already on it.
+
+00:05:34.280 --> 00:05:37.482
+The two shortfalls give a loss of two and a quarter.
+
+00:05:37.482 --> 00:05:40.223
+And that's also the cheapest tangent price.
+
+00:05:40.223 --> 00:05:42.004
+That makes our gap zero.
+
+00:05:42.004 --> 00:05:44.625
+Even the optimistic plane can't beat us.
+
+00:05:44.625 --> 00:05:46.726
+The actual loss can't either.
+
+00:05:46.726 --> 00:05:49.968
+That's a global proof, with a nonzero gradient.
+
+00:05:49.968 --> 00:05:52.029
+Its negative, the downhill arrow,
+
+00:05:52.029 --> 00:05:54.030
+points straight out of the triangle.
+
+00:05:54.627 --> 00:05:56.589
+We saved only a quarter.
+
+00:05:56.589 --> 00:05:59.853
+Our earlier bound of two was deliberately generous.
+
+00:05:59.853 --> 00:06:02.956
+In a bigger problem, if the gap falls below your tolerance,
+
+00:06:02.956 --> 00:06:05.820
+you can stop. That's a guarantee on loss,
+
+00:06:05.820 --> 00:06:07.722
+not on distance to the answer.
+
+00:06:08.867 --> 00:06:12.090
+One last test. Keep the interval from zero to one,
+
+00:06:12.090 --> 00:06:14.312
+but turn the curve upside down.
+
+00:06:14.312 --> 00:06:16.173
+Minimize negative t squared,
+
+00:06:16.173 --> 00:06:19.076
+starting at zero. The tangent is flat.
+
+00:06:19.076 --> 00:06:20.197
+What's the gap?
+
+00:06:22.694 --> 00:06:27.140
+Zero. Yet moving right by one drops the loss to negative one.
+
+00:06:27.140 --> 00:06:29.563
+The curve slipped below its tangent.
+
+00:06:29.563 --> 00:06:33.088
+Without convexity, the whole certificate just fell apart.
+
+00:06:33.714 --> 00:06:37.376
+So when your solver stops, try giving every feasible rival the
+
+00:06:37.376 --> 00:06:41.639
+benefit of the doubt. For a smooth convex loss on a closed,
+
+00:06:41.639 --> 00:06:45.441
+bounded convex region, minimize the tangent plane.
+
+00:06:45.441 --> 00:06:48.163
+If even that price can't beat yours, you're done.

@@ -108,7 +108,7 @@ function StudioApp() {
       (watching
         ? title
         : page === 'new'
-          ? 'New course'
+          ? 'New explanation'
           : page === 'connect'
             ? 'Provider setup'
             : 'Library') + ' · explain.it'
@@ -163,7 +163,7 @@ function StudioApp() {
             {(watching || page === 'new') && (
               <>
                 <ChevronRight />
-                <span>{watching ? title : 'New course'}</span>
+                <span>{watching ? title : 'New explanation'}</span>
               </>
             )}
           </nav>
@@ -179,7 +179,7 @@ function StudioApp() {
             {page !== 'new' && (
               <a className="primary new-course" href="#/new">
                 <Plus />
-                New course
+                New explanation
               </a>
             )}
           </div>

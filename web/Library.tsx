@@ -175,8 +175,8 @@ export function Library() {
             <Search />
             <input
               type="search"
-              aria-label="Search courses"
-              placeholder="Search courses"
+              aria-label="Search your library"
+              placeholder="Search your library"
               value={term}
               onChange={(e) => setTerm(e.target.value)}
             />
@@ -272,7 +272,7 @@ export function Library() {
                 </span>
               </div>
               <div className="card-stats">
-                {c.lessons} {c.lessons === 1 ? 'lesson' : 'lessons'} <span>·</span>{' '}
+                {c.lessons} {c.lessons === 1 ? 'video' : 'videos'} <span>·</span>{' '}
                 {completed === c.lessons ? (
                   <>
                     <Check />
@@ -293,14 +293,14 @@ export function Library() {
         })}
         {!term && (
           <a className="new-card" href="#/new">
-            <Plus /> New course
+            <Plus /> New explanation
           </a>
         )}
       </div>
       {term && results?.length === 0 && (
         <div className="no-results">
           <BookOpen />
-          No courses found.{' '}
+          No videos found.{' '}
           <button className="text-button" onClick={() => setTerm('')}>
             Clear search
           </button>
