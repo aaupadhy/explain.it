@@ -125,7 +125,7 @@ export async function outlineCourse(w: Writer, brief: Brief, sources: Reference[
 }
 
 const format = [
-  'A voice will read say verbatim. In EVERY say field, use only spoken words. ZERO numeric digits, even in labels and ordinals. Write quantities in words. For a short sequence, say each symbol separately in words with commas, preserving leading zeros and order. Read subscripts and labels as separate words. Keep numerals and symbolic notation on screen, where they belong. Match every spoken value to the visible one.',
+  'A voice will read say verbatim. In EVERY say field, use only spoken words. ZERO numeric digits, even in labels and ordinals. Write quantities in words. For a short sequence, say each symbol separately in words with commas, preserving leading zeros and order. Read subscripts and labels as separate words. Keep apostrophes and possessive endings off isolated letters and symbols. Say “the weights in block B” so a speech engine can read the label unambiguously. Keep numerals and symbolic notation on screen, where they belong. Match every spoken value to the visible one.',
   'Choose the medium by the inference. Use a continuous construction for geometry and physical changes. Use boards for discrete sequences or aligned data. Use visual for a standard chart or short formula. Do not force geometric ideas into cells.',
   'For a continuous construction give the SECTION a program and each animated cue a shot instead of board or visual. The shot is a short descriptive string, e.g. {"say":"Watch the slope turn.","shot":"Rotate the tangent"}. Cue i counts from zero within its section and owns t in [i,i+1). One shared program draws all its shots. Follow this sandbox contract for the program field only:',
   motionContract,
