@@ -1,0 +1,9 @@
+{
+  "topic": "How does a differential gearbox let the wheels turn at different speeds?",
+  "background": "I know angular velocity and simple gear ratios, but have never taken apart a differential.",
+  "goal": "Let me see how the parts move relative to one another, derive the speed relationship for an open differential and use it to predict what happens when one wheel stops. Distinguish speed from torque.",
+  "lessonCount": 1,
+  "minutes": 5,
+  "rigor": "technical",
+  "preferences": "Build the intuition with a moving visual experiment. Make the decisive calculation visible and let me predict what happens before revealing it."
+}

@@ -1,0 +1,9 @@
+{
+  "topic": "How does FlashAttention actually reduce memory traffic?",
+  "background": "I implement transformers and understand ordinary attention and softmax. I am new to GPU kernels.",
+  "goal": "Show what moves between GPU memory and on-chip storage. Derive the exact running softmax update and walk through a tiny example that forces the update. Be precise about what is saved.",
+  "lessonCount": 1,
+  "minutes": 5,
+  "rigor": "technical",
+  "preferences": "Build the intuition with a moving visual experiment. Make the decisive calculation visible and let me predict what happens before revealing it."
+}

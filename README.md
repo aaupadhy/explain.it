@@ -14,6 +14,8 @@ The gradient still points downhill. Why does the solver say it’s done? Follow 
 
 [Editable source](examples/optimizer.json) · [The math behind it](https://proceedings.mlr.press/v28/jaggi13.pdf)
 
+**Early preview.** We directed and revised the optimizer film with an agent. In our [three automatic trials](examples/trials/README.md), a correct spoken equation sometimes came with an impossible animation. Check the moving picture as carefully as the proof.
+
 ## Give your agent this link
 
 ```text
@@ -118,7 +120,7 @@ The director sees the connected tools and can combine them in a lesson. With a c
 | [How the heart works](http://127.0.0.1:4317/#/watch/heart)                                                                                        | Follow one cell through two visits to the heart. Test the pump against a closed valve.              |
 | [Gears](http://127.0.0.1:4317/#/watch/gears) · [Levers](http://127.0.0.1:4317/#/watch/levers) · [Redwoods](http://127.0.0.1:4317/#/watch/redwood) | Compare a constrained mechanism, a physical model and an illustrated explanation.                   |
 
-These examples were deliberately written, directed, screened and revised. To see how an automatic run performs, [compare two cuts of an eclipse lesson](docs/teaching.md#where-the-automatic-draft-failed). The first passed the layout check but missed an important step. Watch each film, verify its sources and revise it before relying on it.
+These examples were deliberately written, directed, screened and revised. To test automatic generation, [run the Fourier, FlashAttention and differential gearbox briefs](examples/trials/README.md) and check the resulting movies against the transfer problems. You can also [compare two cuts of an eclipse lesson](docs/teaching.md#where-the-automatic-draft-failed). The first passed the layout check but missed an important step. Watch each film, verify its sources and revise it before relying on it.
 
 ## Remember how I learn
 

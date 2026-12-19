@@ -1,0 +1,9 @@
+{
+  "topic": "Why does the Fourier transform work?",
+  "background": "I write software and know complex numbers, sums and trigonometry. I have used FFT libraries.",
+  "goal": "Show geometrically why one frequency survives and others cancel. Derive the discrete case, work a numeric example and show a limit of the argument.",
+  "lessonCount": 1,
+  "minutes": 5,
+  "rigor": "technical",
+  "preferences": "Build the intuition with a moving visual experiment. Make the decisive calculation visible and let me predict what happens before revealing it."
+}
