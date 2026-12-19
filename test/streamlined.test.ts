@@ -287,9 +287,9 @@ test('one film by default, with an editable shared construction, timed shots and
   const course = (await readCourse(courseId)).active.course
   const section = course.lessons[0].sections[0]
   assert.deepEqual(section.program, program)
-  assert.equal(visible.length, 8)
-  assert.ok(visible[0].includes('25'))
-  assert.ok(visible[5].includes('150'))
+  assert.equal(visible.length, 10)
+  assert.ok(visible[1].includes('25'))
+  assert.ok(visible[7].includes('150'))
   assert.deepEqual(
     section.beats.map((b) => b.visual),
     [
@@ -424,4 +424,51 @@ test('motion corrections must target a unique fragment and pass the same animati
   assert.equal(review.motionEdits[0].after, '210+t')
   assert.match(progress[0], /unique exact/)
   assert.match(progress[1], /invalid/)
+})
+
+test('a motion edit that obscures a label gets the measured collision and a bounded retry', async () => {
+  const { critiqueScript } = await import('../server/lesson-script.ts')
+  for (const repair of [true, false]) {
+    let calls = 0
+    const result = await critiqueScript(
+      {
+        model: { provider: 'compatible' },
+        request: async ({ prompt }) => {
+          calls++
+          if (calls > 1) {
+            assert.match(prompt, /New label overlap in section 1, cue 1/)
+            if (!repair) throw Error('offline')
+          }
+          return JSON.stringify({
+            explanation: 'Correct the unit and shift its label.',
+            edits: [],
+            motionEdits: [
+              {
+                section: 1,
+                reason: 'Wrong unit',
+                before: "'km',250",
+                after: calls === 1 ? "'cm',800" : "'cm',600",
+              },
+            ],
+          })
+        },
+      },
+      Brief.parse({ topic: 'Units' }),
+      plan,
+      0,
+      {
+        sections: [
+          {
+            title: 'Units',
+            program: { source: "text('km',250,400,44);text('value',800,400,44)", formulas: {} },
+            cues: [{ say: first.say, shot: 'Units' }],
+          },
+        ],
+        check: draft(1).check,
+      },
+    )
+    assert.equal(calls, 2)
+    assert.equal(result.motionEdits[0].after, repair ? "'cm',600" : "'cm',800")
+    assert.equal(result.unresolved.length, repair ? 0 : 1)
+  }
 })

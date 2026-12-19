@@ -28,7 +28,8 @@ export async function inspectMotion(
     for (let tick = 1; tick <= 12; tick++) {
       signal?.throwIfAborted()
       const progress = tick / 12
-      if (observe && tick % 3 === 0) observe(i + 1, progress, stage.labels(progress * 10))
+      if (observe && (tick === 1 || tick % 3 === 0))
+        observe(i + 1, progress, stage.labels(progress * 10))
       if (seen.size >= 5) continue
       for (const issue of stage.inspect(progress * 10)) {
         if (seen.has(issue.detail)) continue
