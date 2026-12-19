@@ -1,3 +1,4 @@
+import { setTimeout as delay } from 'node:timers/promises'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { cached } from './files.ts'
@@ -222,7 +223,16 @@ export async function localTiming(dir: string, samples: number, text: string, si
       signal?.throwIfAborted()
       const recognize = await getNetwork()
       signal?.throwIfAborted()
-      return { words: await recognize(join(dir, 'sound.pcm'), duration, text, signal) }
+      // A local decode or inference can fail transiently under load. Reuse
+      // the same recording. Never resynthesize or cache a failed alignment.
+      const align = () => recognize(join(dir, 'sound.pcm'), duration, text, signal)
+      try {
+        return { words: await align() }
+      } catch {
+        signal?.throwIfAborted()
+        await delay(500, undefined, { signal })
+        return { words: await align() }
+      }
     })
     return timing.words
   } catch (cause) {

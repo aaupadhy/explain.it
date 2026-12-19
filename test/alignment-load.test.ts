@@ -9,7 +9,7 @@ import { rate } from '../engine/ffmpeg.ts'
 
 // Exercise the actual lazy model import in this test's isolated Node process.
 // No weights or network access are needed.
-test('a failed timing model load is retried without caching a duration-only take', async (t) => {
+test('a model load failure stays uncached and a transient inference failure recovers in the same take', async (t) => {
   const stub = [
     'let attempts = 0',
     'export const env = {}',
@@ -18,7 +18,9 @@ test('a failed timing model load is retried without caching a duration-only take
     "return {model:{vocab:['<pad>', '|', 'A']}} }}",
     'export const AutoProcessor = {async from_pretrained() {return x=>x}}',
     'export const AutoModelForCTC = {async from_pretrained() {',
-    'return async () => ({logits:{dims:[1,3,3],data:[1,0,0, 0,0,1, 1,0,0]}}) }}',
+    'let calls = 0',
+    'return async () => { if (++calls !== 2) throw Error("inference failed");',
+    'return {logits:{dims:[1,3,3],data:[1,0,0, 0,0,1, 1,0,0]}} } }}',
   ].join('\n')
   const url = (source: string) => 'data:text/javascript,' + encodeURIComponent(source)
   register(
@@ -45,5 +47,11 @@ test('a failed timing model load is retried without caching a duration-only take
     cause: new Error('model unavailable'),
   })
   assert.deepEqual(await readdir(dir), ['sound.pcm'])
-  assert.deepEqual(await localTiming(dir, rate, 'A'), [{ text: 'A', start: 1 / 3, end: 2 / 3 }])
+  const expected = [{ text: 'A', start: 1 / 3, end: 2 / 3 }]
+  assert.deepEqual(await localTiming(dir, rate, 'A'), expected)
+  assert.deepEqual(await localTiming(dir, rate, 'A'), expected)
+  const other = await mkdtemp(join(dir, 'other-'))
+  await writeFile(join(other, 'sound.pcm'), Buffer.alloc(rate * 2))
+  await assert.rejects(localTiming(other, rate, 'A'), { cause: new Error('inference failed') })
+  assert.deepEqual(await readdir(other), ['sound.pcm'])
 })
