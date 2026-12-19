@@ -7,7 +7,8 @@ import { base, pad } from './graphics.mjs'
 export async function exportFilm(canvas, values, draw) {
   const n = Number(values.width)
   const fps = 30
-  const folder = join(base, 'stills')
+  const sound = values.remix ? join(base, 'remix') : base
+  const folder = join(sound, 'stills')
   if (values.stills) {
     await mkdir(folder, { recursive: true })
     for (const id of values.stills.split(',')) {
@@ -40,10 +41,14 @@ export async function exportFilm(canvas, values, draw) {
     '-t',
     String((end - start) / fps),
     '-i',
-    join(base, 'master.wav'),
+    join(sound, 'master.wav'),
   ]
   const full = start === 0 && end === 1776
-  if (full) args.push('-i', '.local/release/explain-it-recut.vtt')
+  if (full)
+    args.push(
+      '-i',
+      values.remix ? join(sound, 'explain-it.vtt') : '.local/release/explain-it-recut.vtt',
+    )
   args.push('-map', '0:v:0', '-map', '1:a:0')
   if (full)
     args.push(
@@ -56,13 +61,15 @@ export async function exportFilm(canvas, values, draw) {
       '-disposition:s:0',
       '0',
     )
+  // Reserve headroom for intersample peaks after AAC encoding.
+  if (values.remix) args.push('-af', 'volume=-1.6dB')
   args.push(
     '-c:v',
     'libx264',
     '-pix_fmt',
     'yuv420p',
     '-crf',
-    n === 1920 ? '15' : '17',
+    values.remix ? '18' : n === 1920 ? '15' : '17',
     '-preset',
     n === 1920 ? 'medium' : 'veryfast',
     '-g',

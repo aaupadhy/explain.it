@@ -35,12 +35,14 @@ import {
 const { values } = parseArgs({
   options: {
     stills: { type: 'string' },
+    remix: { type: 'boolean' },
     width: { type: 'string', default: '1920' },
     start: { type: 'string', default: '0' },
     end: { type: 'string', default: '148' },
     out: { type: 'string', default: '.local/release/explain-it-recut.mp4' },
   },
 })
+if (values.remix && !process.argv.includes('--out')) values.out = '.local/launch/remix/explain-it.mp4'
 const width = Number(values.width)
 if (![640, 960, 1280, 1920].includes(width)) throw Error('Use 640, 960, 1280 or 1920')
 const {
@@ -154,6 +156,70 @@ function wordline(
     c.fillText(label, x, y)
   })
 }
+// A radial print screen wrapped around the moving shell. The rings travel
+// out with the sub. Each radius samples the same pressure wave a little later.
+function membrane(b, x, y, strength, radius = 1) {
+  if (!values.remix || strength <= 0) return
+  transform(x, y, 0, radius, () => {
+    c.globalAlpha = strength
+    for (let j = 0; j < 29; j++) {
+      const phase = b - j / 21
+      const wave = Math.cos(tau * phase)
+      const r = 149 + j * 28 + 15 * wave + 23 * Math.exp(-6 * mod(phase, 1))
+      c.beginPath()
+      const count = 42 + 5 * j
+      for (let k = 0; k < count; k++) {
+        const a = (tau * k) / count + b * 0.19 + 0.015 * wave + j * 0.015
+        const z = Math.cos(a * 7 + j * 0.39 - b * 2.4)
+        const d = r * (1 + 0.079 * z)
+        const size = (4.9 + 3.4 * z + 1.1 * wave) * Math.min(1, (29 - j) / 5)
+        const dx = Math.cos(a) * d,
+          dy = Math.sin(a) * d
+        c.moveTo(dx + size, dy)
+        c.arc(dx, dy, size, 0, tau)
+      }
+      c.fillStyle = j % 8 === 0 ? red : j % 8 < 4 ? acid : lilac
+      c.fill()
+    }
+  })
+}
+
+// A coin becomes a speaker cone. The perspective flip lands on the snare.
+async function coinDrop(b, f) {
+  bg('#120d1e')
+  const t = b - 84
+  const impact = Math.exp(-5 * mod(t, 1))
+  const size = 290 + 46 * impact + 18 * Math.sin(t * tau)
+  const eye = await shell(42 + 51 * t)
+  fill(eye, X, Y, 2280 + 450 * impact)
+  bg(fade(ink, 0.53))
+  membrane(t, X, Y, 0.95, 1.17)
+  transform(X, Y, -0.19 + t * 0.19, 1, () => {
+    const turn = Math.cos(Math.PI * win(t, 0.24, 1.3))
+    const scale = 0.055 + 0.945 * Math.abs(turn)
+    for (let i = 12; i >= 0; i--) {
+      wrap(() => {
+        c.translate(i * 4 * (1 - scale), i * 1.3)
+        c.scale(scale, 1)
+        circle(0, 0, size, i === 0 ? acid : i % 2 ? red : ink)
+      })
+    }
+    c.scale(scale, 1)
+    circle(0, 0, size - 15, ink, 6)
+    tick(0, 0, size - 30, ink, -b * 0.18, 94, 1, 1.25)
+    if (turn > 0) type('4¢', 0, 0, size * 1.41, size * 0.93, ink, 'Wide')
+    else {
+      circle(0, 0, size * 0.83, ink)
+      aperture(0, 0, size * 0.79, () => fill(eye, 0, 0, size * 4.7))
+      circle(0, 0, size * 0.25 + 26 * impact, ink)
+      circle(0, 0, size * 0.25 + 26 * impact, lilac, 5)
+    }
+  })
+  guides(b, 'FOUR CENTS', '150 BPM    /    REPLAY', clear)
+  lenses(b, 27 * win(t, 1.25, 1.6), false, 13)
+  texture(f, 0.5)
+}
+
 async function introduction(b, f) {
   if (b < 4) {
     const u = lin(b, 0, 4)
@@ -167,13 +233,21 @@ async function introduction(b, f) {
       c.globalCompositeOperation = 'multiply'
       bg('#8e768c')
     })
+    membrane(b, 1504 - u * 502, Y, 0.38)
     tick(1504 - u * 502, Y, 430 + 33 * pulse(b), lilac, -0.52 * u, 169, 1, 0.94)
     guides(b, 'OPEN SOURCE', '01   /   EXPLAIN.IT', clear)
     const w = 1630 + 96 * (1 - enter) + 15 * pulse(b)
     title(X + 9, 494, w, 353, red)
     title(X, 477, w, 353, ink)
     title(X, 468, w, 353, clear)
-    printed('Video courses made by your AI agent', X, 835, 73, ink, acid)
+    printed(
+      values.remix ? 'Deep dives made by your AI agent' : 'Video courses made by your AI agent',
+      X,
+      835,
+      73,
+      ink,
+      acid,
+    )
     flare(1540, 314 - 79 * u, 194, acid, 0.22 + 0.62 * u, 0.75)
     lenses(b, 10 * (1 - enter) * Math.sin(2.8 * b) + 26 * win(b, 3.55, 4), true, 18)
     texture(f, 0.58)
@@ -558,6 +632,7 @@ async function opening(b, f) {
     if (b < 35.06) printed('Just that part.', X, 917, 69, ink, acid)
     if (b > 35.07) {
       bg(fade(ink, 0.42 * win(b, 35.07, 35.6)))
+      membrane(b, X, Y, 0.47)
       const cut = exp(b, 35.07, 36.1)
       wrap(() => {
         c.globalAlpha = cut
@@ -758,6 +833,7 @@ async function drop(b, f) {
         line(x, y, x - i * (j % 5 === 0 ? 25 : 10), y, lilac, 1.5)
       }
     }
+    membrane(b, X, Y, 0.5 * (1 - u), 1.9)
     route(b, 'Blender', 'ANATOMY', 1)
     texture(f, 0.21)
   } else if (b < 102.96) {
@@ -819,6 +895,7 @@ async function drop(b, f) {
       c.globalCompositeOperation = 'multiply'
       bg('#927d83')
     })
+    membrane(b, 126, Y, 0.58)
     const x = 596
     type('Bring', x - 78, 287, 819, 242, clear, 'Wide', { tracking: -4 })
     if (b >= 113) type('your own', x, 559, 974, 199, clear, 'Display', { tracking: -5 })
@@ -892,6 +969,7 @@ async function endcard(b, f) {
   glow(1333, 395, 1102, lilac, 0.1)
   glow(403, 992, 913, red, 0.105)
   const d = mix(1644, 1395, open)
+  membrane(b, eyeX, eyeY, 0.42 * (1 - open) + 0.12, 1.14 - open * 0.61)
   title(X, 485, d, 307, clear)
   fill(eye, eyeX, eyeY, w)
   if (open > 0.91) flare(1519, 292, 136, acid, b * 0.15, 0.69)
@@ -899,11 +977,32 @@ async function endcard(b, f) {
   if (t) {
     wrap(() => {
       c.globalAlpha = t
-      printed('Give your agent SKILL.md', X, 828 + (1 - t) * 73, 76, ink, acid)
-      mono('“Set up explain.it and teach me…”', X, 959, 61, lilac, 'center', 'Grotesk', 620)
+      printed(
+        values.remix ? 'Give your agent the repo' : 'Give your agent SKILL.md',
+        X,
+        828 + (1 - t) * 73,
+        76,
+        ink,
+        acid,
+      )
+      mono(
+        values.remix ? 'github.com/aaupadhy/explain.it' : '“Set up explain.it and teach me…”',
+        X,
+        959,
+        61,
+        lilac,
+        'center',
+        'Grotesk',
+        620,
+      )
     })
   }
-  guides(b, 'PERSONAL VIDEO COURSES', 'MIT     /     OPEN SOURCE', clear)
+  guides(
+    b,
+    values.remix ? 'TECHNICAL EXPLAINERS' : 'PERSONAL VIDEO COURSES',
+    'MIT     /     OPEN SOURCE',
+    clear,
+  )
   lenses(b, 53 * (1 - open), false, 16)
   texture(f, 0.31)
 }
@@ -918,6 +1017,7 @@ async function draw(b, f) {
     else if (b < 58.89) await response(b, f)
     else if (b < 64) await timeline(b, f)
     else if (b < 81.19) await opening(16 + (b - 64), f)
+    else if (values.remix && b >= 84 && b < 85.5) await coinDrop(b, f)
     else if (b < 87.88) await opening(33.2 + (b - 81.19), f)
     else if (b < 92) await wall(52.62 + 3.38 * lin(b, 87.88, 92), f)
     else if (b < 96) await wall(56 + b - 92, f)

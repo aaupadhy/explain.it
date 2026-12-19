@@ -69,3 +69,16 @@ uv pip install --python .local/blender/bin/python -r engine/blender/requirements
 The kit uses synthetic River and Chris readings from ElevenLabs. Keep the provider terms and the media credits with the edit. The code license only covers the original source. The bundled anatomy notice details the models, modifications and CC BY 4.0 credits. The redwood lesson uses generated images and footage via Treg.
 
 The launch studies included [Suhas Motwani](https://x.com/MotwaniSuhas/status/2133548215140294693), [Gautam](https://x.com/_ganimate_/status/2126774415220429065), [OpenDesign](https://x.com/OpenDesignHQ/status/2111023212129829086) and [Hyperframes](https://x.com/HeyGen/status/2044827454460871072). Visual references included [microscopic shells](https://www.cosmos.so/e/2133533248), [radiography](https://www.cosmos.so/e/1026877899), [chrome spines](https://www.cosmos.so/e/1391208717), [interference](https://www.cosmos.so/e/1601384818) and [fluid typography](https://in.pinterest.com/pin/3940718413826224/). None of the reference media is included in the edit.
+
+## Alternate male voice and radial halftone cut
+
+The remix keeps all 148 beats and the lesson recordings. The lead is a single Brian reading from ElevenLabs. The four-cent coin flips into a moving speaker on the first drop. Concentric dots follow the shell, inspired by [Radial Halftone Effect on Cosmos](https://www.cosmos.so/ratrar/radial-halftone-effect). The extra distortion acts on the bass during the two breaks. No reference artwork or third-party music appears in the cut.
+
+Use the production inputs above plus the alternate performance at `.local/launch/remix/brian.mp3`. The timecodes in `mix.py` depend on that performance. Adjust the cuts for a different recording. The following commands leave the original masters in place.
+
+```sh
+.local/audio/bin/python scripts/launch/score.py --remix
+.local/audio/bin/python scripts/launch/mix.py --remix
+node scripts/launch/cut.mjs --remix
+.local/audio/bin/python scripts/launch/contrast.py .local/launch/remix/explain-it.mp4
+```

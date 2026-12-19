@@ -7,7 +7,10 @@ import soundfile as sf
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--output', type=Path, default=Path('.local/launch'))
+parser.add_argument('--remix', action='store_true', help='Extra distorted bass and break edits')
 args = parser.parse_args()
+if args.remix and args.output == Path('.local/launch'):
+    args.output /= 'remix'
 args.output.mkdir(parents=True, exist_ok=True)
 sr = 48000
 beat = 60 / 150
@@ -479,6 +482,20 @@ def saturate(x):
 ambience=echo(space)
 music=(.93*saturate(drums)+sub*.77*duck[:,None]+
     bass*.99*(.25+.75*duck[:,None])+texture+impacts*.86+.46*ambience)
+if args.remix:
+    # Split off the lower mids for parallel distortion, leaving the sub
+    # centered. Gate only the extra layer, so the original drums punch through.
+    seconds = timeline(duration)
+    beats = seconds / beat
+    drive = np.zeros_like(beats)
+    for start, end in [(84,91.72),(120,129.41)]:
+        drive += np.interp(beats,[start-.005,start+.04,end-.22,end],[0,1,1,0])
+    mid = sosfilt(butter(3,[100,620],btype='bandpass',fs=sr,output='sos'),bass,axis=0)
+    grind = np.tanh(mid*6.2+np.roll(mid,151,axis=0)*2.5)
+    grind = sosfilt(butter(2,[132,3250],btype='bandpass',fs=sr,output='sos'),grind,axis=0)
+    gate_hz = np.where(beats < 88, 2, np.where(beats < 124, 3, 4))
+    chatter = .68 + .32 * np.cos(tau*beats*gate_hz)
+    music += (.46*grind*(chatter*duck)[:,None]+.13*drums+.1*sub)*drive[:,None]
 music=lp(hp(music,28),18100)
 timeline_s=timeline(duration)
 # Audible negative space before both cuts.
