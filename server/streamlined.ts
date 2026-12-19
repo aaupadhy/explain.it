@@ -70,7 +70,11 @@ export async function teachSimple(prod: Production, writer: Writer, opt: Options
         ]
         await save(file('critique'), review ?? { unresolved })
         await save(file('script'), script)
-        return { lesson: toLesson(plan, index, script), unresolved, edits: review?.edits.length ?? 0 }
+        return {
+          lesson: toLesson(plan, index, script),
+          unresolved,
+          edits: review ? review.edits.length + review.motionEdits.length : 0,
+        }
       }
       type Reviewed = Awaited<ReturnType<typeof write>>
       const enqueue = (checked: Reviewed, index: number) => {
@@ -160,7 +164,7 @@ export async function teachSimple(prod: Production, writer: Writer, opt: Options
                 escapeHtml(f.lesson.title) +
                 '</a> · ' +
                 f.edits +
-                ' cue edits</p>',
+                ' edits</p>',
             )
             .join(''),
       )

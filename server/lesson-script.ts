@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { checkLesson } from '../engine/preflight.ts'
 import { motionContract } from './choreography.ts'
-import { inquiry, signCheck } from './direction.ts'
+import { inquiry, claimCheck } from './direction.ts'
 import { Board, boardVisual } from './board.ts'
 import {
   Check,
@@ -84,6 +84,17 @@ const critique = z.strictObject({
       }),
     )
     .max(30),
+  motionEdits: z
+    .array(
+      z.strictObject({
+        section: z.number().int().positive(),
+        reason: z.string().min(1).max(2000),
+        before: z.string().min(1).max(32000),
+        after: z.string().max(32000),
+      }),
+    )
+    .max(20)
+    .default([]),
   check: Check.optional(),
   unresolved: z.array(z.string().min(1).max(2000)).max(10).default([]),
 })
@@ -134,6 +145,18 @@ export function applyCritique(input: Script, review: Critique): Script {
   }))
   if (byCue.size !== review.edits.length || review.edits.some((edit) => edit.cue > number))
     throw Error('Cite each existing one-based cue at most once.')
+  for (const edit of review.motionEdits) {
+    const section = sections[edit.section - 1]
+    if (!section?.program) throw Error('Cite a one-based section with a shared program.')
+    const { source } = section.program
+    const at = source.indexOf(edit.before)
+    if (at < 0 || at !== source.lastIndexOf(edit.before))
+      throw Error('Quote a unique exact source fragment in section ' + edit.section + '.')
+    section.program = {
+      ...section.program,
+      source: source.slice(0, at) + edit.after + source.slice(at + edit.before.length),
+    }
+  }
   return script.parse({ sections, check: review.check ?? input.check })
 }
 
@@ -173,12 +196,13 @@ export async function critiqueScript(
   return structured(
     { ...w, model: w.reviewer ?? w.model, system: rules },
     [
-      signCheck,
+      claimCheck,
       'For a derivation try to disprove the claim at a boundary. Track signs, units, inequality direction and which hypotheses license each step. Check the visible construction at the beginning, change and end of each shot. A shot name is metadata. Its section program draws the picture. Changing only the name cannot fix a drawing. Replace a defective shot with a complete valid visual if needed.',
+      'Check every continuously moving reference against the coordinate frame and fixed objects stated in each cue. Check across section boundaries. For any defect in a shared animation, supply motionEdits alongside edits. Each entry is {"section":1,"reason":"visible error","before":"unique exact fragment of program.source","after":"corrected source fragment"}. Number sections from ONE. Applied in order as literal replacements. Preserve unrelated motion and unaffected cues. Only use cue edits for changes to the spoken line or a cue-specific drawing. Do not leave a correctable motion issue unresolved.',
       'You are the sole adversarial editor. Independently work out the example from the stated starting conditions and check the practice solution. Read every visible row, number, highlighted index and note against the simultaneous words. Respect the learner’s starting knowledge and the scope of this lesson. Verify consistency with the shared plan. The plan can be wrong.',
       'Correct only demonstrable factual mistakes, missing reasoning essential to the lesson goal, misleading pictures, or an early answer on a prediction. Ignore stylistic tastes, word counts and tangents. Never import material assigned to a later lesson. Preserve the rest of the lesson. Supply the complete corrected cue for each real defect. Keep its neighbors coherent. Include a full corrected check only if defective. Use unresolved only for material problems you cannot repair with these edits.',
       format,
-      'Return {"explanation":"reconstruct the main inference and check the example briefly","edits":[{"cue":1,"reason":"exact defect","replacement":{"say":"...","board":{...}}}],"unresolved":[]}. Optional check. Use each whole-lesson cue number at most once. No problems means empty arrays.',
+      'Return {"explanation":"reconstruct the inference, check the example, and describe the strongest counterexample you tested against an absolute claim","edits":[{"cue":1,"reason":"exact defect","replacement":{"say":"...","board":{...}}}],"unresolved":[]}. Optional check. Use each whole-lesson cue number at most once. No problems means empty arrays.',
       JSON.stringify({
         brief,
         outline,

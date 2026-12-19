@@ -4,12 +4,15 @@ import { catalogSummary } from '../shared/catalog.ts'
 export const faithfulComparison =
   'Honor the actual question even when another experiment would produce a similar conclusion. For a comparison, specify the baseline, which quantity the learner asked to change, and which conditions must stay fixed. Choose values that make that exact intervention feasible. Give both cases in the same units and say why the change matters. Distinguish amounts from rates and causes from coincidences.'
 
-export const signCheck =
-  'For any directed change, independently compute the sign and direction from the definition. Compare the named quantity, its opposite, the drawn arrow and the narrated conclusion. Check the closing summary as carefully as the derivation.'
+export const claimCheck = [
+  'Try to falsify every claim of necessity, sufficiency or impossibility, including captions, diagrams, the plan and the last sentence. Construct a different implementation or boundary case that still satisfies the assumptions. If it works, narrow the claim to the example and identify the actual cause. Check both the narration and the visual for the original overstatement.',
+  'For any directed change, independently compute the sign and direction from the definition. Compare the named quantity, its opposite, the drawn arrow and the narrated conclusion. Check the closing summary as carefully as the derivation.',
+].join('\n')
 
 export const inquiry = [
   'Start from a question someone might actually run into while building, reading a paper, or trying to understand how something works. One film should resolve it on its own. Skip school framing, prerequisite recaps and promises of a future lesson. Honor explicit sequences, audience and depth.',
   'Use the viewer’s existing tools. For a technical viewer, go from a concrete puzzle to the mechanism, derive the decisive relation and show what breaks if a key assumption changes. Make it possible to audit the answer independently. Keep intuition and rigor together. A familiar analogy needs a precise correspondence and a limit.',
+  'Separate an example, a common design choice and a mathematical requirement. State which condition actually causes a result. Before saying that something is required, look for an alternative that gives the same result. Keep comparisons explicit about the baseline, what scales, and what is merely a feature of this example. Maintain those qualifications in summaries and graphics.',
   'Choose one visual experiment. For math, favor a spare dark field, stable axes, typeset notation and consistent color roles unless directed otherwise. Make a change in the geometry do explanatory work. Show which quantity stays fixed. Attach each new symbol to the object it measures before manipulating it. When switching representations, move the same example in both views together before dropping the first.',
 ].join('\n')
 

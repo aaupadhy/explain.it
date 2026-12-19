@@ -94,6 +94,13 @@ export async function structured<S extends z.ZodType>(
         throw new DraftValidationError(
           'The draft still needs attention after two repairs. ' + describeError(e),
         )
+      // Keep the retry visible without printing the rejected script, which
+      // can contain source material and private learner preferences.
+      const diagnostic = describeError(e)
+        .split('\n')[0]
+        .replace(/\p{Cc}/gu, ' ')
+        .slice(0, 220)
+      w.report?.('Repairing draft (' + (attempt + 1) + '/2) · ' + diagnostic, attempt, 2)
       retry =
         '\nRevise the previous answer below. Return the complete corrected object. Validation found:\n' +
         describeError(e) +

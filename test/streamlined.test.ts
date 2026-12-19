@@ -297,9 +297,11 @@ test('one film by default, with an editable shared construction, timed shots and
 test('a missing or broken construction is repaired before synthesis', async () => {
   const { writeScript } = await import('../server/lesson-script.ts')
   let attempt = 0
+  const progress: string[] = []
   await writeScript(
     {
       model: { provider: 'compatible' },
+      report: (stage) => progress.push(stage),
       request: async ({ prompt }) => {
         attempt++
         if (attempt === 2) assert.match(prompt, /needs a shared section program/)
@@ -322,4 +324,98 @@ test('a missing or broken construction is repaired before synthesis', async () =
     0,
   )
   assert.equal(attempt, 3)
+  assert.equal(progress.length, 2)
+  assert.match(progress[0], /1\/2.*needs a shared section program/)
+  assert.match(progress[1], /2\/2.*Missing spoken phrase/)
+  assert.ok(progress.every((message) => !message.includes(first.say)))
+})
+
+test('the critic fixes shared motion without changing unrelated shots or the saved draft', async (t) => {
+  const { folder, run } = await environment(t)
+  const source = "point(200+t*400,450,'mint');point(200,250,'blue')"
+  const result = await run(async (r) => {
+    const data = JSON.parse(r.prompt.split('\n').at(-1)!)
+    if (data.lesson !== 1) return complete(r)
+    if (data.cues)
+      return JSON.stringify({
+        explanation: 'The moving point should stop after the first cue.',
+        edits: [],
+        motionEdits: [
+          {
+            section: 1,
+            reason: 'Keep the second view still.',
+            before: 't*400',
+            after: 'Math.min(t,1)*400',
+          },
+        ],
+      })
+    return JSON.stringify({
+      sections: [
+        {
+          title: 'Measure',
+          program: { source },
+          cues: [
+            { say: first.say, shot: 'Move' },
+            { say: second.say, shot: 'Hold' },
+          ],
+        },
+      ],
+      check: draft(1).check,
+    })
+  })
+  const original = await json<{ sections: { program: { source: string } }[] }>(
+    join(folder, 'lesson-01-draft.json'),
+  )
+  assert.equal(original.sections[0].program.source, source)
+  const section = (await readCourse(result.courseId)).active.course.lessons[0].sections[0]
+  assert.equal(section.program?.source, "point(200+Math.min(t,1)*400,450,'mint');point(200,250,'blue')")
+  assert.deepEqual(
+    section.beats.map((b) => b.say),
+    [first.say, second.say],
+  )
+  assert.equal(result.corrections[0].edits, 1)
+  assert.ok((await stat(join(folder, 'lesson-01.mp4'))).size > 0)
+})
+
+test('motion corrections must target a unique fragment and pass the same animation preflight', async () => {
+  const { critiqueScript } = await import('../server/lesson-script.ts')
+  const progress: string[] = []
+  let attempt = 0
+  const review = await critiqueScript(
+    {
+      model: { provider: 'compatible' },
+      report: (stage) => progress.push(stage),
+      request: async () => {
+        attempt++
+        return JSON.stringify({
+          explanation: 'Inspect both points.',
+          edits: [],
+          motionEdits: [
+            {
+              section: 1,
+              reason: 'Wrong position',
+              before: attempt === 1 ? 'point' : '200+t',
+              after: attempt === 2 ? 'invalid()' : '210+t',
+            },
+          ],
+        })
+      },
+    },
+    Brief.parse({ topic: 'Motion' }),
+    plan,
+    0,
+    {
+      sections: [
+        {
+          title: 'Two points',
+          program: { source: 'point(200+t,240);point(450,500)', formulas: {} },
+          cues: [{ say: first.say, shot: 'Look' }],
+        },
+      ],
+      check: draft(1).check,
+    },
+  )
+  assert.equal(review.motionEdits[0].after, '210+t')
+  assert.match(progress[0], /unique exact/)
+  assert.match(progress[1], /invalid/)
 })
